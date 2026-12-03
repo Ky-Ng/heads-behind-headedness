@@ -1,0 +1,76 @@
+id,kind,words_correct,reason
+japanese-02-008,not_relative,0,"pushes clause rendered as stem chain 猫が豚を押し, cat repeated (その猫)"
+korean-00-009,same,1,
+korean-22-009,other,0,"ungrammatical: extra 게대가, 벌레 twice, gapless rescues clause on cow, no recoverable main clause"
+korean-00-025,same,1,
+japanese-02-040,attachment_changed,0,"drags clause on bird not cow; main clause split by coordination 噛み"
+korean-21-004,missing_or_extra,0,"extra subject 양치기새가 at start; 관목 (shrub) for crane"
+japanese-20-003,other,0,"noun phrase only, no main verb; bee clause gapless"
+korean-10-030,same,0,"까마귀 (crow) for crane, 만나다 (meet) for visits"
+japanese-21-039,not_relative,0,"drags clause as te-form 引き連れて; bird missing; 猫 for pigeon"
+korean-00-030,same,1,
+korean-02-038,gap_changed,0,"ignores clause 벌을 무시하는 is subject-gap, expected object-gap; 범 (tiger) for dog"
+japanese-00-005,same,1,
+korean-12-041,gap_changed,0,"개가 무시하는 새 is object-gap, expected subject-gap; dangling 소가 보는 것을"
+japanese-21-020,not_relative,0,"clauses nominalised with のを, 豚がいます existential"
+japanese-00-011,same,1,
+japanese-02-007,gap_changed,0,"clause on fox 羊を蹴る is subject-gap, expected object-gap; passive 蛇に引かれた; no main verb"
+korean-20-038,missing_or_extra,0,"extra noun 병아리똥; ignores clause gapless (벌이 소를)"
+korean-12-010,not_relative,0,"pushes clause as -아 chain 밀어 구한; bee repeated (꿀벌이 ... 벌은)"
+japanese-20-014,not_relative,0,"visits clause as te-form 訪ねて"
+korean-11-042,same,1,
+korean-12-030,same,0,새우 (shrimp) for crab
+japanese-12-023,not_relative,0,"drags clause as 'when' 引きずると; chases clause not relative; grabs missing"
+korean-11-003,same,1,
+japanese-01-007,gap_changed,0,"鶏を助けた猫 is subject-gap, expected object-gap"
+korean-11-008,same,0,게임 (game) for crab
+korean-12-034,missing_or_extra,0,"자 (the one) stands in for dragon; pushes missing; bites clause gapless"
+korean-02-017,same,1,
+korean-11-037,not_relative,0,"ignores clause as -고 coordination; 까마귀 for crane"
+japanese-01-028,same,1,
+korean-01-009,same,1,
+korean-02-022,gap_changed,0,"follows clause 염소 뒤를 따라오는 개 is subject-gap, expected object-gap"
+japanese-00-026,same,1,
+japanese-11-036,missing_or_extra,0,deer (object of mocks) missing
+korean-02-046,missing_or_extra,0,"extra noun 어린 양 makes lifts clause gapless; 게르데 for crab"
+japanese-21-007,attachment_changed,0,"hugs clause made relative on fox, chases became main verb; nesting different"
+korean-10-043,same,1,
+japanese-22-002,not_relative,0,"hugs clause as stem chain 抱きしめ; sheep repeated"
+korean-01-048,not_relative,0,"-고 coordination and 것 nominalisation"
+korean-22-034,other,0,"ungrammatical: several subjects in a row (개가 ... 개가 ... 게), dog repeated, observes missing"
+korean-22-012,not_relative,0,"-고 coordination and 것을 nominalisation; crab repeated three times"
+korean-02-036,not_relative,0,"visits clause coordinated with -고 (밀고), not nested on cow"
+korean-00-012,same,1,
+japanese-01-042,same,1,
+japanese-12-011,gap_changed,0,"馬を崩した羊 subject-gap, expected object-gap; kicks clause as stem chain 蹴り"
+japanese-11-030,not_relative,0,"'when' clause 驚かせると, のを nominalisation"
+korean-12-039,attachment_changed,0,"grabs clause on 고양이 in a dangling fragment, not on dog; -고 coordination"
+korean-00-024,same,1,
+japanese-10-031,same,1,
+japanese-21-028,missing_or_extra,0,"visits missing, gapless pushes clause, whole sentence nominalised with もの"
+japanese-20-029,passive,0,"猫に抱えられ passive, plus stem-chain coordination"
+japanese-22-021,other,0,"ungrammatical: bee twice as subject, gapless clauses, のを nominalisation"
+japanese-02-016,not_relative,0,"drags/upsets as te-form 転ばせて inside relative"
+japanese-21-049,not_relative,0,"grabs clause as coordination 蹴り; kicks repeated, grabs missing"
+japanese-11-019,same,0,"verbs left in English (watching, pushing)"
+korean-12-033,gap_changed,0,"개를 방문하는 양 subject-gap, expected object-gap; 게으름뱅이 and 벌레 wrong nouns"
+korean-01-014,same,0,"그타락 for crane, 게벌레 for crab"
+japanese-00-006,same,1,
+japanese-10-026,same,0,ワシ (eagle) for hawk
+japanese-01-044,same,1,
+japanese-21-048,not_relative,0,"watches clause as te-form 見て, upsets clause not nested on hawk"
+korean-10-034,passive,0,"개가 보이는 소: passive/potential 보이다 instead of active sees"
+korean-20-041,missing_or_extra,0,"drags missing; grabs clause gapless; 기러기 for crane"
+korean-22-046,gap_changed,0,"개를 잡아 구한 용 subject-gap, expected object-gap; -아 chain; cow missing"
+korean-20-044,same,0,"새우 for crab, crab/dragon places swapped"
+korean-22-036,not_relative,0,"follows clause as -며 coordination; extra nouns 새총, 까마귀; garbled"
+japanese-10-018,not_relative,0,'when' clause 観察すると
+japanese-01-002,other,0,main object 鹿に marked dative not accusative (鹿に噛む)
+japanese-21-014,gap_changed,0,"魚を抱きしめる羊 subject-gap, expected object-gap; mocks missing; 羊の genitive"
+japanese-21-021,missing_or_extra,0,"watches missing, gapless clause 鶏が魚を蹴る; 拾う for grabs"
+korean-10-012,not_relative,0,"'if' clause 끌면"
+japanese-10-002,not_relative,0,te-form 引っ張って
+japanese-21-002,other,0,"garbled noun phrase, horse repeated, no main verb"
+japanese-22-048,attachment_changed,0,"visits clause on sheep not pigeon; grabs as stem chain 掴み; extra dog"
+korean-22-005,attachment_changed,0,"follows clause on bee not bird; -아 chain 쫓아; extra 참새, cow missing"
+korean-01-010,same,0,게미 for crab

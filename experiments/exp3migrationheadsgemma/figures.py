@@ -1,0 +1,221 @@
+"""Figs 9, 10, 11 from the stored patching results: what is drawn and how it is labelled (Sec 6, App. B.3).
+
+A figure has one row per patch site (embedding output and the output of each of Gemma's 34 layers) and these
+columns: the five English words, the prefilled answer tokens, the prediction position, and one grey column for the
+token being predicted. The chat-template tokens between the English sentence and the answer were patched too and
+are in the stored results, but the paper's figures leave them out (except the last one in Fig 10, where it is the
+prediction position). The column labels are the tokens of pair 1; the cell values are the mean over all pairs.
+Import-only; ``run_figures.py`` is the command.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+from jaxtyping import Bool, Float, Shaped
+
+from experiments.exp3migrationheadsgemma.config import (
+    COLUMN_KINDS, FONT_FAMILIES, FONT_FILES, FONTS, MODEL_NAME, SOURCE_WORD, SPACE, TARGET_TITLES,
+)
+from experiments.exp3migrationheadsgemma.result import PatchingResult, logit_dif
+from experiments.exp3migrationheadsgemma.stimuli import LANGUAGES
+from residualpatching.heatmap import cell_text, draw_heatmap
+from residualpatching.hf_patch import site_names
+
+
+def use_cjk_fonts() -> None:
+    """Register the Japanese and Korean fonts of ``fonts/`` and make them matplotlib's fallback after DejaVu Sans.
+
+    Changes ``matplotlib.rcParams["font.family"]``; :func:`draw_figure` calls it inside ``matplotlib.rc_context`` so
+    that the change ends with the figure.
+
+    Raises
+    ------
+    FileNotFoundError
+        When a font file is missing.
+
+    Examples
+    --------
+    >>> import matplotlib
+    >>> with matplotlib.rc_context():
+    ...     use_cjk_fonts()
+    ...     matplotlib.rcParams["font.family"]
+    ['DejaVu Sans', 'Noto Sans JP', 'Noto Sans KR']
+    """
+    import matplotlib
+    from matplotlib import font_manager
+
+    files = [FONTS / name for name in FONT_FILES]
+    missing = [file.name for file in files if not file.exists()]
+    if missing:
+        raise FileNotFoundError(f"{missing} not under {FONTS}; see fonts/README.md")
+    for file in files:
+        font_manager.fontManager.addfont(file)
+    matplotlib.rcParams["font.family"] = list(FONT_FAMILIES)
+
+
+def column_label(token: str) -> str:
+    """A token as printed under a heat-map column: without the word-boundary mark, a newline as ``\\n``.
+
+    Parameters
+    ----------
+    token : str
+        As the tokenizer names it.
+
+    Returns
+    -------
+    str
+
+    Examples
+    --------
+    >>> [column_label(t) for t in ("▁dog", "▁새", "を", "\\n")]
+    ['dog', '새', 'を', '\\\\n']
+    """
+    return "\\n" if token == "\n" else token.replace(SPACE, "")
+
+
+def shown_columns(kinds: Shaped[np.ndarray, " column"]) -> Bool[np.ndarray, " column"]:
+    """Which stored columns a paper figure shows: every column but the chat-template ones, and always the last.
+
+    Parameters
+    ----------
+    kinds : Shaped[np.ndarray, " column"]
+        Strings from ``config.COLUMN_KINDS``.
+
+    Returns
+    -------
+    Bool[np.ndarray, " column"]
+        True for a shown column. The last column is the prediction position; for the matrix subject it is a
+        template token and is kept.
+
+    Examples
+    --------
+    >>> shown_columns(np.array(["english", "template", "template", "target"])).tolist()
+    [True, False, False, True]
+    >>> shown_columns(np.array(["english", "template", "template"])).tolist()
+    [True, False, True]
+    """
+    shown = kinds != COLUMN_KINDS[1]
+    shown[-1] = True
+    return shown
+
+
+def heatmap_inputs(result: PatchingResult) -> tuple[Float[np.ndarray, "site shown"], Float[np.ndarray, "site shown"],
+                                                    tuple[str, ...], tuple[str, ...]]:
+    """The mean and spread of LogitDif over the pairs at the shown columns, and the column labels.
+
+    Parameters
+    ----------
+    result : PatchingResult
+
+    Returns
+    -------
+    tuple[Float[np.ndarray, "site shown"], Float[np.ndarray, "site shown"], tuple[str, ...], tuple[str, ...]]
+        Mean over pairs; population standard deviation over pairs (``ddof=0``); the original and the counterfactual
+        tokens of pair 1 at the shown columns, each followed by its scored token (the grey column).
+
+    Examples
+    --------
+    >>> from experiments.exp3migrationheadsgemma.config import PATCHING
+    >>> result = PatchingResult.load(PATCHING / "japanese" / "patching_matrix_verb.npz")
+    >>> mean, std, original, counterfactual = heatmap_inputs(result)
+    >>> mean.shape, original, counterfactual
+    ((35, 9), ('the', 'dog', 'chases', 'the', 'cat', '犬', 'が', '猫', 'を', '追い'), ('the', 'fox', 'watches', 'the', 'deer', '狐', 'は', '鹿', 'を', '眺'))
+    """
+    per_pair = logit_dif(result.logits, result.base, result.counterfactual)  # [pair, site, column]
+    shown = shown_columns(result.kinds)
+    labels = tuple(tuple(column_label(str(token)) for token in tokens[0, shown]) + (column_label(str(scored[0])),)
+                   for tokens, scored in ((result.original_tokens, result.original_scored),
+                                          (result.counterfactual_tokens, result.counterfactual_scored)))
+    return per_pair.mean(0)[:, shown], per_pair.std(0)[:, shown], labels[0], labels[1]
+
+
+def figure_title(result: PatchingResult) -> str:
+    """The title above a figure: model, language pair, prediction target and the two scored tokens of pair 1.
+
+    Parameters
+    ----------
+    result : PatchingResult
+
+    Returns
+    -------
+    str
+        Two lines. The counterfactual's token is named first, the original's second.
+
+    Examples
+    --------
+    >>> from experiments.exp3migrationheadsgemma.config import PATCHING
+    >>> print(figure_title(PatchingResult.load(PATCHING / "korean" / "patching_object_noun.npz")))
+    Gemma 3 4B, English → Korean
+    Residual Stream Patching: Predict Head-Final Object Noun "게" vs. "새"
+    """
+    original, counterfactual = column_label(str(result.original_scored[0])), column_label(str(result.counterfactual_scored[0]))
+    return (f"{MODEL_NAME}, English → {LANGUAGES[result.language].name}\n"
+            f'Residual Stream Patching: Predict Head-Final {TARGET_TITLES[result.target]} "{counterfactual}" vs. "{original}"')
+
+
+def draw_figure(result: PatchingResult, path: Path) -> Path:
+    """Draw the heat map of one language and one prediction target.
+
+    Parameters
+    ----------
+    result : PatchingResult
+    path : Path
+        The PNG; a PDF is written next to it. Missing parent folders are created.
+
+    Returns
+    -------
+    Path
+        ``path``.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> from experiments.exp3migrationheadsgemma.config import PATCHING
+    >>> result = PatchingResult.load(PATCHING / "korean" / "patching_subject_noun.npz")
+    >>> with tempfile.TemporaryDirectory() as tmp:
+    ...     out = draw_figure(result, Path(tmp) / "fig10b_korean_matrix_subject.png")
+    ...     print(out.exists(), out.with_suffix(".pdf").exists())
+    True True
+    """
+    import matplotlib
+
+    mean, std, original, counterfactual = heatmap_inputs(result)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with matplotlib.rc_context():  # the font setting ends with this figure
+        use_cjk_fonts()
+        return draw_heatmap(mean, std, original, counterfactual, path, site_names(mean.shape[0] - 1), figure_title(result))
+
+
+def migration_table(result: PatchingResult) -> str:
+    """LogitDif per layer at the two columns the paper's text reads: the source English word and the prediction position.
+
+    Parameters
+    ----------
+    result : PatchingResult
+
+    Returns
+    -------
+    str
+        A Markdown table, one row per patch site from the embedding upwards: mean ± population standard deviation
+        over the pairs.
+
+    Examples
+    --------
+    >>> from experiments.exp3migrationheadsgemma.config import PATCHING
+    >>> table = migration_table(PatchingResult.load(PATCHING / "japanese" / "patching_matrix_verb.npz")).splitlines()
+    >>> table[0]
+    '| Patch layer | Source token `chases` | Prediction position `を` |'
+    >>> table[2 + 18], table[2 + 24]
+    ('| Layer 17 | 0.70 ± 0.13 | 0.11 ± 0.06 |', '| Layer 23 | 0.11 ± 0.07 | 0.79 ± 0.09 |')
+    """
+    per_pair = logit_dif(result.logits, result.base, result.counterfactual)
+    mean, std = per_pair.mean(0), per_pair.std(0)
+    source = SOURCE_WORD[result.target]
+    lines = [f"| Patch layer | Source token `{column_label(str(result.original_tokens[0, source]))}` | "
+             f"Prediction position `{column_label(str(result.original_tokens[0, -1]))}` |", "|---|---|---|"]
+    for site, name in enumerate(site_names(mean.shape[0] - 1)):
+        lines.append(f"| {name} | {cell_text(mean[site, source])} ± {std[site, source]:.2f} | "
+                     f"{cell_text(mean[site, -1])} ± {std[site, -1]:.2f} |")
+    return "\n".join(lines)

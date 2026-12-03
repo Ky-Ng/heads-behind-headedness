@@ -1,0 +1,15 @@
+id,kind,words_correct,reason
+japanese-00-012,same,1,"judges disagree; ruling: the misconjugated 押しる is read as 押す (push), a form error like a sentence ending"
+korean-11-046,same,0,"judges disagree; ruling: a final 것 is a sentence ending, as both judges read korean-01-019; goat for sheep"
+japanese-00-018,same,0,judges disagree; ruling: 追いかける (chase) is not a translation of follows; chases is a separate verb of the word list
+japanese-01-043,same,0,judges disagree; ruling: 追いかける (chase) is not a translation of follows; chases is a separate verb of the word list
+japanese-10-020,same,0,judges agree on correct; ruling: 追いかける (chase) is not a translation of follows; chases is a separate verb of the word list (rejected in 6 other rows)
+japanese-01-033,same,1,"judges agree on wrong; ruling: 追う is accepted for follows, as both judges did in 7 other rows"
+japanese-00-046,same,0,"judges disagree; ruling: surprise / startle (驚かせる, 놀라게 하다) is not a translation of upsets"
+japanese-01-021,same,0,"judges disagree; ruling: surprise / startle (驚かせる, 놀라게 하다) is not a translation of upsets"
+korean-00-028,same,0,"judges disagree; ruling: surprise / startle (驚かせる, 놀라게 하다) is not a translation of upsets"
+korean-00-036,same,0,"judges disagree; ruling: surprise / startle (驚かせる, 놀라게 하다) is not a translation of upsets"
+korean-11-036,same,0,"judges disagree; ruling: surprise / startle (驚かせる, 놀라게 하다) is not a translation of upsets"
+korean-11-017,same,1,"judges disagree; ruling: plain see (보다, 見る) is accepted for observes, as both judges did in japanese-01-004"
+korean-11-013,same,0,"judges disagree; ruling: an added adjective (게으른, lazy) keeps the structure but is a wrong word"
+korean-01-013,same,0,"judges agree on missing_or_extra; ruling: an added adjective (게으른, lazy) keeps the structure, as both judges read korean-02-000 and korean-11-028; elephant for cow"

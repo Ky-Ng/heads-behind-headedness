@@ -1,0 +1,111 @@
+frame_id,construction,split,n_drawn,n_recipients,n_correct
+F001,intransitive (0),trained,64,64,64
+F002,"(0,0)",trained,64,64,64
+F003,intransitive (1),held out,64,64,64
+F004,intransitive (1),held out,64,64,64
+F005,intransitive (1),held out,64,64,64
+F006,"(1,0)",held out,64,64,64
+F007,"(1,0)",held out,64,64,64
+F008,"(1,0)",held out,64,64,64
+F009,"(0,1)",held out,64,64,64
+F010,"(0,1)",held out,64,64,64
+F011,"(0,1)",held out,64,64,64
+F012,"(1,1)",held out,64,64,52
+F013,"(1,1)",held out,64,64,58
+F014,"(1,1)",held out,64,64,57
+F015,"(1,1)",held out,64,64,64
+F016,"(1,1)",held out,64,64,64
+F017,"(1,1)",held out,64,64,64
+F018,"(1,1)",held out,64,64,64
+F019,"(1,1)",held out,64,64,64
+F020,"(1,1)",held out,64,64,64
+F029,intransitive (2),trained,64,64,50
+F030,intransitive (2),trained,64,64,64
+F031,intransitive (2),trained,64,64,64
+F032,intransitive (2),trained,64,64,16
+F033,intransitive (2),trained,64,64,64
+F034,intransitive (2),trained,64,64,64
+F037,"(2,0)",held out,64,64,57
+F038,"(2,0)",held out,64,64,63
+F039,"(2,0)",held out,64,64,64
+F040,"(2,0)",held out,64,64,2
+F041,"(2,0)",held out,64,64,64
+F042,"(2,0)",held out,64,64,64
+F045,"(0,2)",trained,64,64,0
+F046,"(0,2)",trained,64,64,0
+F047,"(0,2)",trained,64,64,0
+F048,"(0,2)",trained,64,64,0
+F049,"(0,2)",trained,64,64,0
+F050,"(0,2)",trained,64,64,0
+F053,"(1,2)",trained,64,64,0
+F054,"(1,2)",trained,64,64,0
+F055,"(1,2)",trained,64,64,0
+F056,"(1,2)",trained,64,64,0
+F057,"(1,2)",trained,64,64,0
+F058,"(1,2)",trained,64,64,0
+F061,"(2,1)",trained,64,64,64
+F062,"(2,1)",trained,64,64,64
+F063,"(2,1)",trained,64,64,62
+F064,"(2,1)",trained,64,64,59
+F065,"(2,1)",trained,64,64,64
+F066,"(2,1)",trained,64,64,63
+F067,"(2,1)",trained,64,64,63
+F068,"(2,1)",trained,64,64,7
+F069,"(2,1)",trained,64,64,58
+F070,"(2,1)",trained,64,64,56
+F071,"(2,1)",trained,64,64,64
+F072,"(2,1)",trained,64,64,62
+F073,"(2,1)",trained,64,64,8
+F074,"(2,1)",trained,64,64,0
+F075,"(2,1)",trained,64,64,63
+F076,"(2,1)",trained,64,64,64
+F077,"(2,1)",trained,64,64,64
+F078,"(2,1)",trained,64,64,64
+F079,"(1,2)",trained,64,64,0
+F080,"(1,2)",trained,64,64,0
+F081,"(1,2)",trained,64,64,0
+F082,"(1,2)",trained,64,64,0
+F083,"(1,2)",trained,64,64,0
+F084,"(1,2)",trained,64,64,0
+F085,"(1,2)",trained,64,64,0
+F086,"(1,2)",trained,64,64,0
+F087,"(1,2)",trained,64,64,0
+F088,"(1,2)",trained,64,64,0
+F089,"(1,2)",trained,64,64,0
+F090,"(1,2)",trained,64,64,0
+F101,"(2,2)",trained,64,64,52
+F102,"(2,2)",trained,64,64,4
+F103,"(2,2)",trained,64,64,54
+F104,"(2,2)",trained,64,64,16
+F105,"(2,2)",trained,64,64,47
+F106,"(2,2)",trained,64,64,54
+F107,"(2,2)",trained,64,64,2
+F108,"(2,2)",trained,64,64,1
+F109,"(2,2)",trained,64,64,54
+F110,"(2,2)",trained,64,64,52
+F111,"(2,2)",trained,64,64,20
+F112,"(2,2)",trained,64,64,17
+F117,"(2,2)",trained,64,64,36
+F118,"(2,2)",trained,64,64,3
+F119,"(2,2)",trained,64,64,5
+F120,"(2,2)",trained,64,64,1
+F121,"(2,2)",trained,64,64,38
+F122,"(2,2)",trained,64,64,10
+F123,"(2,2)",trained,64,64,31
+F124,"(2,2)",trained,64,64,11
+F125,"(2,2)",trained,64,64,52
+F126,"(2,2)",trained,64,64,51
+F127,"(2,2)",trained,64,64,1
+F128,"(2,2)",trained,64,64,0
+F129,"(2,2)",trained,64,64,0
+F130,"(2,2)",trained,64,64,0
+F131,"(2,2)",trained,64,64,0
+F132,"(2,2)",trained,64,64,0
+F133,"(2,2)",trained,64,64,47
+F134,"(2,2)",trained,64,64,45
+F135,"(2,2)",trained,64,64,11
+F136,"(2,2)",trained,64,64,2
+F137,"(2,2)",trained,64,64,41
+F138,"(2,2)",trained,64,64,39
+F139,"(2,2)",trained,64,64,7
+F140,"(2,2)",trained,64,64,3

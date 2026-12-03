@@ -1,0 +1,72 @@
+# Project configuration for heads-behind-headedness. Managed with uv.
+#
+#   uv sync                 install the environment into ./.venv
+#   uv run pytest           run the tests (and the doctests in src/ and experiments/)
+#   uv run python experiments/exp1migrationheads/run_fig4_residual_patching.py
+#
+# Layout: library code lives in packages under src/ (grammar, training,
+# residualpatching, attentionvis); one folder per paper experiment lives under
+# experiments/. Both are installed in editable mode by `uv sync`, so a script can
+# write `from grammar.vocab import VOCAB` or
+# `from experiments.exp1migrationheads import config`.
+#
+# The versions of torch, transformers, tokenizers and transformer-lens are pinned to
+# the ones the numbers in the paper were produced with.
+
+[project]
+name = "heads-behind-headedness"
+version = "0.1.0"
+description = "Characterizing Causal Mechanisms in Translation From Head-Initial to Head-Final Languages"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch==2.14.1",
+    "transformers==5.20.2",
+    "tokenizers==0.23.3",
+    "transformer-lens==4.3.0",
+    "accelerate==1.15.0",
+    "safetensors>=0.8.0",
+    "huggingface-hub>=2.2.0",
+    "numpy>=2.4.6",
+    "matplotlib>=3.11.2",
+    "jaxtyping>=0.3.11",
+]
+
+[project.optional-dependencies]
+# Logging of training runs to Weights & Biases (src/training). Off by default:
+#   uv sync --extra wandb
+wandb = [
+    "wandb>=0.31.0",
+]
+# MeCab word segmentation, used only to print glosses of Gemma's Japanese
+# translations for manual review (experiments/exp3migrationheadsgemma):
+#   uv sync --extra japanese
+japanese = [
+    "fugashi==1.5.2",
+    "unidic-lite==1.0.8",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    # The figure tests compare pixels of the drawn PNGs.
+    "pillow>=11",
+]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+# Every folder under src/ that has an __init__.py is a package; so is experiments/.
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["grammar*", "training*", "residualpatching*", "attentionvis*", "experiments*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src", "experiments"]
+pythonpath = ["src", "."]
+addopts = "-q --doctest-modules --import-mode=importlib"
+markers = [
+    "slow: takes more than a few seconds",
+    "checkpoint: needs the trained seed-42 checkpoint on disk",
+]

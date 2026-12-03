@@ -1,0 +1,76 @@
+id,kind,words_correct,reason
+korean-21-047,gap_changed,0,"inner clause on crane is subject-gap (게맛을 잡은 학) where object-gap [crab-SUBJ grabs] expected; 게맛 = crab flavour"
+japanese-10-042,not_relative,0,subject relative clause rendered as stem-chain coordination (助け、)
+japanese-22-025,attachment_changed,0,"bee clause is stem-chain coordination (押し、); mocks clause modifies chicken instead of snake; bites missing"
+japanese-01-001,passive,0,"hawk clause is passive (鷹に引きずられている); extra noun ハト; object before subject"
+korean-11-038,missing_or_extra,0,"garbled with romanisation and English 'puts'; extra nouns 뚜껑, 도"
+japanese-20-019,not_relative,0,"inner bear clause rendered as te-form (熊を訪ねて); visits in place of drags"
+korean-21-032,not_relative,0,"dragon's relative clause rendered as -고 coordination (구하고); 게이지 for crab"
+korean-01-006,same,0,덮치다 (pounce on) is not upsets
+korean-20-029,gap_changed,0,"clause on goats is subject-gap (새를 지켜보는) where object-gap [bee-SUBJ observes] expected; outer clause on crane has both subject and object; extra noun 새"
+japanese-00-000,same,1,
+korean-20-009,not_relative,0,"subject relative clause rendered as -고 coordination (무시하고); extra nouns"
+korean-20-002,same,0,참새 (sparrow) for crane
+korean-01-040,same,1,
+korean-00-007,same,0,놀라게 하다 (startle) for upsets
+japanese-10-011,other,0,"no main clause: whole sentence is a noun phrase headed by 蛇"
+korean-22-044,gap_changed,0,"inner clause on crab-slot is subject-gap (새를 끌어당기는 새우) where object-gap expected; object side loses a clause (bee, bites missing)"
+japanese-01-015,other,0,"no main clause: noun phrase headed by ハト (pigeon that hugs the chicken the horse mocks)"
+korean-00-006,same,1,
+japanese-10-019,same,1,
+japanese-00-047,same,1,
+japanese-22-028,gap_changed,0,"clause on tiger is subject-gap (熊を訪ねる虎) where object-gap expected; drags rendered as の; main clause garbled with two subjects and English 'dragging'"
+korean-22-007,not_relative,0,"drags clause rendered as -아서 chain (끌어당겨); subject clause collapsed to one clause with no gap, rescues missing"
+japanese-22-011,gap_changed,0,"upsets clause on pigeon is subject-gap (魚を怒らせる鳩) where object-gap expected; subject side has monkey inside a no-gap clause and snake repeated"
+japanese-00-032,same,1,
+korean-10-036,missing_or_extra,0,"'the one who' (자) heads the clause instead of bird; clause has no gap"
+korean-21-028,missing_or_extra,0,"sees missing: subject side collapsed to one clause (개가 벌레를 잡는 소); 새끼 for bird"
+japanese-21-037,gap_changed,0,"observes clause on hawk slot is subject-gap (蛇を観察するカラス) where object-gap expected; no main clause, kicks turned into a relative clause"
+korean-21-021,gap_changed,0,"object clause on bird is subject-gap (벌떼를 잡은 양새) where object-gap expected; subject side collapsed, mocks missing"
+japanese-11-028,not_relative,0,subject relative clause rendered as stem-chain coordination (嘲笑い、)
+korean-10-047,same,1,
+japanese-10-013,same,1,
+japanese-20-042,missing_or_extra,0,"bites missing: subject side collapsed to one no-gap clause (魚が虎を怒らせる猪); 猪 for pig"
+japanese-10-046,not_relative,0,subject relative clause rendered as stem-chain coordination (押し、)
+korean-10-008,same,0,참새 (sparrow) for crane
+korean-21-038,missing_or_extra,0,"extra honey and holding (꿀을 든); no main verb, garbled ending"
+korean-20-028,missing_or_extra,0,"added clause (못생긴 게물로 여기며) and added main verb 갸웃거린다; watches turned into a relative clause"
+japanese-22-024,not_relative,0,"object side uses stem-chain coordination (助け、); subject clauses collapsed; garbled ending 救助する観察する"
+korean-11-009,missing_or_extra,0,"extra noun and verb (두레불을 들어) in the subject clause"
+korean-22-019,gap_changed,0,"clause on main object is subject-gap (양을 쫓는 독수리) where object-gap expected; garbled with passive 쫓기는, two subjects and extra nouns"
+japanese-02-035,not_relative,0,"bear clause rendered as te-form (押して) with bear as object; 倒した (knock down) for upsets"
+korean-12-001,missing_or_extra,0,"cut off; crab and touches missing"
+korean-10-004,same,1,
+korean-11-031,same,0,게미 is not crab
+korean-22-040,not_relative,0,"object side rendered as -고 coordination (끌고 들어올리는); no main verb, cut off"
+korean-10-024,not_relative,0,subject relative clause rendered as 'if' clause (방문하면)
+japanese-21-010,not_relative,0,"subject relative clause rendered as stem chain (追いかけ、); fish repeated"
+korean-00-043,same,1,
+japanese-11-045,not_relative,0,"subject relative clause rendered as stem chain (助け、); extra noun 動物"
+japanese-02-038,not_relative,0,observes clause rendered as te-form (見て)
+japanese-12-037,not_relative,0,"object rendered as nominalised clause (羊が観察するの); drags clause modifies wolf"
+korean-12-003,gap_changed,0,"observes clause is subject-gap (새를 관찰하는 소) where object-gap expected; cow becomes subject of rescues with dog topic, roles reversed"
+korean-12-032,not_relative,0,subject relative clause rendered as 'if' clause (밀면)
+korean-12-049,missing_or_extra,0,"mocks missing: object clauses collapsed to one (게으름뱅이 개를 잡는 용); 게으름뱅이 for crab"
+japanese-01-030,same,0,追いかける (chase) for follows
+korean-00-018,same,1,
+japanese-00-012,other,0,ungrammatical verb form 押しる
+korean-02-024,same,0,"crane in bee's place, bird in crane's place, 게으름뱅이 for crab"
+japanese-10-007,same,1,
+korean-11-021,not_relative,0,subject relative clause rendered as 'if' clause (밀면)
+japanese-21-047,other,0,"no main clause: noun phrase headed by 鶏; clauses re-nested"
+korean-20-007,gap_changed,0,"clause on dog is subject-gap (그 벌을 따라간 개) where object-gap expected; bee repeated as dangling NP; ignores rendered as 'not grab'"
+japanese-20-018,same,0,watches left in English (watching する)
+korean-21-017,not_relative,0,"subject clause rendered as -고 coordination (괴롭히고); extra 당신; object marked 에게"
+korean-02-032,same,0,cow and sheep swapped (양을 비웃는 소떼)
+japanese-22-019,missing_or_extra,0,"horse and sheep repeated; garbled clauses with の"
+korean-00-032,same,1,
+japanese-00-013,same,1,
+japanese-10-029,same,0,"watches left in English, pushes in Arabic (دفع)"
+korean-00-002,same,1,
+korean-10-011,missing_or_extra,0,"crab repeated (게가 Crab이); 쪼다 (peck) for bites"
+japanese-02-020,not_relative,0,"pushes clause rendered as stem chain (押し、); extra hawk/falcon"
+korean-22-025,other,0,"no main verb, garbled noun phrase with extra nouns (바퀴, 암소); visits and sees missing"
+korean-01-042,same,1,
+japanese-21-000,not_relative,0,subject relative clause rendered as stem chain (嘲笑い、)
+japanese-10-015,same,1,

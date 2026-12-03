@@ -1,0 +1,76 @@
+id,kind,words_correct,reason
+japanese-10-033,same,1,
+japanese-20-015,same,0,踏む (steps on) for kicks
+japanese-00-049,same,1,
+korean-10-029,missing_or_extra,0,crab repeated inside the clause (게가 게잡는)
+korean-00-039,same,1,
+korean-02-019,not_relative,0,upsets clause as -하여 coordination; bites missing; cow as genitive
+japanese-20-000,passive,0,犬に押され passive; rest a coordinated chain
+japanese-02-032,attachment_changed,0,pushes clause coordinated on sheep instead of nested on crane (掴んで…押しる)
+japanese-22-004,passive,0,虎に抱きしめられる passive; clauses misattached and て-chained
+japanese-21-019,not_relative,0,kicks clause as coordination (蹴り); clauses garbled; fish repeated
+japanese-12-046,attachment_changed,0,hugs clause on pig not hawk; pigeon added; main clause is a copula である
+korean-20-030,attachment_changed,0,ignores clause becomes the main clause and sees clause modifies bee; sparrow added
+japanese-10-017,same,1,
+japanese-12-026,attachment_changed,0,mocks clause on monkey not cat; watches clause as て-form; two main subjects
+japanese-00-042,same,0,追いかける (chase) for follows
+japanese-00-036,same,1,
+japanese-20-046,gap_changed,0,grabs clause on pig is subject-gap (それを掴む); pushes clause coordinated; pronoun それ
+korean-21-045,attachment_changed,0,rescues clause on crane with dragon as subject; lifts missing; upsets clause nominalised 것
+japanese-21-026,not_relative,0,clauses coordinated (抱き、…押し、); 獲物 added
+japanese-20-045,attachment_changed,0,hugs clause on cow not monkey; cow and monkey repeated
+korean-21-035,not_relative,0,upsets clause as -고 coordination; bird repeated; pushes repeated
+korean-12-045,missing_or_extra,0,sparrow added as extra subject; main subject after object; 관목 (shrub) for crane; goat for sheep
+japanese-10-004,same,1,
+japanese-02-041,not_relative,0,pushes clause as coordination (押し、); chicken missing
+japanese-00-009,same,1,
+korean-21-012,attachment_changed,0,bites clause on added shrimp; lifts -며 chain; observes clause nominalised 것
+japanese-21-034,same,1,
+japanese-11-012,same,1,
+japanese-10-032,missing_or_extra,0,fish repeated (魚が犬を訪ねて来る魚)
+korean-02-000,same,0,sheep and bird swapped places (양을 구한 새)
+japanese-21-031,attachment_changed,0,hugs clause on wolf (ハトをハヤブサが抱きしめた狼); drags missing; falcon for hawk
+japanese-22-045,attachment_changed,0,follows clause on horse not bear; visits missing; no main verb (ends with noun 蛇)
+korean-00-019,same,1,
+korean-10-007,gap_changed,0,새를 방문하는 clause is subject-gap; expected object-gap
+korean-22-004,passive,0,젖소에게 물린 passive; rest garbled
+japanese-21-025,not_relative,0,clauses as coordination (噛み、…嘲笑い、)
+japanese-20-022,not_relative,0,visits clause as て-form (訪ねて追いかける)
+korean-10-015,same,1,
+japanese-11-010,same,1,
+korean-22-045,attachment_changed,0,visits clause on bird not crab; main clause restructured with nominalised 것; crab as main subject
+japanese-00-043,same,1,
+japanese-00-019,same,0,崩す (knock down) for upsets
+japanese-12-035,gap_changed,0,rescues clause subject-gap (鹿を助けた鶏); observes clause as て-form
+japanese-10-008,missing_or_extra,0,horse repeated (馬が猫を訪ねてくる馬)
+japanese-02-017,passive,0,奪われる passive; upsets clause misattached; 襲う for grabs
+japanese-21-005,attachment_changed,0,rescues clause on sparrow with fish as subject; follows missing
+korean-22-001,not_relative,0,observes clause object nominalised 것; -고 coordination; crab repeated
+japanese-02-036,attachment_changed,0,two clauses side by side on chicken (助け、…押しる) instead of nested
+japanese-12-012,not_relative,0,observes clause becomes main clause (虎が観察している); pushes missing; grabs as try-to-grab
+korean-12-015,attachment_changed,0,mocks clause on dog not bee; lifts clause and bird missing; garbled (침묵 / 벌꿀)
+korean-00-013,same,1,
+korean-20-013,same,0,짖는 (barks) for bites
+korean-12-012,attachment_changed,0,bites clause on sheep; frog for crab; bird repeated; copula 입니다 main clause
+japanese-01-033,same,0,追う (chase) for follows
+japanese-22-006,attachment_changed,0,bites clause on pig; rescues clause as stem chain; crow added; no main verb
+korean-20-036,attachment_changed,0,two clauses side by side on cow (-고) instead of nested; pronoun 그것은 added
+japanese-02-002,attachment_changed,0,watches clause on snake with dog as subject; bites missing
+japanese-10-036,passive,0,鷹に抱かれる passive; rescues as coordination
+japanese-12-036,attachment_changed,0,observes clause on horse not cat; mocks missing; grabs becomes main verb
+japanese-20-009,passive,0,鹿に噛まれる passive; grabs coordinated; 者 added
+japanese-11-003,same,1,
+japanese-02-021,gap_changed,0,upsets clause on pig is object-gap (羊が心配する); watches as て-form
+korean-22-022,other,0,switches to English mid-sentence; garbled
+japanese-02-000,missing_or_extra,0,drags clause and dog missing
+korean-01-041,same,0,독수리 (eagle) for dragon
+japanese-00-002,same,1,
+korean-21-046,attachment_changed,0,mocks clause on added dog not crab; pushes as -어 chain; 낳는다 added; crab shell
+japanese-11-018,same,0,ハヤブサ (falcon) for hawk
+japanese-00-003,same,1,
+korean-22-008,attachment_changed,0,ignores clause on bee and upsets clause on dragon; rescues coordinated and repeated; 등불 (lamp) added
+japanese-22-027,attachment_changed,0,grabs clause on bear with crane as subject; watches clause on hill; 丘 added
+korean-10-022,same,1,
+japanese-00-015,same,1,
+korean-20-031,gap_changed,0,ignores clause subject-gap (소를 무시하는); 게비 for crab
+japanese-01-035,same,1,

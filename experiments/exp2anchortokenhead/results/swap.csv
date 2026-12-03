@@ -1,0 +1,676 @@
+frame_id,construction,split,anchor_a,anchor_b,skeleton,offset,condition,n_drawn,n,complete_trades,unchanged,noun_traded,noun_kept,noun_slots,verb_traded,verb_kept,verb_slots,determiner_traded,determiner_kept,determiner_slots,adjective_traded,adjective_kept,adjective_slots,adverb_traded,adverb_kept,adverb_slots
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,swap,128,128,1,0,129,127,256,256,0,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,random,128,128,0,104,13,237,256,12,240,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,swap,128,128,108,0,236,15,256,256,0,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,random,128,128,0,95,10,218,256,15,215,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,swap,128,128,120,0,248,0,256,252,0,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,random,128,128,0,97,11,223,256,8,222,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,swap,128,128,95,0,223,10,256,252,0,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,random,128,128,0,97,13,221,256,9,226,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,swap,128,128,124,0,252,0,256,255,0,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,random,128,128,1,97,17,222,256,6,232,256,0,0,0,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,swap,128,128,0,0,6,6,256,12,0,256,0,79,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,same class,128,128,0,128,0,256,256,0,256,256,0,150,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,random,128,128,0,83,1,199,256,7,192,256,13,121,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,swap,128,128,8,0,108,63,256,178,0,256,0,116,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,same class,128,128,0,128,0,256,256,0,256,256,0,150,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,random,128,128,0,106,3,251,256,14,240,256,5,143,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,swap,128,128,17,0,82,8,256,95,0,256,0,97,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,same class,128,128,0,128,0,256,256,0,256,256,0,150,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,random,128,128,0,100,1,217,256,1,216,256,9,127,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,swap,128,128,7,0,70,30,256,114,0,256,1,97,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,same class,128,128,0,128,0,256,256,0,256,256,0,150,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,random,128,128,0,91,2,213,256,10,206,256,8,130,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,swap,128,128,25,0,158,25,256,194,0,256,32,94,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,same class,128,128,0,128,0,256,256,0,256,256,0,150,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,random,128,128,0,105,6,229,256,3,233,256,3,142,150,0,0,0,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,swap,128,128,5,0,256,0,256,256,0,256,0,0,0,133,123,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,random,128,128,0,101,9,246,256,16,239,256,0,0,0,14,239,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,swap,128,128,84,0,256,0,256,256,0,256,0,0,0,212,41,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,random,128,128,0,108,3,249,256,3,242,256,0,0,0,13,239,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,swap,128,128,122,0,256,0,256,256,0,256,0,0,0,250,6,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,random,128,128,0,116,3,252,256,3,249,256,0,0,0,6,250,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,swap,128,128,111,0,256,0,256,256,0,256,0,0,0,239,15,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,random,128,128,0,111,5,249,256,12,240,256,0,0,0,10,244,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,swap,128,128,123,0,256,0,256,256,0,256,0,0,0,251,3,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,random,128,128,0,109,4,252,256,9,243,256,0,0,0,11,242,256,0,0,0
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,swap,128,128,35,0,163,93,256,256,0,256,0,0,0,0,0,0,256,0,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,random,128,128,0,93,8,224,256,16,227,256,0,0,0,0,0,0,13,230,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,swap,128,128,100,0,228,20,256,256,0,256,0,0,0,0,0,0,256,0,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,random,128,128,0,106,6,230,256,5,234,256,0,0,0,0,0,0,6,234,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,swap,128,128,119,0,247,0,256,251,0,256,0,0,0,0,0,0,251,0,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,random,128,128,0,88,19,214,256,10,225,256,0,0,0,0,0,0,13,224,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,swap,128,128,117,0,245,0,256,254,0,256,0,0,0,0,0,0,254,0,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,random,128,128,1,92,19,219,256,15,222,256,0,0,0,0,0,0,13,227,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,swap,128,128,125,0,253,0,256,256,0,256,0,0,0,0,0,0,256,0,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,random,128,128,0,97,14,222,256,8,230,256,0,0,0,0,0,0,8,231,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,swap,128,128,14,0,126,0,256,126,0,256,14,106,176,85,33,256,126,0,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,same class,128,128,0,128,0,256,256,0,256,256,0,176,176,0,256,256,0,256,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,random,128,128,0,79,4,205,256,9,198,256,20,141,176,6,202,256,7,201,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,swap,128,128,11,0,218,24,256,242,0,256,22,147,176,156,72,256,242,0,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,same class,128,128,0,128,0,256,256,0,256,256,0,176,176,0,256,256,0,256,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,random,128,128,0,103,7,231,256,10,228,256,1,167,176,6,232,256,6,232,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,swap,128,128,28,0,232,2,256,234,0,256,32,133,176,199,0,256,234,0,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,same class,128,128,0,128,0,256,256,0,256,256,0,176,176,0,256,256,0,256,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,random,128,128,0,85,9,210,256,9,210,256,8,156,176,5,211,256,6,214,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,swap,128,128,31,0,255,1,256,256,0,256,54,122,176,222,9,256,256,0,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,same class,128,128,0,128,0,256,256,0,256,256,0,176,176,0,256,256,0,256,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,random,128,128,0,94,11,227,256,15,223,256,4,165,176,8,229,256,11,226,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,swap,128,128,7,0,209,14,256,224,0,256,57,105,176,142,3,256,224,0,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,same class,128,128,0,128,0,256,256,0,256,256,0,176,176,0,256,256,0,256,256
+F031,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,random,128,128,0,93,5,223,256,9,217,256,5,162,176,3,221,256,8,217,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,swap,128,128,0,0,128,128,256,256,0,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,random,128,128,0,107,7,247,256,14,240,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,swap,128,128,9,0,137,106,256,254,0,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,random,128,128,0,103,6,240,256,19,228,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,swap,128,128,8,0,136,24,256,192,0,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,random,128,128,0,105,6,239,256,11,234,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,swap,128,128,0,0,128,92,256,238,0,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,random,128,128,0,102,8,242,256,22,228,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,swap,128,128,5,0,133,61,256,220,0,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,random,128,128,1,105,6,237,256,11,237,256,0,0,0,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,swap,128,128,0,0,20,20,256,40,0,256,0,100,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,same class,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,random,128,128,0,89,0,218,256,14,204,256,13,148,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,swap,128,128,1,0,91,88,256,180,0,256,2,135,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,same class,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,random,128,128,0,110,0,252,256,17,235,256,2,169,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,swap,128,128,4,0,87,43,256,149,0,256,0,127,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,same class,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,random,128,128,0,104,1,229,256,5,224,256,7,159,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,swap,128,128,0,0,103,101,256,206,0,256,17,133,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,same class,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,random,128,128,0,96,0,219,256,11,209,256,6,152,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,swap,128,128,0,0,123,95,256,239,0,256,32,137,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,same class,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,random,128,128,0,107,3,247,256,17,233,256,3,166,174,0,0,0,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,swap,128,128,0,0,132,124,256,256,0,256,0,0,0,128,128,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,random,128,128,0,106,7,249,256,20,235,256,0,0,0,10,244,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,swap,128,128,5,0,162,94,256,256,0,256,0,0,0,148,106,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,random,128,128,0,113,1,255,256,8,246,256,0,0,0,7,248,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,swap,128,128,7,0,167,89,256,256,0,256,0,0,0,146,109,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,random,128,128,0,115,2,252,256,2,247,256,0,0,0,4,250,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,swap,128,128,0,0,141,115,256,256,0,256,0,0,0,129,127,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,random,128,128,0,110,4,251,256,13,241,256,0,0,0,9,246,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,swap,128,128,0,0,136,120,256,256,0,256,0,0,0,132,122,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,random,128,128,0,109,1,255,256,14,238,256,0,0,0,6,249,256,0,0,0
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,swap,128,128,0,0,128,123,256,255,0,256,0,0,0,0,0,0,255,0,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,random,128,128,0,107,9,243,256,20,234,256,0,0,0,0,0,0,18,236,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,swap,128,128,5,0,133,96,256,245,0,256,0,0,0,0,0,0,245,0,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,random,128,128,0,108,6,244,256,6,245,256,0,0,0,0,0,0,14,237,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,swap,128,128,5,0,133,15,256,168,0,256,0,0,0,0,0,0,168,0,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,random,128,128,0,89,12,224,256,12,221,256,0,0,0,0,0,0,19,216,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,swap,128,128,3,0,131,56,256,206,0,256,0,0,0,0,0,0,206,0,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,random,128,128,0,96,12,236,256,19,230,256,0,0,0,0,0,0,19,228,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,swap,128,128,2,0,130,50,256,199,0,256,0,0,0,0,0,0,199,0,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,random,128,128,0,104,10,241,256,10,240,256,0,0,0,0,0,0,20,230,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,swap,128,128,1,0,110,84,256,194,0,256,32,94,154,116,59,256,194,0,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,same class,128,128,0,128,0,256,256,0,256,256,0,154,154,0,256,256,0,256,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,random,128,128,0,88,0,222,256,11,210,256,15,129,154,4,217,256,14,207,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,swap,128,128,0,0,127,125,256,252,0,256,19,133,154,131,105,256,252,0,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,same class,128,128,0,128,0,256,256,0,256,256,0,154,154,0,256,256,0,256,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,random,128,128,0,105,3,249,256,12,240,256,2,152,154,4,248,256,15,237,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,swap,128,128,0,0,127,123,256,250,0,256,31,120,154,155,10,256,250,0,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,same class,128,128,0,128,0,256,256,0,256,256,0,154,154,0,256,256,0,256,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,random,128,128,0,89,1,221,256,7,213,256,7,135,154,2,216,256,13,206,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,swap,128,128,0,0,129,127,256,256,0,256,40,114,154,175,42,256,256,0,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,same class,128,128,0,128,0,256,256,0,256,256,0,154,154,0,256,256,0,256,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,random,128,128,0,96,4,240,256,12,231,256,7,144,154,7,235,256,12,231,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,swap,128,128,0,0,128,126,256,254,0,256,45,108,154,130,32,256,254,0,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,same class,128,128,0,128,0,256,256,0,256,256,0,154,154,0,256,256,0,256,256
+F032,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,random,128,128,0,104,2,238,256,8,231,256,4,145,154,3,234,256,15,224,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,swap,128,128,0,101,26,229,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,swap,128,128,0,59,68,187,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,swap,128,128,0,3,125,131,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,random,128,128,0,126,2,254,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,swap,128,128,0,32,96,160,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,random,128,128,0,126,1,254,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,swap,128,128,0,23,105,151,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,random,128,128,0,125,0,253,256,0,256,256,0,0,0,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,swap,128,128,0,111,14,236,256,0,250,256,0,177,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,same class,128,128,0,128,0,256,256,0,256,256,0,178,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,random,128,128,0,119,0,252,256,0,252,256,7,170,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,swap,128,128,0,56,72,184,256,0,256,256,0,178,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,same class,128,128,0,128,0,256,256,0,256,256,0,178,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,random,128,128,0,126,0,256,256,0,256,256,2,176,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,swap,128,128,0,0,128,128,256,0,256,256,0,178,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,same class,128,128,0,128,0,256,256,0,256,256,0,178,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,random,128,128,0,124,0,256,256,0,256,256,4,174,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,swap,128,128,0,0,128,128,256,0,256,256,0,178,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,same class,128,128,0,128,0,256,256,0,256,256,0,178,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,random,128,128,0,127,1,255,256,0,256,256,0,178,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,swap,128,128,0,2,125,130,256,0,256,256,1,177,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,same class,128,128,0,128,0,256,256,0,256,256,0,178,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,random,128,128,0,125,0,256,256,0,256,256,3,175,178,0,0,0,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,swap,128,128,0,0,3,253,256,1,255,256,0,0,0,128,128,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,random,128,128,0,121,1,255,256,0,256,256,0,0,0,6,250,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,swap,128,128,0,0,1,255,256,41,215,256,0,0,0,128,128,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,random,128,128,0,126,0,256,256,0,256,256,0,0,0,2,254,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,swap,128,128,0,0,25,231,256,14,242,256,0,0,0,128,128,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,random,128,128,0,125,1,255,256,0,256,256,0,0,0,3,253,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,swap,128,128,0,0,35,221,256,0,256,256,0,0,0,128,128,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,random,128,128,0,125,0,256,256,0,256,256,0,0,0,3,253,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,swap,128,128,0,0,18,238,256,13,243,256,0,0,0,128,128,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,swap,128,128,0,112,14,240,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,swap,128,128,0,106,12,242,256,9,247,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,random,128,128,0,125,1,252,256,0,254,256,0,0,0,0,0,0,0,254,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,swap,128,128,0,28,99,156,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,random,128,128,0,125,3,253,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,swap,128,128,0,70,56,198,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,random,128,128,0,126,0,253,256,0,254,256,0,0,0,0,0,0,0,254,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,swap,128,128,0,83,44,211,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,random,128,128,0,124,2,251,256,0,254,256,0,0,0,0,0,0,0,254,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,swap,128,128,0,1,2,254,256,41,215,256,27,103,130,127,129,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,same class,128,128,0,128,0,256,256,0,256,256,0,130,130,0,256,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,random,128,128,0,120,0,256,256,0,256,256,6,124,130,3,253,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,swap,128,128,0,0,50,206,256,12,244,256,7,123,130,128,128,256,3,253,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,same class,128,128,0,128,0,256,256,0,256,256,0,130,130,0,256,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,random,128,128,0,127,0,256,256,0,256,256,1,129,130,0,256,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,swap,128,128,0,4,26,230,256,29,227,256,15,115,130,123,133,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,same class,128,128,0,128,0,256,256,0,256,256,0,130,130,0,256,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,random,128,128,0,127,0,256,256,0,256,256,1,129,130,0,256,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,swap,128,128,0,1,74,181,256,65,191,256,10,120,130,121,135,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,same class,128,128,0,128,0,256,256,0,256,256,0,130,130,0,256,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,random,128,128,0,124,0,256,256,0,256,256,4,126,130,0,256,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,swap,128,128,0,3,76,179,256,79,177,256,48,82,130,117,139,256,9,247,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,same class,128,128,0,128,0,256,256,0,256,256,0,130,130,0,256,256,0,256,256
+F033,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,random,128,128,0,124,1,255,256,1,255,256,2,128,130,1,255,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,swap,128,128,0,8,120,136,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,swap,128,128,0,0,128,128,256,1,255,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,random,128,128,0,127,1,255,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,swap,128,128,0,0,128,128,256,1,255,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,swap,128,128,0,0,128,128,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,swap,128,128,0,0,128,128,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,swap,128,128,0,111,13,235,256,0,248,256,0,184,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,same class,128,128,0,128,0,256,256,0,256,256,0,188,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,0,random,128,128,0,117,0,248,256,0,248,256,8,177,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,swap,128,128,0,35,92,163,256,0,256,256,0,188,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,same class,128,128,0,128,0,256,256,0,256,256,0,188,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,1,random,128,128,0,127,0,256,256,0,256,256,1,187,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,swap,128,128,0,0,122,122,256,0,244,256,0,182,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,same class,128,128,0,128,0,256,256,0,256,256,0,188,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,10,random,128,128,0,121,0,250,256,0,250,256,6,180,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,swap,128,128,0,0,128,128,256,0,256,256,0,188,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,same class,128,128,0,128,0,256,256,0,256,256,0,188,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,37,random,128,128,0,125,0,256,256,0,256,256,3,185,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,swap,128,128,0,4,124,132,256,0,256,256,2,186,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,same class,128,128,0,128,0,256,256,0,256,256,0,188,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,det,80,random,128,128,0,127,0,256,256,0,256,256,1,187,188,0,0,0,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,swap,128,128,0,0,0,256,256,0,256,256,0,0,0,128,128,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,random,128,128,0,127,0,256,256,0,256,256,0,0,0,1,255,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,swap,128,128,0,0,0,256,256,3,253,256,0,0,0,128,128,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,swap,128,128,0,0,15,240,256,5,251,256,0,0,0,128,128,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,random,128,128,0,127,1,255,256,0,256,256,0,0,0,1,255,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,swap,128,128,0,0,30,225,256,1,255,256,0,0,0,128,128,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,random,128,128,0,126,0,256,256,0,256,256,0,0,0,2,254,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,swap,128,128,0,0,10,245,256,4,252,256,0,0,0,128,128,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,swap,128,128,0,7,120,135,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,swap,128,128,0,1,127,129,256,20,235,256,0,0,0,0,0,0,1,255,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,random,128,128,0,127,0,256,256,0,256,256,0,0,0,0,0,0,0,255,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,swap,128,128,0,0,128,128,256,2,254,256,0,0,0,0,0,0,0,255,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,swap,128,128,0,1,127,129,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,swap,128,128,0,1,127,129,256,1,255,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,swap,128,128,0,2,0,254,256,42,212,256,47,116,164,121,133,256,0,254,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,same class,128,128,0,128,0,256,256,0,256,256,0,164,164,0,256,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,0,random,128,128,0,116,0,256,256,2,254,256,10,154,164,0,256,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,swap,128,128,0,0,23,231,256,0,254,256,50,113,164,127,127,256,0,254,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,same class,128,128,0,128,0,256,256,0,256,256,0,164,164,0,256,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,1,random,128,128,0,127,0,256,256,1,255,256,0,164,164,0,256,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,swap,128,128,0,0,2,254,256,4,252,256,78,86,164,128,128,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,same class,128,128,0,128,0,256,256,0,256,256,0,164,164,0,256,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,10,random,128,128,0,122,0,256,256,2,254,256,4,160,164,0,256,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,swap,128,128,0,6,1,255,256,10,246,256,36,128,164,119,136,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,same class,128,128,0,128,0,256,256,0,256,256,0,164,164,0,256,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,37,random,128,128,0,125,0,256,256,0,256,256,3,161,164,0,256,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,swap,128,128,0,0,20,236,256,28,228,256,75,89,164,128,128,256,2,254,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,same class,128,128,0,128,0,256,256,0,256,256,0,164,164,0,256,256,0,256,256
+F034,intransitive (2),trained,matrix subject relativizer 1,matrix subject relativizer 2,full,80,random,128,128,0,124,1,255,256,1,255,256,2,162,164,0,256,256,0,256,256
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,swap,128,125,3,0,128,122,250,250,0,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,same class,128,125,0,125,0,250,250,0,250,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,0,random,128,125,0,99,12,236,250,12,236,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,swap,128,125,101,0,226,21,250,250,0,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,same class,128,125,0,125,0,250,250,0,250,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,1,random,128,125,0,91,11,216,250,15,216,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,swap,128,125,120,0,245,0,250,249,0,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,same class,128,125,0,125,0,250,250,0,250,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,10,random,128,125,0,99,7,229,250,12,218,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,swap,128,125,106,0,231,11,250,249,0,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,same class,128,125,0,125,0,250,250,0,250,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,37,random,128,125,0,91,19,215,250,10,226,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,swap,128,125,120,0,245,0,250,249,0,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,same class,128,125,0,125,0,250,250,0,250,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,bare,80,random,128,125,0,104,10,229,250,5,234,250,0,0,0,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,0,swap,128,120,0,0,4,4,240,8,0,240,0,77,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,0,same class,128,120,0,120,0,240,240,0,240,240,0,152,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,0,random,128,120,0,86,1,195,240,6,190,240,12,124,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,1,swap,128,120,10,0,118,74,240,194,0,240,6,123,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,1,same class,128,120,0,120,0,240,240,0,240,240,0,152,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,1,random,128,120,0,109,2,234,240,5,230,240,0,150,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,10,swap,128,120,26,0,108,2,240,114,0,240,0,102,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,10,same class,128,120,0,120,0,240,240,0,240,240,0,152,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,10,random,128,120,0,96,1,213,240,4,209,240,7,138,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,37,swap,128,120,11,0,96,35,240,152,0,240,2,107,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,37,same class,128,120,0,120,0,240,240,0,240,240,0,152,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,37,random,128,120,0,92,3,210,240,4,209,240,8,135,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,80,swap,128,120,22,0,142,24,240,190,0,240,36,96,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,80,same class,128,120,0,120,0,240,240,0,240,240,0,152,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,det,80,random,128,120,0,101,1,220,240,4,220,240,2,142,152,0,0,0,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,swap,128,16,0,0,32,0,32,32,0,32,0,0,0,16,16,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,same class,128,16,0,16,0,32,32,0,32,32,0,0,0,0,32,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,0,random,128,16,0,14,1,31,32,2,30,32,0,0,0,1,31,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,swap,128,16,10,0,32,0,32,32,0,32,0,0,0,26,6,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,same class,128,16,0,16,0,32,32,0,32,32,0,0,0,0,32,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,1,random,128,16,0,13,1,31,32,2,29,32,0,0,0,1,30,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,swap,128,16,10,0,32,0,32,32,0,32,0,0,0,31,0,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,same class,128,16,0,16,0,32,32,0,32,32,0,0,0,0,32,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,10,random,128,16,0,13,0,32,32,0,32,32,0,0,0,2,30,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,swap,128,16,14,0,32,0,32,32,0,32,0,0,0,30,2,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,same class,128,16,0,16,0,32,32,0,32,32,0,0,0,0,32,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,37,random,128,16,0,13,2,30,32,3,29,32,0,0,0,2,28,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,swap,128,16,15,0,32,0,32,32,0,32,0,0,0,31,1,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,same class,128,16,0,16,0,32,32,0,32,32,0,0,0,0,32,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adj,80,random,128,16,0,15,0,32,32,0,32,32,0,0,0,0,31,32,0,0,0
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,swap,128,111,18,0,129,92,222,222,0,222,0,0,0,0,0,0,222,0,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,same class,128,111,0,111,0,222,222,0,222,222,0,0,0,0,0,0,0,222,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,0,random,128,111,0,75,15,197,222,23,191,222,0,0,0,0,0,0,18,197,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,swap,128,111,69,0,180,35,222,221,0,222,0,0,0,0,0,0,221,0,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,same class,128,111,0,111,0,222,222,0,222,222,0,0,0,0,0,0,0,222,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,1,random,128,111,0,93,8,208,222,6,210,222,0,0,0,0,0,0,10,206,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,swap,128,111,110,0,221,0,222,222,0,222,0,0,0,0,0,0,222,0,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,same class,128,111,0,111,0,222,222,0,222,222,0,0,0,0,0,0,0,222,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,10,random,128,111,0,86,5,192,222,2,196,222,0,0,0,0,0,0,4,195,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,swap,128,111,109,0,220,1,222,222,0,222,0,0,0,0,0,0,222,0,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,same class,128,111,0,111,0,222,222,0,222,222,0,0,0,0,0,0,0,222,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,37,random,128,111,0,86,11,200,222,8,204,222,0,0,0,0,0,0,13,199,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,swap,128,111,110,0,221,0,222,222,0,222,0,0,0,0,0,0,222,0,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,same class,128,111,0,111,0,222,222,0,222,222,0,0,0,0,0,0,0,222,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,adv,80,random,128,111,0,92,9,204,222,7,208,222,0,0,0,0,0,0,9,207,222
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,0,swap,128,82,3,0,24,0,164,24,0,164,0,56,104,17,5,164,24,0,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,0,same class,128,82,0,82,0,164,164,0,164,164,0,104,104,0,164,164,0,164,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,0,random,128,82,0,42,0,120,164,4,116,164,13,80,104,2,115,164,6,114,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,1,swap,128,82,4,0,126,6,164,132,0,164,7,82,104,77,12,164,132,0,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,1,same class,128,82,0,82,0,164,164,0,164,164,0,104,104,0,164,164,0,164,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,1,random,128,82,0,61,1,147,164,3,145,164,3,97,104,0,148,164,2,146,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,10,swap,128,82,17,0,145,3,164,148,0,164,15,81,104,117,0,164,148,0,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,10,same class,128,82,0,82,0,164,164,0,164,164,0,104,104,0,164,164,0,164,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,10,random,128,82,0,58,3,141,164,4,139,164,3,94,104,3,137,164,3,141,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,37,swap,128,82,17,0,164,0,164,164,0,164,33,71,104,130,5,164,164,0,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,37,same class,128,82,0,82,0,164,164,0,164,164,0,104,104,0,164,164,0,164,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,37,random,128,82,0,58,5,152,164,5,150,164,5,96,104,8,150,164,4,153,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,80,swap,128,82,9,0,158,2,164,160,0,164,38,64,104,105,0,164,160,0,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,80,same class,128,82,0,82,0,164,164,0,164,164,0,104,104,0,164,164,0,164,164
+F039,"(2,0)",held out,matrix subject relativizer 1,matrix subject relativizer 2,full,80,random,128,82,0,53,3,134,164,4,131,164,7,87,104,0,133,164,3,132,164
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,0,swap,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,0,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,1,swap,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,1,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,10,swap,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,10,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,37,swap,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,37,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,80,swap,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,80,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,0,swap,128,128,0,127,0,256,256,1,255,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,0,same class,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,0,random,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,1,swap,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,1,same class,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,1,random,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,10,swap,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,10,same class,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,10,random,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,37,swap,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,37,same class,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,37,random,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,80,swap,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,80,same class,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,80,random,128,128,0,128,0,256,256,0,256,256,0,174,174,0,0,0,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,0,swap,128,128,0,113,15,241,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,0,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,1,swap,128,128,0,126,2,254,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,1,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,10,swap,128,128,0,125,3,253,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,10,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,37,swap,128,128,0,119,9,247,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,37,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,80,swap,128,128,0,127,1,255,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,80,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,0,swap,128,128,0,125,0,256,256,3,253,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,0,random,128,128,0,127,0,256,256,1,255,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,1,swap,128,128,0,121,0,256,256,6,250,256,0,0,0,0,0,0,1,255,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,1,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,10,swap,128,128,0,126,0,256,256,2,254,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,10,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,37,swap,128,128,0,120,0,256,256,8,248,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,37,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,80,swap,128,128,0,127,0,256,256,1,255,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,80,random,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,0,swap,128,128,0,127,1,255,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,0,same class,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,0,random,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,1,swap,128,128,0,125,3,253,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,1,same class,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,1,random,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,10,swap,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,10,same class,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,10,random,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,37,swap,128,128,0,127,1,255,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,37,same class,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,37,random,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,80,swap,128,128,0,127,1,255,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,80,same class,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F047,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,80,random,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,0,swap,128,128,0,16,0,248,256,19,132,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,0,random,128,128,0,102,0,239,256,2,242,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,1,swap,128,128,0,2,0,238,256,51,84,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,1,random,128,128,0,88,1,230,256,5,221,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,10,swap,128,128,0,0,0,207,256,23,109,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,10,random,128,128,0,100,0,235,256,6,230,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,37,swap,128,128,0,0,0,148,256,50,80,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,37,random,128,128,0,79,0,212,256,3,212,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,80,swap,128,128,0,4,0,228,256,22,118,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,bare,80,random,128,128,0,95,0,231,256,2,230,256,0,0,0,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,0,swap,128,128,0,55,0,256,256,0,183,256,0,182,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,0,same class,128,128,0,128,0,256,256,0,256,256,0,182,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,0,random,128,128,0,112,0,230,256,0,227,256,2,172,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,1,swap,128,128,0,28,0,256,256,0,156,256,0,182,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,1,same class,128,128,0,128,0,256,256,0,256,256,0,182,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,1,random,128,128,0,106,0,223,256,0,218,256,1,173,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,10,swap,128,128,0,46,0,252,256,0,172,256,0,180,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,10,same class,128,128,0,128,0,256,256,0,256,256,0,182,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,10,random,128,128,0,104,0,218,256,0,219,256,7,164,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,37,swap,128,128,0,87,0,256,256,0,215,256,0,182,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,37,same class,128,128,0,128,0,256,256,0,256,256,0,182,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,37,random,128,128,0,123,0,251,256,0,251,256,1,180,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,80,swap,128,128,0,31,0,256,256,1,159,256,0,182,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,80,same class,128,128,0,128,0,256,256,0,256,256,0,182,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,det,80,random,128,128,0,117,0,247,256,0,242,256,2,177,182,0,0,0,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,0,swap,128,128,0,8,0,163,256,1,157,256,0,0,0,1,217,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,0,random,128,128,0,104,0,243,256,1,239,256,0,0,0,0,250,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,1,swap,128,128,0,1,0,155,256,6,128,256,0,0,0,3,216,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,1,random,128,128,0,98,0,235,256,1,235,256,0,0,0,0,240,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,10,swap,128,128,0,0,0,137,256,5,131,256,0,0,0,1,232,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,10,random,128,128,0,104,0,234,256,1,234,256,0,0,0,0,245,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,37,swap,128,128,0,4,0,157,256,4,142,256,0,0,0,2,203,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,37,random,128,128,0,102,0,237,256,0,241,256,0,0,0,0,247,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,80,swap,128,128,0,1,2,168,256,8,128,256,0,0,0,1,229,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adj,80,random,128,128,0,98,0,234,256,1,227,256,0,0,0,0,242,256,0,0,0
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,0,swap,128,128,0,115,1,249,256,6,247,256,0,0,0,0,0,0,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,0,random,128,128,0,110,0,240,256,1,251,256,0,0,0,0,0,0,0,251,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,1,swap,128,128,0,105,0,254,256,2,234,256,0,0,0,0,0,0,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,1,random,128,128,0,112,0,244,256,0,249,256,0,0,0,0,0,0,0,253,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,10,swap,128,128,0,111,1,241,256,1,253,256,0,0,0,0,0,0,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,10,random,128,128,0,99,0,229,256,1,245,256,0,0,0,0,0,0,1,248,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,37,swap,128,128,0,85,1,222,256,5,228,256,0,0,0,0,0,0,0,245,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,37,random,128,128,0,104,0,235,256,0,245,256,0,0,0,0,0,0,1,247,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,80,swap,128,128,0,109,1,243,256,1,243,256,0,0,0,0,0,0,0,252,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,adv,80,random,128,128,0,108,0,239,256,0,246,256,0,0,0,0,0,0,0,246,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,0,swap,128,128,0,124,0,252,256,0,255,256,0,162,162,0,254,256,0,255,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,0,same class,128,128,0,128,0,256,256,0,256,256,0,162,162,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,0,random,128,128,0,115,0,230,256,0,230,256,1,155,162,0,230,256,0,230,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,1,swap,128,128,0,128,0,256,256,0,256,256,0,162,162,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,1,same class,128,128,0,128,0,256,256,0,256,256,0,162,162,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,1,random,128,128,0,125,0,250,256,0,250,256,0,162,162,0,250,256,0,250,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,10,swap,128,128,0,128,0,256,256,0,256,256,0,162,162,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,10,same class,128,128,0,128,0,256,256,0,256,256,0,162,162,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,10,random,128,128,0,127,0,256,256,0,256,256,1,161,162,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,37,swap,128,128,0,127,0,255,256,0,256,256,0,162,162,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,37,same class,128,128,0,128,0,256,256,0,256,256,0,162,162,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,37,random,128,128,0,126,0,256,256,0,256,256,1,161,162,0,256,256,0,255,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,80,swap,128,128,0,128,0,256,256,0,256,256,0,162,162,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,80,same class,128,128,0,128,0,256,256,0,256,256,0,162,162,0,256,256,0,256,256
+F049,"(0,2)",trained,matrix object relativizer 1,matrix object relativizer 2,full,80,random,128,128,0,124,0,256,256,0,255,256,0,162,162,0,256,256,0,252,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,0,swap,128,128,0,8,0,103,256,28,154,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,0,random,128,128,0,106,0,237,256,3,241,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,1,swap,128,128,0,0,0,53,256,24,80,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,1,random,128,128,0,103,1,225,256,2,229,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,10,swap,128,128,0,0,0,57,256,9,105,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,10,random,128,128,0,102,0,220,256,1,227,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,37,swap,128,128,0,5,0,17,256,3,15,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,37,random,128,128,0,105,2,224,256,2,220,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,80,swap,128,128,0,0,0,0,256,0,0,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,bare,80,random,128,128,0,109,0,229,256,1,225,256,0,0,0,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,0,swap,128,128,0,41,2,110,256,0,112,256,6,67,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,0,same class,128,128,0,128,0,256,256,0,256,256,0,182,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,0,random,128,128,0,107,1,227,256,0,230,256,0,163,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,1,swap,128,128,0,32,2,143,256,1,145,256,12,77,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,1,same class,128,128,0,128,0,256,256,0,256,256,0,182,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,1,random,128,128,0,115,2,245,256,3,242,256,0,174,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,10,swap,128,128,0,32,20,155,256,21,155,256,11,96,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,10,same class,128,128,0,128,0,256,256,0,256,256,0,182,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,10,random,128,128,0,115,0,240,256,1,237,256,0,173,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,37,swap,128,128,0,26,36,169,256,8,198,256,14,98,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,37,same class,128,128,0,128,0,256,256,0,256,256,0,182,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,37,random,128,128,0,108,0,229,256,1,228,256,2,164,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,80,swap,128,128,0,70,1,215,256,0,216,256,13,124,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,80,same class,128,128,0,128,0,256,256,0,256,256,0,182,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,det,80,random,128,128,0,117,2,241,256,1,242,256,2,179,182,0,0,0,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,0,swap,128,128,0,0,187,51,256,149,94,256,0,0,0,0,116,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,0,random,128,128,0,71,3,238,256,6,236,256,0,0,0,1,206,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,1,swap,128,128,0,0,198,56,256,141,114,256,0,0,0,0,128,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,1,random,128,128,0,92,2,235,256,2,234,256,0,0,0,0,223,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,10,swap,128,128,0,0,183,62,256,153,101,256,0,0,0,0,126,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,10,random,128,128,0,74,4,225,256,3,231,256,0,0,0,1,207,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,37,swap,128,128,0,0,197,36,256,105,148,256,0,0,0,0,125,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,37,random,128,128,0,64,3,220,256,3,232,256,0,0,0,0,195,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,80,swap,128,128,0,1,171,77,256,72,182,256,0,0,0,0,129,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adj,80,random,128,128,0,78,6,220,256,5,227,256,0,0,0,1,210,256,0,0,0
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,0,swap,128,128,0,0,0,61,256,60,62,256,0,0,0,0,0,0,61,61,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,0,random,128,128,0,105,1,232,256,3,237,256,0,0,0,0,0,0,3,241,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,1,swap,128,128,0,0,0,20,256,20,20,256,0,0,0,0,0,0,21,19,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,1,random,128,128,0,109,0,231,256,2,230,256,0,0,0,0,0,0,2,233,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,10,swap,128,128,0,0,0,18,256,15,21,256,0,0,0,0,0,0,17,19,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,10,random,128,128,0,101,0,223,256,1,223,256,0,0,0,0,0,0,3,225,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,37,swap,128,128,0,0,0,0,256,0,4,256,0,0,0,0,0,0,0,4,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,37,random,128,128,0,102,2,226,256,3,224,256,0,0,0,0,0,0,3,228,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,80,swap,128,128,0,0,0,0,256,0,1,256,0,0,0,0,0,0,0,0,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,adv,80,random,128,128,0,107,0,229,256,1,223,256,0,0,0,0,0,0,1,229,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,0,swap,128,128,0,0,0,0,256,0,0,256,0,0,196,0,0,256,0,0,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,0,same class,128,128,0,128,0,256,256,0,256,256,0,196,196,0,256,256,0,256,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,0,random,128,128,0,90,0,199,256,0,198,256,0,150,196,0,197,256,1,198,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,1,swap,128,128,0,0,0,0,256,0,0,256,0,0,196,0,0,256,0,0,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,1,same class,128,128,0,128,0,256,256,0,256,256,0,196,196,0,256,256,0,256,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,1,random,128,128,0,101,0,213,256,0,213,256,0,161,196,0,214,256,0,215,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,10,swap,128,128,0,0,1,3,256,1,3,256,0,0,196,0,4,256,1,3,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,10,same class,128,128,0,128,0,256,256,0,256,256,0,196,196,0,256,256,0,256,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,10,random,128,128,0,96,2,213,256,2,209,256,0,165,196,0,215,256,1,215,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,37,swap,128,128,0,29,48,150,256,5,193,256,12,130,196,0,165,256,3,195,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,37,same class,128,128,0,128,0,256,256,0,256,256,0,196,196,0,256,256,0,256,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,37,random,128,128,0,102,4,229,256,3,229,256,1,183,196,3,228,256,3,231,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,80,swap,128,128,0,0,15,29,256,11,33,256,4,22,196,0,44,256,8,36,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,80,same class,128,128,0,128,0,256,256,0,256,256,0,196,196,0,256,256,0,256,256
+F017,"(1,1)",held out,matrix subject relativizer 1,matrix object relativizer 1,full,80,random,128,128,0,106,1,230,256,0,228,256,2,177,196,0,227,256,0,230,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,0,swap,128,128,0,0,100,127,256,149,20,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,0,random,128,128,0,44,5,173,256,5,182,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,1,swap,128,128,0,0,127,128,256,244,3,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,1,random,128,128,0,47,11,183,256,12,192,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,10,swap,128,128,0,0,128,128,256,248,6,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,10,random,128,128,0,41,9,172,256,11,178,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,37,swap,128,128,0,0,127,128,256,166,4,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,37,random,128,128,0,53,2,188,256,8,191,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,80,swap,128,128,0,0,128,128,256,243,7,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,bare,80,random,128,128,0,52,7,185,256,2,183,256,0,0,0,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,0,swap,128,128,0,0,8,127,256,123,11,256,43,57,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,0,same class,128,128,0,128,0,256,256,0,256,256,0,160,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,0,random,128,128,0,46,3,181,256,1,186,256,18,115,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,1,swap,128,128,0,0,76,128,256,190,14,256,20,114,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,1,same class,128,128,0,128,0,256,256,0,256,256,0,160,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,1,random,128,128,0,62,5,208,256,3,203,256,8,137,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,10,swap,128,128,0,0,72,128,256,187,12,256,28,95,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,10,same class,128,128,0,128,0,256,256,0,256,256,0,160,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,10,random,128,128,0,57,2,204,256,5,197,256,9,131,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,37,swap,128,128,0,0,17,128,256,109,35,256,34,75,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,37,same class,128,128,0,128,0,256,256,0,256,256,0,160,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,37,random,128,128,0,54,2,196,256,2,196,256,11,133,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,80,swap,128,128,0,0,89,128,256,173,42,256,13,127,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,80,same class,128,128,0,128,0,256,256,0,256,256,0,160,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,det,80,random,128,128,0,61,7,204,256,5,207,256,8,138,160,0,0,0,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,0,swap,128,128,0,0,227,0,256,184,14,256,0,0,0,125,124,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,0,random,128,128,0,26,0,153,256,3,174,256,0,0,0,4,154,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,1,swap,128,128,0,0,245,0,256,218,7,256,0,0,0,126,127,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,1,random,128,128,0,41,0,176,256,3,182,256,0,0,0,2,184,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,10,swap,128,128,0,0,254,0,256,238,0,256,0,0,0,128,126,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,10,random,128,128,0,43,3,172,256,6,185,256,0,0,0,8,183,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,37,swap,128,128,0,0,245,0,256,240,1,256,0,0,0,128,128,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,37,random,128,128,0,31,6,151,256,7,176,256,0,0,0,9,166,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,80,swap,128,128,0,0,249,0,256,215,13,256,0,0,0,126,128,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,256,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adj,80,random,128,128,0,40,6,171,256,11,173,256,0,0,0,15,182,256,0,0,0
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,0,swap,128,128,0,0,124,128,256,130,7,256,0,0,0,0,0,0,206,0,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,0,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,0,random,128,128,0,37,0,167,256,5,166,256,0,0,0,0,0,0,7,179,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,1,swap,128,128,0,0,128,128,256,170,20,256,0,0,0,0,0,0,254,0,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,1,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,1,random,128,128,0,46,10,191,256,4,177,256,0,0,0,0,0,0,7,176,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,10,swap,128,128,0,0,128,128,256,163,15,256,0,0,0,0,0,0,251,0,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,10,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,10,random,128,128,0,39,6,183,256,12,166,256,0,0,0,0,0,0,17,175,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,37,swap,128,128,0,0,125,128,256,128,5,256,0,0,0,0,0,0,162,0,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,37,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,37,random,128,128,0,43,1,191,256,7,169,256,0,0,0,0,0,0,10,180,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,80,swap,128,128,0,0,128,128,256,137,8,256,0,0,0,0,0,0,229,1,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,80,same class,128,128,0,128,0,256,256,0,256,256,0,0,0,0,0,0,0,256,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,adv,80,random,128,128,0,52,3,196,256,5,170,256,0,0,0,0,0,0,8,182,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,0,swap,128,128,0,0,142,0,256,123,18,256,45,73,170,44,124,256,162,0,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,0,same class,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,0,random,128,128,0,30,1,173,256,3,170,256,14,135,170,1,175,256,3,183,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,1,swap,128,128,0,0,202,0,256,140,46,256,29,109,170,83,128,256,211,0,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,1,same class,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,1,random,128,128,0,40,1,177,256,6,182,256,10,144,170,3,197,256,2,183,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,10,swap,128,128,0,0,193,0,256,135,18,256,38,83,170,76,113,256,178,0,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,10,same class,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,10,random,128,128,0,24,2,172,256,8,168,256,17,132,170,5,172,256,9,170,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,37,swap,128,128,0,0,139,0,256,125,6,256,39,89,170,22,106,256,135,0,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,37,same class,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,37,random,128,128,0,29,0,171,256,3,169,256,13,132,170,6,174,256,2,173,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,80,swap,128,128,0,0,188,0,256,154,17,256,21,125,170,73,128,256,197,0,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,80,same class,128,128,0,128,0,256,256,0,256,256,0,170,170,0,256,256,0,256,256
+F125,"(2,2)",trained,matrix subject relativizer 1,matrix object relativizer 1,full,80,random,128,128,0,38,2,169,256,3,180,256,15,134,170,6,182,256,7,178,256

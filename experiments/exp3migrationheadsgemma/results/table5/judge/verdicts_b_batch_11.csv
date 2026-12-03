@@ -1,0 +1,76 @@
+id,kind,words_correct,reason
+korean-21-022,missing_or_extra,0,cow and grabs missing; only one subject-side clause (dog lifted eagle)
+japanese-11-044,not_relative,0,subject clause rendered as と 'when' clause; object clause nominalised with の
+japanese-11-027,same,1,
+korean-02-031,attachment_changed,0,nested clause chain sits on the main subject (cow-가) and sheep is the object; roles of main nouns reversed; shrimp for crab
+japanese-10-045,gap_changed,0,蛇に従う: pig follows snake (snake marked に) where snake-SUBJ follows pig expected
+japanese-01-014,same,1,
+korean-12-020,same,0,inner clause nouns swapped: sheep-OBJ ignores dog instead of dog-OBJ ignores sheep
+japanese-20-033,missing_or_extra,0,fish repeated; grabs clause has both 魚を and 犬が so no gap
+korean-22-017,gap_changed,0,inner object-side clause has 새를 (subject gap) where crab-SUBJ expected; main object marked 가 (two subjects); butterfly/sandpiper wrong words
+japanese-11-049,not_relative,0,te-form coordination 怒らせて; no relative clauses
+japanese-20-041,same,0,驚かせる (surprise) for upsets
+korean-01-005,scrambled,0,object before subject; sparrow for crane; 잡아먹는 (catch and eat) for grabs
+korean-10-026,missing_or_extra,0,bee repeated; clause 벌이 개를 구한 has no gap
+japanese-00-001,same,1,
+korean-10-040,gap_changed,0,개가 씹는: dog-SUBJ (object gap) where dog-OBJ bites expected
+korean-11-034,gap_changed,0,object clause 꿀벌이 보는 소: bee-SUBJ object gap where cow-OBJ observes (subject gap) expected
+korean-21-003,attachment_changed,0,subject nesting lost (single clause on crab); dragon-follows clause modifies a dative cow of an added coordinated verb 덤벼들어
+korean-12-027,not_relative,0,object rendered as nominalised 것 clause; cat added
+japanese-22-008,not_relative,0,stem-chain coordination (助け、押し) and ながら; no main clause
+korean-12-036,attachment_changed,0,all clauses stacked on the subject dog-가; main object bare; nonsense nouns 게으름뱅이게벌/게새
+japanese-01-045,scrambled,1,object before subject
+japanese-00-014,same,1,
+korean-02-011,missing_or_extra,0,bites missing; clause 새가 용을 화나게 하는 has no gap; object before subject
+korean-21-024,missing_or_extra,0,extra coordinated clause (goat that lifts bird laughs); goat repeated; nesting of subject clause lost
+japanese-01-013,same,1,
+japanese-12-016,not_relative,0,subject clause rendered as と 'when' clause; rest garbled
+korean-01-033,scrambled,0,object before subject; 놀라게 하는 (surprise) for upsets
+korean-00-003,same,1,
+korean-22-037,passive,0,passives 물리는 and 끌려간다; also coordination 잡아
+korean-02-015,passive,0,passive 물리는; fragment ending in noun 용 with no main clause
+japanese-11-009,passive,0,main verb passive 抱かれる; subject clause as stem chain 観察し
+korean-11-005,same,0,까마귀 (crow) for crane
+korean-10-025,same,1,
+japanese-20-023,same,1,
+japanese-22-044,not_relative,0,stem chain 噛み and の-nominalised clause; chicken repeated
+japanese-21-012,missing_or_extra,0,cat repeated; upsets clause has both 蛇が and 猫を so no gap
+japanese-02-003,same,1,
+korean-02-023,gap_changed,0,inner clause 게방을 방문하는: object marked (subject gap) where crab-SUBJ visits expected; 게방 not crab
+korean-00-033,same,1,
+japanese-20-038,missing_or_extra,0,mocks missing; 魚が鳥を掴む clause has no gap
+korean-12-000,not_relative,0,coordination 끌고 가 / 방문하여
+japanese-01-025,gap_changed,0,蜂を追いかける: bee-OBJ (subject gap) where bee-SUBJ follows expected; 押しる ungrammatical
+korean-12-047,missing_or_extra,0,crane and observes repeated; watches/upsets missing; no main verb (ends in adnominal 끄는)
+japanese-02-001,passive,0,passive 蜂に噛まれる
+japanese-20-017,not_relative,0,te-form/stem coordination; Korean 끌って mixed in; frog added
+japanese-10-000,not_relative,0,te-form coordination 噛んで
+korean-10-016,not_relative,0,coordination 밀어; eagle for crane
+korean-21-029,missing_or_extra,0,cat added; dog-가 then clause with insect-를 and no gap; main subject dragon-은
+korean-12-022,same,1,
+korean-01-045,same,1,
+japanese-12-006,not_relative,0,object clause rendered as 助けた後の 'after' phrase; pushes missing
+korean-21-018,same,1,
+korean-10-033,same,1,
+japanese-01-047,same,1,
+korean-20-023,same,1,
+japanese-02-043,same,1,
+japanese-12-038,missing_or_extra,0,visits missing; bee rendered as genitive 狼の蜜 (honey); crow for pigeon
+japanese-02-042,missing_or_extra,0,extra noun (pigeon and bird); rescues clause has both subject and object; clause chain on wolf the main subject
+korean-01-016,same,1,
+japanese-11-023,gap_changed,0,鳥を追う熊: bird-OBJ (subject gap) where bird-SUBJ follows expected
+korean-02-047,missing_or_extra,0,observes missing and nesting lost; bird as main subject; germanium for crab
+japanese-21-016,not_relative,0,stem-chain coordination 蹴り
+korean-00-038,same,1,
+japanese-20-010,not_relative,0,stem-chain coordination 噛み
+korean-21-049,same,0,inner nouns swapped (goat-에게 visits; bird-OBJ grabs); goat for sheep; 게이지 (gauge) for crab
+korean-21-002,gap_changed,0,inner clause 새를 비웃는: bird-OBJ (subject gap) where bird-SUBJ mocks expected; 지키는 (guards) for watches
+japanese-22-014,gap_changed,0,豚を訪ねる: pig-OBJ (subject gap) where pig-SUBJ visits expected; pigeon and sheep swapped
+korean-00-047,same,1,
+korean-01-023,same,1,
+japanese-12-015,gap_changed,0,鶏を訪れる: chicken-OBJ (subject gap) where chicken-SUBJ visits expected
+japanese-00-041,same,1,
+japanese-22-030,same,0,watches left in English (watching の)
+korean-20-026,missing_or_extra,0,rescues missing; 학이 게를 끌고 다니는 clause has no gap
+japanese-21-044,not_relative,0,te-form coordination 訪ねて inside subject clause; cat repeated
+korean-22-014,missing_or_extra,0,clauses and nouns repeated (bird-following twice; cow twice); main clause existential 있다

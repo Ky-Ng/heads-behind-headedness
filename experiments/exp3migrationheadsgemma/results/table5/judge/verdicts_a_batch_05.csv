@@ -1,0 +1,76 @@
+id,kind,words_correct,reason
+japanese-01-026,same,1,
+korean-21-039,same,0,crab rendered as 새우 (shrimp)
+korean-10-018,gap_changed,0,"개가 씹는 소: dog marked subject, object-gap clause where subject-gap expected"
+korean-00-027,same,1,
+japanese-00-007,same,1,
+korean-01-036,same,0,cow rendered as 코끼리 (elephant)
+japanese-22-049,missing_or_extra,0,"drags missing (four verbs for five); crane dangling, clauses re-nested"
+japanese-01-016,same,1,
+japanese-02-015,scrambled,0,object pigeon before subject bear; upsets rendered as 崩す (collapse)
+japanese-21-038,same,0,pushes rendered as 追いかける; monkey and bird swapped places
+japanese-00-020,same,1,
+japanese-12-014,other,0,"main object 虎が marked subject; main clause has two subjects, no object"
+korean-01-029,same,1,
+korean-00-041,same,1,
+japanese-11-040,not_relative,0,subject clause rendered as coordination 猿を押し
+korean-02-021,missing_or_extra,0,sheep and ignores missing; crane rendered as 쟁쟁한 혹
+korean-10-042,same,1,
+korean-22-020,missing_or_extra,0,"crab-mocks clause missing (게으름뱅이), turtle added; main clause existential 개가 있다"
+korean-02-004,not_relative,0,relative clauses rendered as coordinated separate clauses
+korean-12-048,missing_or_extra,0,dragon and visits clause missing
+korean-01-000,not_relative,0,relative clause rendered as coordination -하고
+korean-11-044,same,0,upsets rendered as 놀라게 하다 (startle)
+japanese-22-043,gap_changed,0,"鳩を抱きしめる馬: subject-gap on horse where object-gap expected; also passive 鷹に掴まれた and te-form 訪ねて"
+korean-01-019,same,0,crab rendered as 게임 (game); main verb wrapped in 것 같아요
+japanese-12-018,not_relative,0,subject clause rendered as coordination 犬を助け; dog repeated
+japanese-00-018,same,0,follows rendered as 追いかける (chase)
+japanese-10-014,not_relative,0,subject clause rendered as coordination 魚を押し
+korean-11-025,not_relative,0,subject clause rendered as conditional -으면
+japanese-21-032,passive,0,"passive clauses 虎に抱きしめられる, 猿に噛まれる; also coordination"
+japanese-21-011,not_relative,0,clauses rendered as coordination 掴み
+korean-12-040,same,0,"bird and bee swapped, bee as 벌레 (bug), crab as 게미"
+korean-22-013,gap_changed,0,"새를 관찰하는 암소: subject-gap where object-gap expected; rest coordination and garbled"
+korean-00-016,passive,0,"intransitive 놀란다 (be surprised) instead of causative upsets, ungrammatical with object"
+japanese-20-012,attachment_changed,0,"tiger clause not nested in grabs clause, placed in added te-clause 虎を見て; fish repeated"
+korean-01-046,same,0,"crane as 참새 (sparrow), cow as 코끼리 (elephant)"
+japanese-22-047,gap_changed,0,"蛇を訪ねる狼: subject-gap where object-gap expected; main verb drags missing (copula である)"
+korean-11-002,gap_changed,0,"새를 구한 갈매기: subject-gap where object-gap expected on crane; crab missing, bird repeated"
+japanese-20-025,passive,0,passive 蜂に押され; coordination
+korean-22-041,not_relative,0,"relative clause with coordination 잡고; garbled, no main verb"
+japanese-12-005,not_relative,0,"bear-observes clause became main clause; watches missing"
+korean-11-024,not_relative,0,subject clause nominalised with 것
+korean-00-026,same,1,
+japanese-12-003,not_relative,0,clauses nominalised with もの and の
+korean-11-032,same,0,watches rendered as 지키다 (guard)
+korean-21-011,gap_changed,0,"벌레를 구한 새우 and 양을 방문하는 개: subject-gap where object-gap expected; coordination"
+japanese-20-048,not_relative,0,clauses rendered as coordination and 後に
+japanese-20-026,missing_or_extra,0,"cut off without main verb; follows missing"
+japanese-11-007,missing_or_extra,0,"crane's clause and wolf missing; bites as 狙う"
+korean-22-031,gap_changed,0,"소를 방문하는 새게: subject-gap where object-gap expected; also passive 벌에 밀리는"
+korean-12-026,not_relative,0,subject clause rendered as coordination 비웃고; crane-upsets clause missing
+korean-21-034,same,1,
+japanese-20-005,not_relative,0,coordination 叩き and もの; 押しる
+korean-12-002,same,0,upsets rendered as 흔들다 (shake)
+japanese-01-027,missing_or_extra,0,"tiger repeated; clause 蜂が虎を噛む on crane"
+japanese-22-023,gap_changed,0,"魚を蹴る蜂: subject-gap where object-gap expected; also coordination 噛み, pigeon repeated"
+japanese-12-029,missing_or_extra,0,"bird repeated; snake marked が (two subjects); bear clause 熊に従う on second bird"
+japanese-10-035,not_relative,0,clause rendered as coordination 追いかけ
+korean-12-043,not_relative,0,object clause nominalised with 것
+japanese-11-034,same,1,
+korean-22-003,not_relative,0,"coordination 물고; no main clause, ends in noun"
+japanese-01-003,same,1,
+japanese-01-024,same,0,crane rendered as カラス (crow); verb form 押しる
+korean-10-005,same,1,
+japanese-02-010,same,1,
+korean-21-043,gap_changed,0,"게를 놀라게 하는 용: subject-gap where object-gap expected; crane and pushes missing"
+japanese-00-021,same,1,
+japanese-20-028,not_relative,0,"coordination 嘲笑い, もの; drags left in English"
+japanese-02-006,missing_or_extra,0,"horse repeated (馬が inside clause plus 子馬); object before subject"
+japanese-02-031,gap_changed,0,"狐を追う鳥: subject-gap where object-gap expected; grabs missing"
+korean-02-035,scrambled,1,object dragon before subject sheep
+korean-01-008,same,0,"crane as 부엉이 (owl), cow and sheep swapped, sheep as 염소 (goat), upsets as 놀라게 하다"
+japanese-01-010,same,1,
+korean-11-035,same,0,crab rendered as 게이지 (gauge)
+korean-21-031,gap_changed,0,"참새를 보는 용: subject-gap where object-gap expected"
+japanese-21-035,not_relative,0,clauses rendered as coordination 曳き/追いかけ; horse repeated
