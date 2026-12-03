@@ -1,0 +1,76 @@
+id,kind,words_correct,reason
+korean-22-035,missing_or_extra,0,grabs missing; bird 새 twice; garbled chain of subjects (eagle/goat for crane/sheep)
+japanese-02-039,missing_or_extra,0,kicks missing; chicken dangles as extra subject
+japanese-00-035,same,1,
+korean-11-023,same,0,sparrow for crane; 가는 (go) for visits; shrimp for crab; sheep and dog swapped
+japanese-01-037,same,0,watches left in English (watching)
+japanese-00-029,same,1,
+japanese-20-031,same,0,乗る (ride) for upsets
+japanese-22-010,missing_or_extra,0,pushes and chases missing; pig clause tacked on after main verb
+japanese-21-027,same,1,
+japanese-01-004,same,1,
+japanese-02-023,passive,0,main verb passive 追われる; watches as te-form; no main clause
+japanese-02-025,gap_changed,0,snake clause object-gap (monkey drags snake) instead of subject-gap; inner clause on monkey not cat
+japanese-01-019,same,0,watches in English; pushes in Arabic (دفع)
+japanese-11-032,not_relative,0,chicken clause as stem chain 噛み
+korean-22-002,gap_changed,0,bee clause subject-gap (bee observes) instead of object-gap; inner clause nominalised 것
+korean-22-032,not_relative,0,bird clause as -고 coordination (업고); cow and watches missing
+japanese-22-009,missing_or_extra,0,upsets and kicks missing; horse repeated at end; no main verb
+japanese-02-029,not_relative,0,chicken-pushes clause as separate sentence (on dog)
+korean-11-030,gap_changed,0,dragon clause subject-gap (dragon rescued sheep) instead of object-gap
+korean-10-048,same,0,지키는 (guard) for watches
+japanese-21-045,missing_or_extra,0,upsets missing; cat repeated at end; no main verb
+korean-01-032,same,1,
+japanese-20-001,missing_or_extra,0,watches missing; hawk and bird both inside one clause; 落とす (drop) for upsets
+japanese-11-017,same,1,
+korean-01-028,other,0,garbled (Hindi letters; 코 nose; 백호 white tiger); object marked 에게
+japanese-22-039,gap_changed,0,main subject tiger with object-gap clause (deer visits); extra hugs clause; tiger repeated
+korean-02-044,missing_or_extra,0,inner clause (cow mocks crane) missing; goat for sheep
+japanese-01-011,same,1,
+japanese-22-001,not_relative,0,clauses as stem chain coordination (観察し、蹴り上げ)
+japanese-01-031,missing_or_extra,0,watches clause missing (虎の視線で); ターツ nonsense for pigeon
+japanese-11-014,not_relative,0,snake clause as stem chain 蹴り; no main verb
+korean-11-033,not_relative,0,crab clause as if-clause 무시하면
+korean-20-021,gap_changed,0,inner clause subject-gap (shrub ignores bird) instead of object-gap; 관목 shrub for crane
+korean-02-018,not_relative,0,cow clause rendered with -고 (보고) coordination
+japanese-21-043,not_relative,0,snake clause as stem chain 助け
+korean-11-029,same,0,새우 (shrimp) for crab
+japanese-12-013,missing_or_extra,0,visits missing; bear-mocks becomes main clause
+korean-12-042,not_relative,0,bites clause as -어 chain (물어 구한); cow missing; main clause no object
+korean-01-038,same,0,관목 (shrub) for crane
+japanese-01-005,same,1,
+japanese-22-032,missing_or_extra,0,observes missing (snake and crow both in one clause); verbs in English; crow for pigeon
+korean-00-010,same,1,
+korean-02-025,not_relative,0,-고 coordination; cow repeated; extra clause
+korean-22-043,gap_changed,0,dragon clause subject-gap (dragon drags bird); dog repeated; no main verb
+korean-11-036,same,1,
+korean-11-028,same,0,새우 (shrimp) for crab; added 게으른 (lazy)
+korean-10-028,same,1,
+japanese-22-034,not_relative,0,hawk clause as stem chain 嘲笑い
+japanese-10-009,same,1,
+japanese-22-017,passive,0,snake clause passive 噛まれる (bitten by monkey)
+korean-22-010,not_relative,0,dog clause nominalised 것; garbled with extra nouns (goose/nipple/baby)
+korean-11-048,missing_or_extra,0,bird repeated; bee and bird both in one clause; bug/goat for bee/sheep
+japanese-12-033,not_relative,0,monkey clause as te-form + と clause
+korean-20-035,not_relative,0,-고 coordination (비웃고 쪼아); garbled
+korean-12-025,not_relative,0,crane clause as if-clause 무시하면
+korean-20-020,not_relative,0,dog clause as -고 coordination (구하고)
+korean-12-004,gap_changed,0,dragon clause subject-gap (dragon rescued sheep) instead of object-gap
+korean-11-020,missing_or_extra,0,자 (the one) stands in for bird; sparrow and crane both inside clause
+korean-00-017,same,1,
+japanese-10-016,not_relative,0,hawk clause as te-form 訪ねて
+japanese-12-010,missing_or_extra,0,もの (the one) stands in for deer; deer and sheep both inside clause
+japanese-22-007,not_relative,0,clauses as stem chain coordination (蹴り、追いかけ)
+korean-01-003,not_relative,0,-고 coordination (잡고); no main clause
+korean-11-013,same,0,added 게으른 (lazy) on crab
+korean-11-047,same,0,관목 (shrub) for crane
+japanese-02-004,passive,0,chicken clause passive 追われる; inner clause (horse) missing
+japanese-22-022,not_relative,0,clauses as stem chain coordination (押し、噛み)
+korean-11-018,not_relative,0,dragon clause nominalised 것 with -며
+korean-10-039,same,0,뒤집어 놓은 (overturn) for upsets
+korean-21-005,not_relative,0,bird clause nominalised 것; dog repeated; goat added
+korean-00-036,same,1,
+japanese-12-042,missing_or_extra,0,bird and cat each repeated inside their own clauses
+japanese-22-040,gap_changed,0,fish clause subject-gap (fish bites parrot) instead of object-gap; crane as extra subject; parrot added
+korean-22-042,not_relative,0,clauses as -고 / -어 chains (밀고; 들어 구한); no main verb
+japanese-20-037,not_relative,0,rescues clause as stem chain 助け; dog repeated

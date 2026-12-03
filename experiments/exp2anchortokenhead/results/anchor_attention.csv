@@ -1,0 +1,536 @@
+frame_id,construction,split,frame,anchor_class,n_positions,n_most_attended,to_bos,to_matrix_verb,to_subject_relativizer_1,to_subject_relativizer_2,to_object_relativizer_1,to_object_relativizer_2
+F001,intransitive (0),trained,N V,<bos>,32,32,0.9464,0.0000,,,,
+F001,intransitive (0),trained,N V,matrix verb,32,32,0.0047,0.9941,,,,
+F002,"(0,0)",trained,N V N,<bos>,32,32,0.9482,0.0000,,,,
+F002,"(0,0)",trained,N V N,matrix verb,64,64,0.0028,0.9844,,,,
+F003,intransitive (1),held out,N [_ V] V,<bos>,32,32,0.9453,0.0000,0.0000,,,
+F003,intransitive (1),held out,N [_ V] V,matrix verb,32,32,0.0001,0.9953,0.0042,,,
+F003,intransitive (1),held out,N [_ V] V,matrix subject relativizer 1,64,64,0.0227,0.0000,0.9686,,,
+F004,intransitive (1),held out,N [_ V N] V,<bos>,32,32,0.9461,0.0000,0.0000,,,
+F004,intransitive (1),held out,N [_ V N] V,matrix verb,32,32,0.0000,0.9983,0.0015,,,
+F004,intransitive (1),held out,N [_ V N] V,matrix subject relativizer 1,96,96,0.0186,0.0000,0.9651,,,
+F005,intransitive (1),held out,N [N V _] V,<bos>,32,32,0.9461,0.0000,0.0000,,,
+F005,intransitive (1),held out,N [N V _] V,matrix verb,32,32,0.0000,0.9980,0.0018,,,
+F005,intransitive (1),held out,N [N V _] V,matrix subject relativizer 1,96,96,0.0177,0.0000,0.9714,,,
+F006,"(1,0)",held out,N [_ V] V N,<bos>,32,32,0.9463,0.0000,0.0000,,,
+F006,"(1,0)",held out,N [_ V] V N,matrix verb,64,64,0.0002,0.9858,0.0051,,,
+F006,"(1,0)",held out,N [_ V] V N,matrix subject relativizer 1,64,64,0.0240,0.0000,0.9667,,,
+F007,"(1,0)",held out,N [_ V N] V N,<bos>,32,32,0.9459,0.0000,0.0000,,,
+F007,"(1,0)",held out,N [_ V N] V N,matrix verb,64,64,0.0001,0.9941,0.0030,,,
+F007,"(1,0)",held out,N [_ V N] V N,matrix subject relativizer 1,96,96,0.0182,0.0000,0.9657,,,
+F008,"(1,0)",held out,N [N V _] V N,<bos>,32,32,0.9448,0.0000,0.0000,,,
+F008,"(1,0)",held out,N [N V _] V N,matrix verb,64,64,0.0002,0.9932,0.0035,,,
+F008,"(1,0)",held out,N [N V _] V N,matrix subject relativizer 1,96,96,0.0175,0.0000,0.9712,,,
+F009,"(0,1)",held out,N V N [_ V],<bos>,32,32,0.9449,0.0000,,,0.0000,
+F009,"(0,1)",held out,N V N [_ V],matrix verb,64,64,0.0025,0.9854,,,0.0000,
+F009,"(0,1)",held out,N V N [_ V],matrix object relativizer 1,64,64,0.0001,0.0150,,,0.9662,
+F010,"(0,1)",held out,N V N [_ V N],<bos>,32,32,0.9447,0.0000,,,0.0000,
+F010,"(0,1)",held out,N V N [_ V N],matrix verb,64,64,0.0026,0.9850,,,0.0000,
+F010,"(0,1)",held out,N V N [_ V N],matrix object relativizer 1,96,96,0.0001,0.0111,,,0.9575,
+F011,"(0,1)",held out,N V N [N V _],<bos>,32,32,0.9475,0.0000,,,0.0000,
+F011,"(0,1)",held out,N V N [N V _],matrix verb,64,64,0.0027,0.9840,,,0.0000,
+F011,"(0,1)",held out,N V N [N V _],matrix object relativizer 1,96,96,0.0000,0.0098,,,0.9848,
+F012,"(1,1)",held out,N [_ V] V N [_ V],<bos>,32,32,0.9464,0.0000,0.0000,,0.0000,
+F012,"(1,1)",held out,N [_ V] V N [_ V],matrix verb,64,64,0.0002,0.9857,0.0063,,0.0000,
+F012,"(1,1)",held out,N [_ V] V N [_ V],matrix subject relativizer 1,64,64,0.0239,0.0000,0.9673,,0.0000,
+F012,"(1,1)",held out,N [_ V] V N [_ V],matrix object relativizer 1,64,64,0.0000,0.0294,0.0005,,0.9591,
+F013,"(1,1)",held out,N [_ V] V N [_ V N],<bos>,32,32,0.9443,0.0000,0.0000,,0.0000,
+F013,"(1,1)",held out,N [_ V] V N [_ V N],matrix verb,64,64,0.0002,0.9845,0.0063,,0.0000,
+F013,"(1,1)",held out,N [_ V] V N [_ V N],matrix subject relativizer 1,64,64,0.0230,0.0000,0.9683,,0.0000,
+F013,"(1,1)",held out,N [_ V] V N [_ V N],matrix object relativizer 1,96,96,0.0000,0.0199,0.0003,,0.9715,
+F014,"(1,1)",held out,N [_ V] V N [N V _],<bos>,32,32,0.9469,0.0000,0.0000,,0.0000,
+F014,"(1,1)",held out,N [_ V] V N [N V _],matrix verb,64,64,0.0002,0.9853,0.0056,,0.0000,
+F014,"(1,1)",held out,N [_ V] V N [N V _],matrix subject relativizer 1,64,64,0.0240,0.0000,0.9672,,0.0000,
+F014,"(1,1)",held out,N [_ V] V N [N V _],matrix object relativizer 1,96,96,0.0000,0.0206,0.0003,,0.9753,
+F015,"(1,1)",held out,N [_ V N] V N [_ V],<bos>,32,32,0.9472,0.0000,0.0000,,0.0000,
+F015,"(1,1)",held out,N [_ V N] V N [_ V],matrix verb,64,64,0.0002,0.9933,0.0033,,0.0000,
+F015,"(1,1)",held out,N [_ V N] V N [_ V],matrix subject relativizer 1,96,96,0.0188,0.0000,0.9644,,0.0000,
+F015,"(1,1)",held out,N [_ V N] V N [_ V],matrix object relativizer 1,64,64,0.0000,0.0305,0.0003,,0.9575,
+F016,"(1,1)",held out,N [N V _] V N [_ V],<bos>,32,32,0.9460,0.0000,0.0000,,0.0000,
+F016,"(1,1)",held out,N [N V _] V N [_ V],matrix verb,64,64,0.0002,0.9936,0.0031,,0.0000,
+F016,"(1,1)",held out,N [N V _] V N [_ V],matrix subject relativizer 1,96,96,0.0174,0.0000,0.9705,,0.0000,
+F016,"(1,1)",held out,N [N V _] V N [_ V],matrix object relativizer 1,64,64,0.0000,0.0314,0.0003,,0.9557,
+F017,"(1,1)",held out,N [_ V N] V N [_ V N],<bos>,32,32,0.9453,0.0000,0.0000,,0.0000,
+F017,"(1,1)",held out,N [_ V N] V N [_ V N],matrix verb,64,64,0.0002,0.9934,0.0033,,0.0000,
+F017,"(1,1)",held out,N [_ V N] V N [_ V N],matrix subject relativizer 1,96,96,0.0187,0.0000,0.9657,,0.0000,
+F017,"(1,1)",held out,N [_ V N] V N [_ V N],matrix object relativizer 1,96,96,0.0000,0.0239,0.0002,,0.9699,
+F018,"(1,1)",held out,N [_ V N] V N [N V _],<bos>,32,32,0.9466,0.0000,0.0000,,0.0000,
+F018,"(1,1)",held out,N [_ V N] V N [N V _],matrix verb,64,64,0.0001,0.9937,0.0029,,0.0000,
+F018,"(1,1)",held out,N [_ V N] V N [N V _],matrix subject relativizer 1,96,96,0.0174,0.0000,0.9670,,0.0000,
+F018,"(1,1)",held out,N [_ V N] V N [N V _],matrix object relativizer 1,96,96,0.0000,0.0221,0.0002,,0.9758,
+F019,"(1,1)",held out,N [N V _] V N [_ V N],<bos>,32,32,0.9477,0.0000,0.0000,,0.0000,
+F019,"(1,1)",held out,N [N V _] V N [_ V N],matrix verb,64,64,0.0002,0.9925,0.0037,,0.0000,
+F019,"(1,1)",held out,N [N V _] V N [_ V N],matrix subject relativizer 1,96,96,0.0178,0.0000,0.9715,,0.0000,
+F019,"(1,1)",held out,N [N V _] V N [_ V N],matrix object relativizer 1,96,96,0.0000,0.0216,0.0002,,0.9718,
+F020,"(1,1)",held out,N [N V _] V N [N V _],<bos>,32,32,0.9458,0.0000,0.0000,,0.0000,
+F020,"(1,1)",held out,N [N V _] V N [N V _],matrix verb,64,64,0.0002,0.9931,0.0038,,0.0000,
+F020,"(1,1)",held out,N [N V _] V N [N V _],matrix subject relativizer 1,96,96,0.0173,0.0000,0.9723,,0.0000,
+F020,"(1,1)",held out,N [N V _] V N [N V _],matrix object relativizer 1,96,96,0.0000,0.0203,0.0002,,0.9779,
+F029,intransitive (2),trained,N [_ V N [_ V]] V,<bos>,32,32,0.9450,0.0000,0.0000,0.0000,,
+F029,intransitive (2),trained,N [_ V N [_ V]] V,matrix verb,32,32,0.0000,0.9957,0.0014,0.0027,,
+F029,intransitive (2),trained,N [_ V N [_ V]] V,matrix subject relativizer 1,96,96,0.0178,0.0000,0.9650,0.0000,,
+F029,intransitive (2),trained,N [_ V N [_ V]] V,matrix subject relativizer 2,64,64,0.0009,0.0000,0.0449,0.9476,,
+F030,intransitive (2),trained,N [N [_ V] V _] V,<bos>,32,32,0.9443,0.0000,0.0000,0.0000,,
+F030,intransitive (2),trained,N [N [_ V] V _] V,matrix verb,32,32,0.0000,0.9988,0.0011,0.0000,,
+F030,intransitive (2),trained,N [N [_ V] V _] V,matrix subject relativizer 1,96,96,0.0164,0.0000,0.9530,0.0174,,
+F030,intransitive (2),trained,N [N [_ V] V _] V,matrix subject relativizer 2,64,64,0.0021,0.0000,0.1511,0.8386,,
+F031,intransitive (2),trained,N [_ V N [_ V N]] V,<bos>,32,32,0.9455,0.0000,0.0000,0.0000,,
+F031,intransitive (2),trained,N [_ V N [_ V N]] V,matrix verb,32,32,0.0000,0.9980,0.0006,0.0013,,
+F031,intransitive (2),trained,N [_ V N [_ V N]] V,matrix subject relativizer 1,96,96,0.0185,0.0000,0.9647,0.0000,,
+F031,intransitive (2),trained,N [_ V N [_ V N]] V,matrix subject relativizer 2,96,96,0.0007,0.0000,0.0334,0.9603,,
+F032,intransitive (2),trained,N [_ V N [N V _]] V,<bos>,32,32,0.9462,0.0000,0.0000,0.0000,,
+F032,intransitive (2),trained,N [_ V N [N V _]] V,matrix verb,32,32,0.0000,0.9983,0.0005,0.0010,,
+F032,intransitive (2),trained,N [_ V N [N V _]] V,matrix subject relativizer 1,96,96,0.0183,0.0000,0.9643,0.0000,,
+F032,intransitive (2),trained,N [_ V N [N V _]] V,matrix subject relativizer 2,96,96,0.0006,0.0000,0.0334,0.9618,,
+F033,intransitive (2),trained,N [N [_ V N] V _] V,<bos>,32,32,0.9460,0.0000,0.0000,0.0000,,
+F033,intransitive (2),trained,N [N [_ V N] V _] V,matrix verb,32,32,0.0000,0.9994,0.0005,0.0000,,
+F033,intransitive (2),trained,N [N [_ V N] V _] V,matrix subject relativizer 1,96,96,0.0180,0.0000,0.9514,0.0106,,
+F033,intransitive (2),trained,N [N [_ V N] V _] V,matrix subject relativizer 2,96,96,0.0017,0.0000,0.1205,0.8618,,
+F034,intransitive (2),trained,N [N [N V _] V _] V,<bos>,32,32,0.9465,0.0000,0.0000,0.0000,,
+F034,intransitive (2),trained,N [N [N V _] V _] V,matrix verb,32,32,0.0000,0.9997,0.0003,0.0000,,
+F034,intransitive (2),trained,N [N [N V _] V _] V,matrix subject relativizer 1,96,96,0.0174,0.0000,0.9497,0.0096,,
+F034,intransitive (2),trained,N [N [N V _] V _] V,matrix subject relativizer 2,96,96,0.0013,0.0000,0.1058,0.8805,,
+F037,"(2,0)",held out,N [_ V N [_ V]] V N,<bos>,32,32,0.9468,0.0000,0.0000,0.0000,,
+F037,"(2,0)",held out,N [_ V N [_ V]] V N,matrix verb,64,64,0.0002,0.9594,0.0055,0.0114,,
+F037,"(2,0)",held out,N [_ V N [_ V]] V N,matrix subject relativizer 1,96,96,0.0175,0.0000,0.9657,0.0000,,
+F037,"(2,0)",held out,N [_ V N [_ V]] V N,matrix subject relativizer 2,64,64,0.0009,0.0000,0.0479,0.9442,,
+F038,"(2,0)",held out,N [N [_ V] V _] V N,<bos>,32,32,0.9444,0.0000,0.0000,0.0000,,
+F038,"(2,0)",held out,N [N [_ V] V _] V N,matrix verb,64,64,0.0002,0.9701,0.0061,0.0000,,
+F038,"(2,0)",held out,N [N [_ V] V _] V N,matrix subject relativizer 1,96,96,0.0173,0.0000,0.9471,0.0208,,
+F038,"(2,0)",held out,N [N [_ V] V _] V N,matrix subject relativizer 2,64,64,0.0021,0.0000,0.1449,0.8444,,
+F039,"(2,0)",held out,N [_ V N [_ V N]] V N,<bos>,32,32,0.9488,0.0000,0.0000,0.0000,,
+F039,"(2,0)",held out,N [_ V N [_ V N]] V N,matrix verb,64,64,0.0002,0.9667,0.0041,0.0083,,
+F039,"(2,0)",held out,N [_ V N [_ V N]] V N,matrix subject relativizer 1,96,96,0.0180,0.0000,0.9661,0.0000,,
+F039,"(2,0)",held out,N [_ V N [_ V N]] V N,matrix subject relativizer 2,96,96,0.0007,0.0000,0.0364,0.9566,,
+F040,"(2,0)",held out,N [_ V N [N V _]] V N,<bos>,32,32,0.9465,0.0000,0.0000,0.0000,,
+F040,"(2,0)",held out,N [_ V N [N V _]] V N,matrix verb,64,64,0.0002,0.9695,0.0039,0.0080,,
+F040,"(2,0)",held out,N [_ V N [N V _]] V N,matrix subject relativizer 1,96,96,0.0184,0.0000,0.9637,0.0000,,
+F040,"(2,0)",held out,N [_ V N [N V _]] V N,matrix subject relativizer 2,96,96,0.0006,0.0000,0.0353,0.9597,,
+F041,"(2,0)",held out,N [N [_ V N] V _] V N,<bos>,32,32,0.9466,0.0000,0.0000,0.0000,,
+F041,"(2,0)",held out,N [N [_ V N] V _] V N,matrix verb,64,64,0.0002,0.9785,0.0036,0.0000,,
+F041,"(2,0)",held out,N [N [_ V N] V _] V N,matrix subject relativizer 1,96,96,0.0181,0.0000,0.9473,0.0118,,
+F041,"(2,0)",held out,N [N [_ V N] V _] V N,matrix subject relativizer 2,96,96,0.0017,0.0000,0.1204,0.8622,,
+F042,"(2,0)",held out,N [N [N V _] V _] V N,<bos>,32,32,0.9460,0.0000,0.0000,0.0000,,
+F042,"(2,0)",held out,N [N [N V _] V _] V N,matrix verb,64,64,0.0001,0.9806,0.0028,0.0000,,
+F042,"(2,0)",held out,N [N [N V _] V _] V N,matrix subject relativizer 1,96,96,0.0162,0.0000,0.9536,0.0095,,
+F042,"(2,0)",held out,N [N [N V _] V _] V N,matrix subject relativizer 2,96,96,0.0012,0.0000,0.1113,0.8749,,
+F045,"(0,2)",trained,N V N [_ V N [_ V]],<bos>,32,32,0.9446,0.0000,,,0.0000,0.0000
+F045,"(0,2)",trained,N V N [_ V N [_ V]],matrix verb,64,64,0.0026,0.9853,,,0.0000,0.0000
+F045,"(0,2)",trained,N V N [_ V N [_ V]],matrix object relativizer 1,96,96,0.0000,0.0107,,,0.9577,0.0000
+F045,"(0,2)",trained,N V N [_ V N [_ V]],matrix object relativizer 2,64,64,0.0000,0.0021,,,0.2412,0.7225
+F046,"(0,2)",trained,N V N [N [_ V] V _],<bos>,32,32,0.9460,0.0000,,,0.0000,0.0000
+F046,"(0,2)",trained,N V N [N [_ V] V _],matrix verb,64,64,0.0025,0.9860,,,0.0000,0.0000
+F046,"(0,2)",trained,N V N [N [_ V] V _],matrix object relativizer 1,96,96,0.0000,0.0101,,,0.9829,0.0004
+F046,"(0,2)",trained,N V N [N [_ V] V _],matrix object relativizer 2,64,0,0.0001,0.0098,,,0.8698,0.1185
+F047,"(0,2)",trained,N V N [_ V N [_ V N]],<bos>,32,32,0.9459,0.0000,,,0.0000,0.0000
+F047,"(0,2)",trained,N V N [_ V N [_ V N]],matrix verb,64,64,0.0027,0.9851,,,0.0000,0.0000
+F047,"(0,2)",trained,N V N [_ V N [_ V N]],matrix object relativizer 1,96,96,0.0000,0.0114,,,0.9568,0.0000
+F047,"(0,2)",trained,N V N [_ V N [_ V N]],matrix object relativizer 2,96,96,0.0000,0.0016,,,0.2096,0.7630
+F048,"(0,2)",trained,N V N [_ V N [N V _]],<bos>,32,32,0.9480,0.0000,,,0.0000,0.0000
+F048,"(0,2)",trained,N V N [_ V N [N V _]],matrix verb,64,64,0.0028,0.9839,,,0.0000,0.0000
+F048,"(0,2)",trained,N V N [_ V N [N V _]],matrix object relativizer 1,96,96,0.0000,0.0102,,,0.9585,0.0000
+F048,"(0,2)",trained,N V N [_ V N [N V _]],matrix object relativizer 2,96,96,0.0000,0.0013,,,0.2025,0.7772
+F049,"(0,2)",trained,N V N [N [_ V N] V _],<bos>,32,32,0.9459,0.0000,,,0.0000,0.0000
+F049,"(0,2)",trained,N V N [N [_ V N] V _],matrix verb,64,64,0.0029,0.9848,,,0.0000,0.0000
+F049,"(0,2)",trained,N V N [N [_ V N] V _],matrix object relativizer 1,96,96,0.0000,0.0091,,,0.9838,0.0004
+F049,"(0,2)",trained,N V N [N [_ V N] V _],matrix object relativizer 2,96,0,0.0000,0.0062,,,0.9060,0.0866
+F050,"(0,2)",trained,N V N [N [N V _] V _],<bos>,32,32,0.9449,0.0000,,,0.0000,0.0000
+F050,"(0,2)",trained,N V N [N [N V _] V _],matrix verb,64,64,0.0025,0.9853,,,0.0000,0.0000
+F050,"(0,2)",trained,N V N [N [N V _] V _],matrix object relativizer 1,96,96,0.0000,0.0096,,,0.9837,0.0004
+F050,"(0,2)",trained,N V N [N [N V _] V _],matrix object relativizer 2,96,0,0.0000,0.0067,,,0.8815,0.1105
+F053,"(1,2)",trained,N [_ V] V N [_ V N [_ V]],<bos>,32,32,0.9461,0.0000,0.0000,,0.0000,0.0000
+F053,"(1,2)",trained,N [_ V] V N [_ V N [_ V]],matrix verb,64,64,0.0002,0.9846,0.0067,,0.0000,0.0000
+F053,"(1,2)",trained,N [_ V] V N [_ V N [_ V]],matrix subject relativizer 1,64,64,0.0228,0.0000,0.9681,,0.0000,0.0000
+F053,"(1,2)",trained,N [_ V] V N [_ V N [_ V]],matrix object relativizer 1,96,96,0.0000,0.0207,0.0004,,0.9708,0.0000
+F053,"(1,2)",trained,N [_ V] V N [_ V N [_ V]],matrix object relativizer 2,64,64,0.0000,0.0042,0.0001,,0.2507,0.7356
+F054,"(1,2)",trained,N [_ V] V N [N [_ V] V _],<bos>,32,32,0.9456,0.0000,0.0000,,0.0000,0.0000
+F054,"(1,2)",trained,N [_ V] V N [N [_ V] V _],matrix verb,64,64,0.0002,0.9854,0.0056,,0.0000,0.0000
+F054,"(1,2)",trained,N [_ V] V N [N [_ V] V _],matrix subject relativizer 1,64,64,0.0236,0.0000,0.9671,,0.0000,0.0000
+F054,"(1,2)",trained,N [_ V] V N [N [_ V] V _],matrix object relativizer 1,96,96,0.0000,0.0200,0.0003,,0.9762,0.0017
+F054,"(1,2)",trained,N [_ V] V N [N [_ V] V _],matrix object relativizer 2,64,0,0.0000,0.0175,0.0004,,0.8812,0.0990
+F055,"(1,2)",trained,N [_ V] V N [_ V N [_ V N]],<bos>,32,32,0.9473,0.0000,0.0000,,0.0000,0.0000
+F055,"(1,2)",trained,N [_ V] V N [_ V N [_ V N]],matrix verb,64,64,0.0002,0.9835,0.0054,,0.0000,0.0000
+F055,"(1,2)",trained,N [_ V] V N [_ V N [_ V N]],matrix subject relativizer 1,64,64,0.0242,0.0000,0.9662,,0.0000,0.0000
+F055,"(1,2)",trained,N [_ V] V N [_ V N [_ V N]],matrix object relativizer 1,96,96,0.0000,0.0194,0.0003,,0.9723,0.0000
+F055,"(1,2)",trained,N [_ V] V N [_ V N [_ V N]],matrix object relativizer 2,96,96,0.0000,0.0027,0.0000,,0.2243,0.7659
+F056,"(1,2)",trained,N [_ V] V N [_ V N [N V _]],<bos>,32,32,0.9463,0.0000,0.0000,,0.0000,0.0000
+F056,"(1,2)",trained,N [_ V] V N [_ V N [N V _]],matrix verb,64,64,0.0002,0.9830,0.0067,,0.0000,0.0000
+F056,"(1,2)",trained,N [_ V] V N [_ V N [N V _]],matrix subject relativizer 1,64,64,0.0244,0.0000,0.9661,,0.0000,0.0000
+F056,"(1,2)",trained,N [_ V] V N [_ V N [N V _]],matrix object relativizer 1,96,96,0.0000,0.0195,0.0004,,0.9726,0.0000
+F056,"(1,2)",trained,N [_ V] V N [_ V N [N V _]],matrix object relativizer 2,96,96,0.0000,0.0027,0.0000,,0.2518,0.7398
+F057,"(1,2)",trained,N [_ V] V N [N [_ V N] V _],<bos>,32,32,0.9467,0.0000,0.0000,,0.0000,0.0000
+F057,"(1,2)",trained,N [_ V] V N [N [_ V N] V _],matrix verb,64,64,0.0002,0.9841,0.0067,,0.0000,0.0000
+F057,"(1,2)",trained,N [_ V] V N [N [_ V N] V _],matrix subject relativizer 1,64,64,0.0243,0.0000,0.9669,,0.0000,0.0000
+F057,"(1,2)",trained,N [_ V] V N [N [_ V N] V _],matrix object relativizer 1,96,96,0.0000,0.0184,0.0003,,0.9775,0.0011
+F057,"(1,2)",trained,N [_ V] V N [N [_ V N] V _],matrix object relativizer 2,96,0,0.0000,0.0113,0.0005,,0.9083,0.0788
+F058,"(1,2)",trained,N [_ V] V N [N [N V _] V _],<bos>,32,32,0.9462,0.0000,0.0000,,0.0000,0.0000
+F058,"(1,2)",trained,N [_ V] V N [N [N V _] V _],matrix verb,64,64,0.0003,0.9838,0.0063,,0.0000,0.0000
+F058,"(1,2)",trained,N [_ V] V N [N [N V _] V _],matrix subject relativizer 1,64,64,0.0248,0.0000,0.9659,,0.0000,0.0000
+F058,"(1,2)",trained,N [_ V] V N [N [N V _] V _],matrix object relativizer 1,96,96,0.0000,0.0188,0.0003,,0.9768,0.0011
+F058,"(1,2)",trained,N [_ V] V N [N [N V _] V _],matrix object relativizer 2,96,0,0.0000,0.0118,0.0003,,0.8914,0.0953
+F061,"(2,1)",trained,N [_ V N [_ V]] V N [_ V],<bos>,32,32,0.9462,0.0000,0.0000,0.0000,0.0000,
+F061,"(2,1)",trained,N [_ V N [_ V]] V N [_ V],matrix verb,64,64,0.0002,0.9604,0.0050,0.0123,0.0000,
+F061,"(2,1)",trained,N [_ V N [_ V]] V N [_ V],matrix subject relativizer 1,96,96,0.0185,0.0000,0.9644,0.0000,0.0000,
+F061,"(2,1)",trained,N [_ V N [_ V]] V N [_ V],matrix subject relativizer 2,64,64,0.0009,0.0000,0.0426,0.9502,0.0000,
+F061,"(2,1)",trained,N [_ V N [_ V]] V N [_ V],matrix object relativizer 1,64,64,0.0000,0.0088,0.0000,0.0002,0.9876,
+F062,"(2,1)",trained,N [N [_ V] V _] V N [_ V],<bos>,32,32,0.9460,0.0000,0.0000,0.0000,0.0000,
+F062,"(2,1)",trained,N [N [_ V] V _] V N [_ V],matrix verb,64,64,0.0001,0.9727,0.0049,0.0000,0.0000,
+F062,"(2,1)",trained,N [N [_ V] V _] V N [_ V],matrix subject relativizer 1,96,96,0.0175,0.0000,0.9523,0.0161,0.0000,
+F062,"(2,1)",trained,N [N [_ V] V _] V N [_ V],matrix subject relativizer 2,64,64,0.0022,0.0000,0.1497,0.8398,0.0000,
+F062,"(2,1)",trained,N [N [_ V] V _] V N [_ V],matrix object relativizer 1,64,64,0.0000,0.0094,0.0001,0.0000,0.9873,
+F063,"(2,1)",trained,N [_ V N [_ V]] V N [_ V N],<bos>,32,32,0.9467,0.0000,0.0000,0.0000,0.0000,
+F063,"(2,1)",trained,N [_ V N [_ V]] V N [_ V N],matrix verb,64,64,0.0002,0.9563,0.0068,0.0152,0.0000,
+F063,"(2,1)",trained,N [_ V N [_ V]] V N [_ V N],matrix subject relativizer 1,96,96,0.0181,0.0000,0.9655,0.0000,0.0000,
+F063,"(2,1)",trained,N [_ V N [_ V]] V N [_ V N],matrix subject relativizer 2,64,64,0.0009,0.0000,0.0457,0.9471,0.0000,
+F063,"(2,1)",trained,N [_ V N [_ V]] V N [_ V N],matrix object relativizer 1,96,96,0.0000,0.0069,0.0001,0.0002,0.9910,
+F064,"(2,1)",trained,N [_ V N [_ V]] V N [N V _],<bos>,32,32,0.9463,0.0000,0.0000,0.0000,0.0000,
+F064,"(2,1)",trained,N [_ V N [_ V]] V N [N V _],matrix verb,64,64,0.0002,0.9525,0.0065,0.0150,0.0000,
+F064,"(2,1)",trained,N [_ V N [_ V]] V N [N V _],matrix subject relativizer 1,96,96,0.0170,0.0000,0.9664,0.0000,0.0000,
+F064,"(2,1)",trained,N [_ V N [_ V]] V N [N V _],matrix subject relativizer 2,64,64,0.0009,0.0000,0.0438,0.9490,0.0000,
+F064,"(2,1)",trained,N [_ V N [_ V]] V N [N V _],matrix object relativizer 1,96,96,0.0000,0.0065,0.0000,0.0002,0.9922,
+F065,"(2,1)",trained,N [N [_ V] V _] V N [_ V N],<bos>,32,32,0.9467,0.0000,0.0000,0.0000,0.0000,
+F065,"(2,1)",trained,N [N [_ V] V _] V N [_ V N],matrix verb,64,64,0.0001,0.9727,0.0043,0.0000,0.0000,
+F065,"(2,1)",trained,N [N [_ V] V _] V N [_ V N],matrix subject relativizer 1,96,96,0.0176,0.0000,0.9488,0.0172,0.0000,
+F065,"(2,1)",trained,N [N [_ V] V _] V N [_ V N],matrix subject relativizer 2,64,64,0.0022,0.0000,0.1437,0.8456,0.0000,
+F065,"(2,1)",trained,N [N [_ V] V _] V N [_ V N],matrix object relativizer 1,96,96,0.0000,0.0072,0.0000,0.0000,0.9905,
+F066,"(2,1)",trained,N [N [_ V] V _] V N [N V _],<bos>,32,32,0.9466,0.0000,0.0000,0.0000,0.0000,
+F066,"(2,1)",trained,N [N [_ V] V _] V N [N V _],matrix verb,64,64,0.0001,0.9717,0.0042,0.0000,0.0000,
+F066,"(2,1)",trained,N [N [_ V] V _] V N [N V _],matrix subject relativizer 1,96,96,0.0167,0.0000,0.9523,0.0162,0.0000,
+F066,"(2,1)",trained,N [N [_ V] V _] V N [N V _],matrix subject relativizer 2,64,64,0.0022,0.0000,0.1628,0.8269,0.0000,
+F066,"(2,1)",trained,N [N [_ V] V _] V N [N V _],matrix object relativizer 1,96,96,0.0000,0.0074,0.0000,0.0000,0.9914,
+F067,"(2,1)",trained,N [_ V N [_ V N]] V N [_ V],<bos>,32,32,0.9482,0.0000,0.0000,0.0000,0.0000,
+F067,"(2,1)",trained,N [_ V N [_ V N]] V N [_ V],matrix verb,64,64,0.0001,0.9712,0.0040,0.0066,0.0000,
+F067,"(2,1)",trained,N [_ V N [_ V N]] V N [_ V],matrix subject relativizer 1,96,96,0.0186,0.0000,0.9649,0.0000,0.0000,
+F067,"(2,1)",trained,N [_ V N [_ V N]] V N [_ V],matrix subject relativizer 2,96,96,0.0007,0.0000,0.0369,0.9561,0.0000,
+F067,"(2,1)",trained,N [_ V N [_ V N]] V N [_ V],matrix object relativizer 1,64,64,0.0000,0.0099,0.0001,0.0002,0.9857,
+F068,"(2,1)",trained,N [_ V N [N V _]] V N [_ V],<bos>,32,32,0.9449,0.0000,0.0000,0.0000,0.0000,
+F068,"(2,1)",trained,N [_ V N [N V _]] V N [_ V],matrix verb,64,64,0.0002,0.9695,0.0038,0.0073,0.0000,
+F068,"(2,1)",trained,N [_ V N [N V _]] V N [_ V],matrix subject relativizer 1,96,96,0.0187,0.0000,0.9658,0.0000,0.0000,
+F068,"(2,1)",trained,N [_ V N [N V _]] V N [_ V],matrix subject relativizer 2,96,96,0.0006,0.0000,0.0355,0.9600,0.0000,
+F068,"(2,1)",trained,N [_ V N [N V _]] V N [_ V],matrix object relativizer 1,64,64,0.0000,0.0115,0.0001,0.0003,0.9834,
+F069,"(2,1)",trained,N [N [_ V N] V _] V N [_ V],<bos>,32,32,0.9467,0.0000,0.0000,0.0000,0.0000,
+F069,"(2,1)",trained,N [N [_ V N] V _] V N [_ V],matrix verb,64,64,0.0001,0.9811,0.0024,0.0000,0.0000,
+F069,"(2,1)",trained,N [N [_ V N] V _] V N [_ V],matrix subject relativizer 1,96,96,0.0167,0.0000,0.9508,0.0100,0.0000,
+F069,"(2,1)",trained,N [N [_ V N] V _] V N [_ V],matrix subject relativizer 2,96,96,0.0016,0.0000,0.1265,0.8563,0.0000,
+F069,"(2,1)",trained,N [N [_ V N] V _] V N [_ V],matrix object relativizer 1,64,64,0.0000,0.0134,0.0001,0.0000,0.9814,
+F070,"(2,1)",trained,N [N [N V _] V _] V N [_ V],<bos>,32,32,0.9442,0.0000,0.0000,0.0000,0.0000,
+F070,"(2,1)",trained,N [N [N V _] V _] V N [_ V],matrix verb,64,64,0.0001,0.9802,0.0028,0.0000,0.0000,
+F070,"(2,1)",trained,N [N [N V _] V _] V N [_ V],matrix subject relativizer 1,96,96,0.0163,0.0000,0.9517,0.0082,0.0000,
+F070,"(2,1)",trained,N [N [N V _] V _] V N [_ V],matrix subject relativizer 2,96,96,0.0013,0.0000,0.1170,0.8702,0.0000,
+F070,"(2,1)",trained,N [N [N V _] V _] V N [_ V],matrix object relativizer 1,64,64,0.0000,0.0120,0.0000,0.0000,0.9832,
+F071,"(2,1)",trained,N [_ V N [_ V N]] V N [_ V N],<bos>,32,32,0.9456,0.0000,0.0000,0.0000,0.0000,
+F071,"(2,1)",trained,N [_ V N [_ V N]] V N [_ V N],matrix verb,64,64,0.0001,0.9711,0.0032,0.0075,0.0000,
+F071,"(2,1)",trained,N [_ V N [_ V N]] V N [_ V N],matrix subject relativizer 1,96,96,0.0185,0.0000,0.9644,0.0000,0.0000,
+F071,"(2,1)",trained,N [_ V N [_ V N]] V N [_ V N],matrix subject relativizer 2,96,96,0.0007,0.0000,0.0330,0.9601,0.0000,
+F071,"(2,1)",trained,N [_ V N [_ V N]] V N [_ V N],matrix object relativizer 1,96,96,0.0000,0.0085,0.0000,0.0002,0.9884,
+F072,"(2,1)",trained,N [_ V N [_ V N]] V N [N V _],<bos>,32,32,0.9473,0.0000,0.0000,0.0000,0.0000,
+F072,"(2,1)",trained,N [_ V N [_ V N]] V N [N V _],matrix verb,64,64,0.0001,0.9708,0.0033,0.0083,0.0000,
+F072,"(2,1)",trained,N [_ V N [_ V N]] V N [N V _],matrix subject relativizer 1,96,96,0.0184,0.0000,0.9640,0.0000,0.0000,
+F072,"(2,1)",trained,N [_ V N [_ V N]] V N [N V _],matrix subject relativizer 2,96,96,0.0007,0.0000,0.0328,0.9605,0.0000,
+F072,"(2,1)",trained,N [_ V N [_ V N]] V N [N V _],matrix object relativizer 1,96,96,0.0000,0.0081,0.0000,0.0002,0.9901,
+F073,"(2,1)",trained,N [_ V N [N V _]] V N [_ V N],<bos>,32,32,0.9464,0.0000,0.0000,0.0000,0.0000,
+F073,"(2,1)",trained,N [_ V N [N V _]] V N [_ V N],matrix verb,64,64,0.0001,0.9713,0.0034,0.0081,0.0000,
+F073,"(2,1)",trained,N [_ V N [N V _]] V N [_ V N],matrix subject relativizer 1,96,96,0.0171,0.0000,0.9640,0.0000,0.0000,
+F073,"(2,1)",trained,N [_ V N [N V _]] V N [_ V N],matrix subject relativizer 2,96,96,0.0006,0.0000,0.0335,0.9615,0.0000,
+F073,"(2,1)",trained,N [_ V N [N V _]] V N [_ V N],matrix object relativizer 1,96,96,0.0000,0.0086,0.0000,0.0002,0.9885,
+F074,"(2,1)",trained,N [_ V N [N V _]] V N [N V _],<bos>,32,32,0.9474,0.0000,0.0000,0.0000,0.0000,
+F074,"(2,1)",trained,N [_ V N [N V _]] V N [N V _],matrix verb,64,64,0.0002,0.9659,0.0048,0.0094,0.0000,
+F074,"(2,1)",trained,N [_ V N [N V _]] V N [N V _],matrix subject relativizer 1,96,96,0.0182,0.0000,0.9661,0.0000,0.0000,
+F074,"(2,1)",trained,N [_ V N [N V _]] V N [N V _],matrix subject relativizer 2,96,96,0.0006,0.0000,0.0374,0.9576,0.0000,
+F074,"(2,1)",trained,N [_ V N [N V _]] V N [N V _],matrix object relativizer 1,96,96,0.0000,0.0082,0.0000,0.0002,0.9897,
+F075,"(2,1)",trained,N [N [_ V N] V _] V N [_ V N],<bos>,32,32,0.9459,0.0000,0.0000,0.0000,0.0000,
+F075,"(2,1)",trained,N [N [_ V N] V _] V N [_ V N],matrix verb,64,64,0.0001,0.9817,0.0027,0.0000,0.0000,
+F075,"(2,1)",trained,N [N [_ V N] V _] V N [_ V N],matrix subject relativizer 1,96,96,0.0171,0.0000,0.9522,0.0100,0.0000,
+F075,"(2,1)",trained,N [N [_ V N] V _] V N [_ V N],matrix subject relativizer 2,96,96,0.0016,0.0000,0.1252,0.8584,0.0000,
+F075,"(2,1)",trained,N [N [_ V N] V _] V N [_ V N],matrix object relativizer 1,96,96,0.0000,0.0093,0.0000,0.0000,0.9877,
+F076,"(2,1)",trained,N [N [_ V N] V _] V N [N V _],<bos>,32,32,0.9456,0.0000,0.0000,0.0000,0.0000,
+F076,"(2,1)",trained,N [N [_ V N] V _] V N [N V _],matrix verb,64,64,0.0001,0.9798,0.0032,0.0000,0.0000,
+F076,"(2,1)",trained,N [N [_ V N] V _] V N [N V _],matrix subject relativizer 1,96,96,0.0171,0.0000,0.9534,0.0102,0.0000,
+F076,"(2,1)",trained,N [N [_ V N] V _] V N [N V _],matrix subject relativizer 2,96,96,0.0017,0.0000,0.1236,0.8579,0.0000,
+F076,"(2,1)",trained,N [N [_ V N] V _] V N [N V _],matrix object relativizer 1,96,96,0.0000,0.0087,0.0000,0.0000,0.9897,
+F077,"(2,1)",trained,N [N [N V _] V _] V N [_ V N],<bos>,32,32,0.9453,0.0000,0.0000,0.0000,0.0000,
+F077,"(2,1)",trained,N [N [N V _] V _] V N [_ V N],matrix verb,64,64,0.0001,0.9810,0.0024,0.0000,0.0000,
+F077,"(2,1)",trained,N [N [N V _] V _] V N [_ V N],matrix subject relativizer 1,96,96,0.0166,0.0000,0.9489,0.0084,0.0000,
+F077,"(2,1)",trained,N [N [N V _] V _] V N [_ V N],matrix subject relativizer 2,96,96,0.0013,0.0000,0.1129,0.8732,0.0000,
+F077,"(2,1)",trained,N [N [N V _] V _] V N [_ V N],matrix object relativizer 1,96,96,0.0000,0.0100,0.0000,0.0000,0.9863,
+F078,"(2,1)",trained,N [N [N V _] V _] V N [N V _],<bos>,32,32,0.9480,0.0000,0.0000,0.0000,0.0000,
+F078,"(2,1)",trained,N [N [N V _] V _] V N [N V _],matrix verb,64,64,0.0001,0.9782,0.0027,0.0000,0.0000,
+F078,"(2,1)",trained,N [N [N V _] V _] V N [N V _],matrix subject relativizer 1,96,96,0.0173,0.0000,0.9498,0.0107,0.0000,
+F078,"(2,1)",trained,N [N [N V _] V _] V N [N V _],matrix subject relativizer 2,96,96,0.0013,0.0000,0.1070,0.8795,0.0000,
+F078,"(2,1)",trained,N [N [N V _] V _] V N [N V _],matrix object relativizer 1,96,96,0.0000,0.0088,0.0000,0.0000,0.9894,
+F079,"(1,2)",trained,N [_ V N] V N [_ V N [_ V]],<bos>,32,32,0.9460,0.0000,0.0000,,0.0000,0.0000
+F079,"(1,2)",trained,N [_ V N] V N [_ V N [_ V]],matrix verb,64,64,0.0001,0.9941,0.0030,,0.0000,0.0000
+F079,"(1,2)",trained,N [_ V N] V N [_ V N [_ V]],matrix subject relativizer 1,96,96,0.0185,0.0000,0.9630,,0.0000,0.0000
+F079,"(1,2)",trained,N [_ V N] V N [_ V N [_ V]],matrix object relativizer 1,96,96,0.0000,0.0251,0.0002,,0.9674,0.0000
+F079,"(1,2)",trained,N [_ V N] V N [_ V N [_ V]],matrix object relativizer 2,64,64,0.0000,0.0060,0.0001,,0.2642,0.7190
+F080,"(1,2)",trained,N [_ V N] V N [N [_ V] V _],<bos>,32,32,0.9472,0.0000,0.0000,,0.0000,0.0000
+F080,"(1,2)",trained,N [_ V N] V N [N [_ V] V _],matrix verb,64,64,0.0002,0.9937,0.0033,,0.0000,0.0000
+F080,"(1,2)",trained,N [_ V N] V N [N [_ V] V _],matrix subject relativizer 1,96,96,0.0181,0.0000,0.9660,,0.0000,0.0000
+F080,"(1,2)",trained,N [_ V N] V N [N [_ V] V _],matrix object relativizer 1,96,96,0.0000,0.0226,0.0002,,0.9739,0.0010
+F080,"(1,2)",trained,N [_ V N] V N [N [_ V] V _],matrix object relativizer 2,64,0,0.0000,0.0219,0.0003,,0.8985,0.0779
+F081,"(1,2)",trained,N [N V _] V N [_ V N [_ V]],<bos>,32,32,0.9465,0.0000,0.0000,,0.0000,0.0000
+F081,"(1,2)",trained,N [N V _] V N [_ V N [_ V]],matrix verb,64,64,0.0002,0.9937,0.0031,,0.0000,0.0000
+F081,"(1,2)",trained,N [N V _] V N [_ V N [_ V]],matrix subject relativizer 1,96,96,0.0175,0.0000,0.9710,,0.0000,0.0000
+F081,"(1,2)",trained,N [N V _] V N [_ V N [_ V]],matrix object relativizer 1,96,96,0.0000,0.0252,0.0002,,0.9679,0.0000
+F081,"(1,2)",trained,N [N V _] V N [_ V N [_ V]],matrix object relativizer 2,64,64,0.0000,0.0061,0.0001,,0.2698,0.7136
+F082,"(1,2)",trained,N [N V _] V N [N [_ V] V _],<bos>,32,32,0.9452,0.0000,0.0000,,0.0000,0.0000
+F082,"(1,2)",trained,N [N V _] V N [N [_ V] V _],matrix verb,64,64,0.0002,0.9939,0.0031,,0.0000,0.0000
+F082,"(1,2)",trained,N [N V _] V N [N [_ V] V _],matrix subject relativizer 1,96,96,0.0175,0.0000,0.9716,,0.0000,0.0000
+F082,"(1,2)",trained,N [N V _] V N [N [_ V] V _],matrix object relativizer 1,96,96,0.0000,0.0213,0.0002,,0.9755,0.0009
+F082,"(1,2)",trained,N [N V _] V N [N [_ V] V _],matrix object relativizer 2,64,0,0.0000,0.0204,0.0003,,0.9025,0.0756
+F083,"(1,2)",trained,N [_ V N] V N [_ V N [_ V N]],<bos>,32,32,0.9463,0.0000,0.0000,,0.0000,0.0000
+F083,"(1,2)",trained,N [_ V N] V N [_ V N [_ V N]],matrix verb,64,64,0.0002,0.9935,0.0032,,0.0000,0.0000
+F083,"(1,2)",trained,N [_ V N] V N [_ V N [_ V N]],matrix subject relativizer 1,96,96,0.0186,0.0000,0.9642,,0.0000,0.0000
+F083,"(1,2)",trained,N [_ V N] V N [_ V N [_ V N]],matrix object relativizer 1,96,96,0.0000,0.0240,0.0002,,0.9693,0.0000
+F083,"(1,2)",trained,N [_ V N] V N [_ V N [_ V N]],matrix object relativizer 2,96,96,0.0000,0.0043,0.0000,,0.2543,0.7339
+F084,"(1,2)",trained,N [_ V N] V N [_ V N [N V _]],<bos>,32,32,0.9479,0.0000,0.0000,,0.0000,0.0000
+F084,"(1,2)",trained,N [_ V N] V N [_ V N [N V _]],matrix verb,64,64,0.0001,0.9945,0.0026,,0.0000,0.0000
+F084,"(1,2)",trained,N [_ V N] V N [_ V N [N V _]],matrix subject relativizer 1,96,96,0.0188,0.0000,0.9648,,0.0000,0.0000
+F084,"(1,2)",trained,N [_ V N] V N [_ V N [N V _]],matrix object relativizer 1,96,96,0.0000,0.0265,0.0002,,0.9669,0.0000
+F084,"(1,2)",trained,N [_ V N] V N [_ V N [N V _]],matrix object relativizer 2,96,96,0.0000,0.0044,0.0000,,0.2644,0.7252
+F085,"(1,2)",trained,N [_ V N] V N [N [_ V N] V _],<bos>,32,32,0.9458,0.0000,0.0000,,0.0000,0.0000
+F085,"(1,2)",trained,N [_ V N] V N [N [_ V N] V _],matrix verb,64,64,0.0001,0.9937,0.0027,,0.0000,0.0000
+F085,"(1,2)",trained,N [_ V N] V N [N [_ V N] V _],matrix subject relativizer 1,96,96,0.0173,0.0000,0.9657,,0.0000,0.0000
+F085,"(1,2)",trained,N [_ V N] V N [N [_ V N] V _],matrix object relativizer 1,96,96,0.0000,0.0224,0.0002,,0.9720,0.0016
+F085,"(1,2)",trained,N [_ V N] V N [N [_ V N] V _],matrix object relativizer 2,96,0,0.0000,0.0155,0.0002,,0.9221,0.0613
+F086,"(1,2)",trained,N [_ V N] V N [N [N V _] V _],<bos>,32,32,0.9461,0.0000,0.0000,,0.0000,0.0000
+F086,"(1,2)",trained,N [_ V N] V N [N [N V _] V _],matrix verb,64,64,0.0002,0.9935,0.0034,,0.0000,0.0000
+F086,"(1,2)",trained,N [_ V N] V N [N [N V _] V _],matrix subject relativizer 1,96,96,0.0186,0.0000,0.9655,,0.0000,0.0000
+F086,"(1,2)",trained,N [_ V N] V N [N [N V _] V _],matrix object relativizer 1,96,96,0.0000,0.0212,0.0002,,0.9738,0.0014
+F086,"(1,2)",trained,N [_ V N] V N [N [N V _] V _],matrix object relativizer 2,96,0,0.0000,0.0151,0.0002,,0.9087,0.0752
+F087,"(1,2)",trained,N [N V _] V N [_ V N [_ V N]],<bos>,32,32,0.9459,0.0000,0.0000,,0.0000,0.0000
+F087,"(1,2)",trained,N [N V _] V N [_ V N [_ V N]],matrix verb,64,64,0.0001,0.9936,0.0032,,0.0000,0.0000
+F087,"(1,2)",trained,N [N V _] V N [_ V N [_ V N]],matrix subject relativizer 1,96,96,0.0178,0.0000,0.9715,,0.0000,0.0000
+F087,"(1,2)",trained,N [N V _] V N [_ V N [_ V N]],matrix object relativizer 1,96,96,0.0000,0.0248,0.0002,,0.9679,0.0000
+F087,"(1,2)",trained,N [N V _] V N [_ V N [_ V N]],matrix object relativizer 2,96,96,0.0000,0.0043,0.0000,,0.2523,0.7353
+F088,"(1,2)",trained,N [N V _] V N [_ V N [N V _]],<bos>,32,32,0.9445,0.0000,0.0000,,0.0000,0.0000
+F088,"(1,2)",trained,N [N V _] V N [_ V N [N V _]],matrix verb,64,64,0.0001,0.9938,0.0029,,0.0000,0.0000
+F088,"(1,2)",trained,N [N V _] V N [_ V N [N V _]],matrix subject relativizer 1,96,96,0.0166,0.0000,0.9716,,0.0000,0.0000
+F088,"(1,2)",trained,N [N V _] V N [_ V N [N V _]],matrix object relativizer 1,96,96,0.0000,0.0228,0.0002,,0.9708,0.0000
+F088,"(1,2)",trained,N [N V _] V N [_ V N [N V _]],matrix object relativizer 2,96,96,0.0000,0.0041,0.0000,,0.2932,0.6963
+F089,"(1,2)",trained,N [N V _] V N [N [_ V N] V _],<bos>,32,32,0.9460,0.0000,0.0000,,0.0000,0.0000
+F089,"(1,2)",trained,N [N V _] V N [N [_ V N] V _],matrix verb,64,64,0.0002,0.9928,0.0035,,0.0000,0.0000
+F089,"(1,2)",trained,N [N V _] V N [N [_ V N] V _],matrix subject relativizer 1,96,96,0.0165,0.0000,0.9739,,0.0000,0.0000
+F089,"(1,2)",trained,N [N V _] V N [N [_ V N] V _],matrix object relativizer 1,96,96,0.0000,0.0218,0.0002,,0.9732,0.0013
+F089,"(1,2)",trained,N [N V _] V N [N [_ V N] V _],matrix object relativizer 2,96,0,0.0000,0.0150,0.0003,,0.9225,0.0613
+F090,"(1,2)",trained,N [N V _] V N [N [N V _] V _],<bos>,32,32,0.9458,0.0000,0.0000,,0.0000,0.0000
+F090,"(1,2)",trained,N [N V _] V N [N [N V _] V _],matrix verb,64,64,0.0002,0.9936,0.0034,,0.0000,0.0000
+F090,"(1,2)",trained,N [N V _] V N [N [N V _] V _],matrix subject relativizer 1,96,96,0.0176,0.0000,0.9706,,0.0000,0.0000
+F090,"(1,2)",trained,N [N V _] V N [N [N V _] V _],matrix object relativizer 1,96,96,0.0000,0.0218,0.0002,,0.9735,0.0013
+F090,"(1,2)",trained,N [N V _] V N [N [N V _] V _],matrix object relativizer 2,96,0,0.0000,0.0153,0.0002,,0.9084,0.0752
+F101,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V]],<bos>,32,32,0.9479,0.0000,0.0000,0.0000,0.0000,0.0000
+F101,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V]],matrix verb,64,64,0.0002,0.9506,0.0065,0.0177,0.0000,0.0000
+F101,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V]],matrix subject relativizer 1,96,96,0.0185,0.0000,0.9632,0.0000,0.0000,0.0000
+F101,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V]],matrix subject relativizer 2,64,64,0.0009,0.0000,0.0416,0.9510,0.0000,0.0000
+F101,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V]],matrix object relativizer 1,96,96,0.0000,0.0067,0.0000,0.0002,0.9910,0.0000
+F101,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V]],matrix object relativizer 2,64,64,0.0000,0.0022,0.0000,0.0001,0.2846,0.7061
+F102,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V] V _],<bos>,32,32,0.9461,0.0000,0.0000,0.0000,0.0000,0.0000
+F102,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V] V _],matrix verb,64,64,0.0002,0.9601,0.0057,0.0112,0.0000,0.0000
+F102,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V] V _],matrix subject relativizer 1,96,96,0.0190,0.0000,0.9639,0.0000,0.0000,0.0000
+F102,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V] V _],matrix subject relativizer 2,64,64,0.0009,0.0000,0.0419,0.9511,0.0000,0.0000
+F102,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V] V _],matrix object relativizer 1,96,96,0.0000,0.0063,0.0000,0.0001,0.9856,0.0062
+F102,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V] V _],matrix object relativizer 2,64,0,0.0000,0.0115,0.0001,0.0009,0.8675,0.1175
+F103,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V]],<bos>,32,32,0.9468,0.0000,0.0000,0.0000,0.0000,0.0000
+F103,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V]],matrix verb,64,64,0.0002,0.9721,0.0054,0.0000,0.0000,0.0000
+F103,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V]],matrix subject relativizer 1,96,96,0.0178,0.0000,0.9474,0.0210,0.0000,0.0000
+F103,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V]],matrix subject relativizer 2,64,64,0.0022,0.0000,0.1428,0.8462,0.0000,0.0000
+F103,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V]],matrix object relativizer 1,96,96,0.0000,0.0071,0.0000,0.0000,0.9908,0.0000
+F103,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V]],matrix object relativizer 2,64,64,0.0000,0.0023,0.0000,0.0000,0.2887,0.7015
+F104,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V] V _],<bos>,32,32,0.9469,0.0000,0.0000,0.0000,0.0000,0.0000
+F104,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V] V _],matrix verb,64,64,0.0002,0.9724,0.0059,0.0000,0.0000,0.0000
+F104,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V] V _],matrix subject relativizer 1,96,96,0.0176,0.0000,0.9480,0.0210,0.0000,0.0000
+F104,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V] V _],matrix subject relativizer 2,64,64,0.0021,0.0000,0.1420,0.8473,0.0000,0.0000
+F104,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V] V _],matrix object relativizer 1,96,96,0.0000,0.0068,0.0000,0.0000,0.9855,0.0057
+F104,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V] V _],matrix object relativizer 2,64,0,0.0000,0.0121,0.0001,0.0000,0.8675,0.1178
+F105,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V N]],<bos>,32,32,0.9466,0.0000,0.0000,0.0000,0.0000,0.0000
+F105,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V N]],matrix verb,64,64,0.0001,0.9611,0.0043,0.0106,0.0000,0.0000
+F105,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V N]],matrix subject relativizer 1,96,96,0.0185,0.0000,0.9643,0.0000,0.0000,0.0000
+F105,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V N]],matrix subject relativizer 2,64,64,0.0009,0.0000,0.0415,0.9515,0.0000,0.0000
+F105,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V N]],matrix object relativizer 1,96,96,0.0000,0.0065,0.0000,0.0001,0.9911,0.0000
+F105,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [_ V N]],matrix object relativizer 2,96,96,0.0000,0.0016,0.0000,0.0000,0.2765,0.7178
+F106,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [N V _]],<bos>,32,32,0.9478,0.0000,0.0000,0.0000,0.0000,0.0000
+F106,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [N V _]],matrix verb,64,64,0.0002,0.9463,0.0076,0.0193,0.0000,0.0000
+F106,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [N V _]],matrix subject relativizer 1,96,96,0.0184,0.0000,0.9654,0.0000,0.0000,0.0000
+F106,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [N V _]],matrix subject relativizer 2,64,64,0.0009,0.0000,0.0439,0.9495,0.0000,0.0000
+F106,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [N V _]],matrix object relativizer 1,96,96,0.0000,0.0059,0.0000,0.0002,0.9920,0.0000
+F106,"(2,2)",trained,N [_ V N [_ V]] V N [_ V N [N V _]],matrix object relativizer 2,96,96,0.0000,0.0014,0.0000,0.0000,0.2763,0.7193
+F107,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V N] V _],<bos>,32,32,0.9467,0.0000,0.0000,0.0000,0.0000,0.0000
+F107,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V N] V _],matrix verb,64,64,0.0002,0.9566,0.0067,0.0150,0.0000,0.0000
+F107,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V N] V _],matrix subject relativizer 1,96,96,0.0183,0.0000,0.9644,0.0000,0.0000,0.0000
+F107,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V N] V _],matrix subject relativizer 2,64,64,0.0009,0.0000,0.0425,0.9507,0.0000,0.0000
+F107,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V N] V _],matrix object relativizer 1,96,96,0.0000,0.0063,0.0000,0.0002,0.9840,0.0056
+F107,"(2,2)",trained,N [_ V N [_ V]] V N [N [_ V N] V _],matrix object relativizer 2,96,0,0.0000,0.0087,0.0001,0.0013,0.8741,0.1142
+F108,"(2,2)",trained,N [_ V N [_ V]] V N [N [N V _] V _],<bos>,32,32,0.9483,0.0000,0.0000,0.0000,0.0000,0.0000
+F108,"(2,2)",trained,N [_ V N [_ V]] V N [N [N V _] V _],matrix verb,64,64,0.0002,0.9498,0.0059,0.0138,0.0000,0.0000
+F108,"(2,2)",trained,N [_ V N [_ V]] V N [N [N V _] V _],matrix subject relativizer 1,96,96,0.0184,0.0000,0.9644,0.0000,0.0000,0.0000
+F108,"(2,2)",trained,N [_ V N [_ V]] V N [N [N V _] V _],matrix subject relativizer 2,64,64,0.0009,0.0000,0.0442,0.9483,0.0000,0.0000
+F108,"(2,2)",trained,N [_ V N [_ V]] V N [N [N V _] V _],matrix object relativizer 1,96,96,0.0000,0.0061,0.0000,0.0001,0.9838,0.0060
+F108,"(2,2)",trained,N [_ V N [_ V]] V N [N [N V _] V _],matrix object relativizer 2,96,0,0.0000,0.0084,0.0001,0.0006,0.8627,0.1269
+F109,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V N]],<bos>,32,32,0.9445,0.0000,0.0000,0.0000,0.0000,0.0000
+F109,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V N]],matrix verb,64,64,0.0002,0.9761,0.0046,0.0000,0.0000,0.0000
+F109,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V N]],matrix subject relativizer 1,96,96,0.0169,0.0000,0.9496,0.0208,0.0000,0.0000
+F109,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V N]],matrix subject relativizer 2,64,64,0.0020,0.0000,0.1379,0.8509,0.0000,0.0000
+F109,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V N]],matrix object relativizer 1,96,96,0.0000,0.0076,0.0000,0.0000,0.9903,0.0000
+F109,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [_ V N]],matrix object relativizer 2,96,96,0.0000,0.0017,0.0000,0.0000,0.2662,0.7280
+F110,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [N V _]],<bos>,32,32,0.9445,0.0000,0.0000,0.0000,0.0000,0.0000
+F110,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [N V _]],matrix verb,64,64,0.0002,0.9708,0.0054,0.0000,0.0000,0.0000
+F110,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [N V _]],matrix subject relativizer 1,96,96,0.0163,0.0000,0.9530,0.0182,0.0000,0.0000
+F110,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [N V _]],matrix subject relativizer 2,64,64,0.0020,0.0000,0.1462,0.8432,0.0000,0.0000
+F110,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [N V _]],matrix object relativizer 1,96,96,0.0000,0.0067,0.0000,0.0000,0.9911,0.0000
+F110,"(2,2)",trained,N [N [_ V] V _] V N [_ V N [N V _]],matrix object relativizer 2,96,96,0.0000,0.0016,0.0000,0.0000,0.2807,0.7142
+F111,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V N] V _],<bos>,32,32,0.9459,0.0000,0.0000,0.0000,0.0000,0.0000
+F111,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V N] V _],matrix verb,64,64,0.0003,0.9692,0.0087,0.0000,0.0000,0.0000
+F111,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V N] V _],matrix subject relativizer 1,96,96,0.0174,0.0000,0.9481,0.0228,0.0000,0.0000
+F111,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V N] V _],matrix subject relativizer 2,64,64,0.0020,0.0000,0.1346,0.8549,0.0000,0.0000
+F111,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V N] V _],matrix object relativizer 1,96,96,0.0000,0.0062,0.0000,0.0000,0.9842,0.0053
+F111,"(2,2)",trained,N [N [_ V] V _] V N [N [_ V N] V _],matrix object relativizer 2,96,0,0.0000,0.0086,0.0001,0.0000,0.8770,0.1128
+F112,"(2,2)",trained,N [N [_ V] V _] V N [N [N V _] V _],<bos>,32,32,0.9470,0.0000,0.0000,0.0000,0.0000,0.0000
+F112,"(2,2)",trained,N [N [_ V] V _] V N [N [N V _] V _],matrix verb,64,64,0.0002,0.9693,0.0054,0.0000,0.0000,0.0000
+F112,"(2,2)",trained,N [N [_ V] V _] V N [N [N V _] V _],matrix subject relativizer 1,96,96,0.0168,0.0000,0.9512,0.0174,0.0000,0.0000
+F112,"(2,2)",trained,N [N [_ V] V _] V N [N [N V _] V _],matrix subject relativizer 2,64,64,0.0020,0.0000,0.1485,0.8415,0.0000,0.0000
+F112,"(2,2)",trained,N [N [_ V] V _] V N [N [N V _] V _],matrix object relativizer 1,96,96,0.0000,0.0068,0.0000,0.0000,0.9835,0.0057
+F112,"(2,2)",trained,N [N [_ V] V _] V N [N [N V _] V _],matrix object relativizer 2,96,0,0.0000,0.0091,0.0001,0.0000,0.8629,0.1266
+F117,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V]],<bos>,32,32,0.9471,0.0000,0.0000,0.0000,0.0000,0.0000
+F117,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V]],matrix verb,64,64,0.0001,0.9704,0.0035,0.0083,0.0000,0.0000
+F117,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V]],matrix subject relativizer 1,96,96,0.0191,0.0000,0.9634,0.0000,0.0000,0.0000
+F117,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V]],matrix subject relativizer 2,96,96,0.0007,0.0000,0.0326,0.9608,0.0000,0.0000
+F117,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V]],matrix object relativizer 1,96,96,0.0000,0.0084,0.0000,0.0002,0.9889,0.0000
+F117,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V]],matrix object relativizer 2,64,64,0.0000,0.0026,0.0000,0.0001,0.2452,0.7410
+F118,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V] V _],<bos>,32,32,0.9457,0.0000,0.0000,0.0000,0.0000,0.0000
+F118,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V] V _],matrix verb,64,64,0.0002,0.9690,0.0040,0.0095,0.0000,0.0000
+F118,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V] V _],matrix subject relativizer 1,96,96,0.0190,0.0000,0.9627,0.0000,0.0000,0.0000
+F118,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V] V _],matrix subject relativizer 2,96,96,0.0007,0.0000,0.0328,0.9608,0.0000,0.0000
+F118,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V] V _],matrix object relativizer 1,96,96,0.0000,0.0076,0.0000,0.0002,0.9798,0.0093
+F118,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V] V _],matrix object relativizer 2,64,0,0.0000,0.0123,0.0001,0.0007,0.8483,0.1365
+F119,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V]],<bos>,32,32,0.9476,0.0000,0.0000,0.0000,0.0000,0.0000
+F119,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V]],matrix verb,64,64,0.0002,0.9669,0.0044,0.0104,0.0000,0.0000
+F119,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V]],matrix subject relativizer 1,96,96,0.0184,0.0000,0.9636,0.0000,0.0000,0.0000
+F119,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V]],matrix subject relativizer 2,96,96,0.0006,0.0000,0.0351,0.9598,0.0000,0.0000
+F119,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V]],matrix object relativizer 1,96,96,0.0000,0.0087,0.0000,0.0002,0.9880,0.0000
+F119,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V]],matrix object relativizer 2,64,64,0.0000,0.0029,0.0000,0.0001,0.2661,0.7192
+F120,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V] V _],<bos>,32,32,0.9464,0.0000,0.0000,0.0000,0.0000,0.0000
+F120,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V] V _],matrix verb,64,64,0.0002,0.9708,0.0040,0.0071,0.0000,0.0000
+F120,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V] V _],matrix subject relativizer 1,96,96,0.0191,0.0000,0.9632,0.0000,0.0000,0.0000
+F120,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V] V _],matrix subject relativizer 2,96,96,0.0006,0.0000,0.0336,0.9616,0.0000,0.0000
+F120,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V] V _],matrix object relativizer 1,96,96,0.0000,0.0076,0.0000,0.0002,0.9802,0.0085
+F120,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V] V _],matrix object relativizer 2,64,0,0.0000,0.0122,0.0001,0.0006,0.8520,0.1329
+F121,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V]],<bos>,32,32,0.9463,0.0000,0.0000,0.0000,0.0000,0.0000
+F121,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V]],matrix verb,64,64,0.0001,0.9788,0.0032,0.0000,0.0000,0.0000
+F121,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V]],matrix subject relativizer 1,96,96,0.0170,0.0000,0.9511,0.0101,0.0000,0.0000
+F121,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V]],matrix subject relativizer 2,96,96,0.0016,0.0000,0.1245,0.8587,0.0000,0.0000
+F121,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V]],matrix object relativizer 1,96,96,0.0000,0.0086,0.0000,0.0000,0.9882,0.0000
+F121,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V]],matrix object relativizer 2,64,64,0.0000,0.0030,0.0000,0.0000,0.2848,0.6996
+F122,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V] V _],<bos>,32,32,0.9471,0.0000,0.0000,0.0000,0.0000,0.0000
+F122,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V] V _],matrix verb,64,64,0.0001,0.9796,0.0029,0.0000,0.0000,0.0000
+F122,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V] V _],matrix subject relativizer 1,96,96,0.0174,0.0000,0.9489,0.0104,0.0000,0.0000
+F122,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V] V _],matrix subject relativizer 2,96,96,0.0017,0.0000,0.1261,0.8567,0.0000,0.0000
+F122,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V] V _],matrix object relativizer 1,96,96,0.0000,0.0087,0.0000,0.0000,0.9783,0.0087
+F122,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V] V _],matrix object relativizer 2,64,0,0.0000,0.0134,0.0001,0.0000,0.8494,0.1348
+F123,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V]],<bos>,32,32,0.9468,0.0000,0.0000,0.0000,0.0000,0.0000
+F123,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V]],matrix verb,64,64,0.0001,0.9810,0.0029,0.0000,0.0000,0.0000
+F123,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V]],matrix subject relativizer 1,96,96,0.0177,0.0000,0.9468,0.0105,0.0000,0.0000
+F123,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V]],matrix subject relativizer 2,96,96,0.0013,0.0000,0.1075,0.8774,0.0000,0.0000
+F123,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V]],matrix object relativizer 1,96,96,0.0000,0.0095,0.0000,0.0000,0.9875,0.0000
+F123,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V]],matrix object relativizer 2,64,64,0.0000,0.0032,0.0000,0.0000,0.2716,0.7134
+F124,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V] V _],<bos>,32,32,0.9472,0.0000,0.0000,0.0000,0.0000,0.0000
+F124,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V] V _],matrix verb,64,64,0.0001,0.9787,0.0030,0.0000,0.0000,0.0000
+F124,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V] V _],matrix subject relativizer 1,96,96,0.0168,0.0000,0.9531,0.0096,0.0000,0.0000
+F124,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V] V _],matrix subject relativizer 2,96,96,0.0013,0.0000,0.1120,0.8740,0.0000,0.0000
+F124,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V] V _],matrix object relativizer 1,96,96,0.0000,0.0082,0.0000,0.0000,0.9793,0.0085
+F124,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V] V _],matrix object relativizer 2,64,0,0.0000,0.0128,0.0001,0.0000,0.8554,0.1294
+F125,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V N]],<bos>,32,32,0.9469,0.0000,0.0000,0.0000,0.0000,0.0000
+F125,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V N]],matrix verb,64,64,0.0001,0.9691,0.0033,0.0077,0.0000,0.0000
+F125,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V N]],matrix subject relativizer 1,96,96,0.0186,0.0000,0.9630,0.0000,0.0000,0.0000
+F125,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V N]],matrix subject relativizer 2,96,96,0.0007,0.0000,0.0313,0.9624,0.0000,0.0000
+F125,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V N]],matrix object relativizer 1,96,96,0.0000,0.0080,0.0000,0.0002,0.9890,0.0000
+F125,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [_ V N]],matrix object relativizer 2,96,96,0.0000,0.0020,0.0000,0.0001,0.2620,0.7306
+F126,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [N V _]],<bos>,32,32,0.9455,0.0000,0.0000,0.0000,0.0000,0.0000
+F126,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [N V _]],matrix verb,64,64,0.0002,0.9672,0.0045,0.0090,0.0000,0.0000
+F126,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [N V _]],matrix subject relativizer 1,96,96,0.0188,0.0000,0.9649,0.0000,0.0000,0.0000
+F126,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [N V _]],matrix subject relativizer 2,96,96,0.0007,0.0000,0.0332,0.9603,0.0000,0.0000
+F126,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [N V _]],matrix object relativizer 1,96,96,0.0000,0.0077,0.0000,0.0002,0.9898,0.0000
+F126,"(2,2)",trained,N [_ V N [_ V N]] V N [_ V N [N V _]],matrix object relativizer 2,96,96,0.0000,0.0018,0.0000,0.0001,0.2545,0.7396
+F127,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V N] V _],<bos>,32,32,0.9466,0.0000,0.0000,0.0000,0.0000,0.0000
+F127,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V N] V _],matrix verb,64,64,0.0001,0.9672,0.0038,0.0091,0.0000,0.0000
+F127,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V N] V _],matrix subject relativizer 1,96,96,0.0179,0.0000,0.9635,0.0000,0.0000,0.0000
+F127,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V N] V _],matrix subject relativizer 2,96,96,0.0007,0.0000,0.0338,0.9593,0.0000,0.0000
+F127,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V N] V _],matrix object relativizer 1,96,96,0.0000,0.0082,0.0000,0.0002,0.9778,0.0087
+F127,"(2,2)",trained,N [_ V N [_ V N]] V N [N [_ V N] V _],matrix object relativizer 2,96,0,0.0000,0.0095,0.0001,0.0008,0.8611,0.1270
+F128,"(2,2)",trained,N [_ V N [_ V N]] V N [N [N V _] V _],<bos>,32,32,0.9452,0.0000,0.0000,0.0000,0.0000,0.0000
+F128,"(2,2)",trained,N [_ V N [_ V N]] V N [N [N V _] V _],matrix verb,64,64,0.0001,0.9719,0.0036,0.0066,0.0000,0.0000
+F128,"(2,2)",trained,N [_ V N [_ V N]] V N [N [N V _] V _],matrix subject relativizer 1,96,96,0.0176,0.0000,0.9649,0.0000,0.0000,0.0000
+F128,"(2,2)",trained,N [_ V N [_ V N]] V N [N [N V _] V _],matrix subject relativizer 2,96,96,0.0007,0.0000,0.0359,0.9573,0.0000,0.0000
+F128,"(2,2)",trained,N [_ V N [_ V N]] V N [N [N V _] V _],matrix object relativizer 1,96,96,0.0000,0.0076,0.0000,0.0002,0.9772,0.0091
+F128,"(2,2)",trained,N [_ V N [_ V N]] V N [N [N V _] V _],matrix object relativizer 2,96,0,0.0000,0.0093,0.0001,0.0004,0.8453,0.1435
+F129,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V N]],<bos>,32,32,0.9467,0.0000,0.0000,0.0000,0.0000,0.0000
+F129,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V N]],matrix verb,64,64,0.0002,0.9710,0.0043,0.0075,0.0000,0.0000
+F129,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V N]],matrix subject relativizer 1,96,96,0.0188,0.0000,0.9653,0.0000,0.0000,0.0000
+F129,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V N]],matrix subject relativizer 2,96,96,0.0006,0.0000,0.0353,0.9601,0.0000,0.0000
+F129,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V N]],matrix object relativizer 1,96,96,0.0000,0.0090,0.0001,0.0002,0.9879,0.0000
+F129,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [_ V N]],matrix object relativizer 2,96,96,0.0000,0.0022,0.0000,0.0001,0.2475,0.7448
+F130,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [N V _]],<bos>,32,32,0.9454,0.0000,0.0000,0.0000,0.0000,0.0000
+F130,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [N V _]],matrix verb,64,64,0.0002,0.9657,0.0043,0.0092,0.0000,0.0000
+F130,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [N V _]],matrix subject relativizer 1,96,96,0.0193,0.0000,0.9639,0.0000,0.0000,0.0000
+F130,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [N V _]],matrix subject relativizer 2,96,96,0.0007,0.0000,0.0355,0.9595,0.0000,0.0000
+F130,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [N V _]],matrix object relativizer 1,96,96,0.0000,0.0080,0.0000,0.0002,0.9890,0.0000
+F130,"(2,2)",trained,N [_ V N [N V _]] V N [_ V N [N V _]],matrix object relativizer 2,96,96,0.0000,0.0020,0.0000,0.0001,0.2676,0.7256
+F131,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V N] V _],<bos>,32,32,0.9461,0.0000,0.0000,0.0000,0.0000,0.0000
+F131,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V N] V _],matrix verb,64,64,0.0002,0.9670,0.0044,0.0089,0.0000,0.0000
+F131,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V N] V _],matrix subject relativizer 1,96,96,0.0192,0.0000,0.9638,0.0000,0.0000,0.0000
+F131,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V N] V _],matrix subject relativizer 2,96,96,0.0006,0.0000,0.0342,0.9611,0.0000,0.0000
+F131,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V N] V _],matrix object relativizer 1,96,96,0.0000,0.0077,0.0000,0.0002,0.9786,0.0079
+F131,"(2,2)",trained,N [_ V N [N V _]] V N [N [_ V N] V _],matrix object relativizer 2,96,0,0.0000,0.0093,0.0001,0.0008,0.8634,0.1249
+F132,"(2,2)",trained,N [_ V N [N V _]] V N [N [N V _] V _],<bos>,32,32,0.9468,0.0000,0.0000,0.0000,0.0000,0.0000
+F132,"(2,2)",trained,N [_ V N [N V _]] V N [N [N V _] V _],matrix verb,64,64,0.0002,0.9658,0.0043,0.0086,0.0000,0.0000
+F132,"(2,2)",trained,N [_ V N [N V _]] V N [N [N V _] V _],matrix subject relativizer 1,96,96,0.0184,0.0000,0.9645,0.0000,0.0000,0.0000
+F132,"(2,2)",trained,N [_ V N [N V _]] V N [N [N V _] V _],matrix subject relativizer 2,96,96,0.0006,0.0000,0.0361,0.9589,0.0000,0.0000
+F132,"(2,2)",trained,N [_ V N [N V _]] V N [N [N V _] V _],matrix object relativizer 1,96,96,0.0000,0.0078,0.0000,0.0002,0.9789,0.0079
+F132,"(2,2)",trained,N [_ V N [N V _]] V N [N [N V _] V _],matrix object relativizer 2,96,0,0.0000,0.0096,0.0001,0.0005,0.8526,0.1358
+F133,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V N]],<bos>,32,32,0.9468,0.0000,0.0000,0.0000,0.0000,0.0000
+F133,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V N]],matrix verb,64,64,0.0001,0.9799,0.0032,0.0000,0.0000,0.0000
+F133,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V N]],matrix subject relativizer 1,96,96,0.0171,0.0000,0.9504,0.0107,0.0000,0.0000
+F133,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V N]],matrix subject relativizer 2,96,96,0.0017,0.0000,0.1259,0.8573,0.0000,0.0000
+F133,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V N]],matrix object relativizer 1,96,96,0.0000,0.0088,0.0000,0.0000,0.9879,0.0000
+F133,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [_ V N]],matrix object relativizer 2,96,96,0.0000,0.0023,0.0000,0.0000,0.2731,0.7184
+F134,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [N V _]],<bos>,32,32,0.9460,0.0000,0.0000,0.0000,0.0000,0.0000
+F134,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [N V _]],matrix verb,64,64,0.0001,0.9782,0.0035,0.0000,0.0000,0.0000
+F134,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [N V _]],matrix subject relativizer 1,96,96,0.0165,0.0000,0.9537,0.0092,0.0000,0.0000
+F134,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [N V _]],matrix subject relativizer 2,96,96,0.0016,0.0000,0.1263,0.8566,0.0000,0.0000
+F134,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [N V _]],matrix object relativizer 1,96,96,0.0000,0.0093,0.0000,0.0000,0.9874,0.0000
+F134,"(2,2)",trained,N [N [_ V N] V _] V N [_ V N [N V _]],matrix object relativizer 2,96,96,0.0000,0.0022,0.0000,0.0000,0.2727,0.7199
+F135,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V N] V _],<bos>,32,32,0.9470,0.0000,0.0000,0.0000,0.0000,0.0000
+F135,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V N] V _],matrix verb,64,64,0.0001,0.9782,0.0036,0.0000,0.0000,0.0000
+F135,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V N] V _],matrix subject relativizer 1,96,96,0.0173,0.0000,0.9502,0.0110,0.0000,0.0000
+F135,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V N] V _],matrix subject relativizer 2,96,96,0.0017,0.0000,0.1322,0.8506,0.0000,0.0000
+F135,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V N] V _],matrix object relativizer 1,96,96,0.0000,0.0083,0.0000,0.0000,0.9779,0.0079
+F135,"(2,2)",trained,N [N [_ V N] V _] V N [N [_ V N] V _],matrix object relativizer 2,96,0,0.0000,0.0097,0.0001,0.0000,0.8676,0.1212
+F136,"(2,2)",trained,N [N [_ V N] V _] V N [N [N V _] V _],<bos>,32,32,0.9458,0.0000,0.0000,0.0000,0.0000,0.0000
+F136,"(2,2)",trained,N [N [_ V N] V _] V N [N [N V _] V _],matrix verb,64,64,0.0001,0.9836,0.0030,0.0000,0.0000,0.0000
+F136,"(2,2)",trained,N [N [_ V N] V _] V N [N [N V _] V _],matrix subject relativizer 1,96,96,0.0169,0.0000,0.9538,0.0101,0.0000,0.0000
+F136,"(2,2)",trained,N [N [_ V N] V _] V N [N [N V _] V _],matrix subject relativizer 2,96,96,0.0018,0.0000,0.1305,0.8517,0.0000,0.0000
+F136,"(2,2)",trained,N [N [_ V N] V _] V N [N [N V _] V _],matrix object relativizer 1,96,96,0.0000,0.0100,0.0000,0.0000,0.9767,0.0073
+F136,"(2,2)",trained,N [N [_ V N] V _] V N [N [N V _] V _],matrix object relativizer 2,96,0,0.0000,0.0118,0.0001,0.0000,0.8543,0.1325
+F137,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V N]],<bos>,32,32,0.9457,0.0000,0.0000,0.0000,0.0000,0.0000
+F137,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V N]],matrix verb,64,64,0.0001,0.9791,0.0026,0.0000,0.0000,0.0000
+F137,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V N]],matrix subject relativizer 1,96,96,0.0174,0.0000,0.9502,0.0096,0.0000,0.0000
+F137,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V N]],matrix subject relativizer 2,96,96,0.0014,0.0000,0.1201,0.8664,0.0000,0.0000
+F137,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V N]],matrix object relativizer 1,96,96,0.0000,0.0096,0.0000,0.0000,0.9872,0.0000
+F137,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [_ V N]],matrix object relativizer 2,96,96,0.0000,0.0025,0.0000,0.0000,0.2754,0.7159
+F138,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [N V _]],<bos>,32,32,0.9447,0.0000,0.0000,0.0000,0.0000,0.0000
+F138,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [N V _]],matrix verb,64,64,0.0001,0.9807,0.0022,0.0000,0.0000,0.0000
+F138,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [N V _]],matrix subject relativizer 1,96,96,0.0173,0.0000,0.9514,0.0088,0.0000,0.0000
+F138,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [N V _]],matrix subject relativizer 2,96,96,0.0013,0.0000,0.1081,0.8775,0.0000,0.0000
+F138,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [N V _]],matrix object relativizer 1,96,96,0.0000,0.0101,0.0000,0.0000,0.9868,0.0000
+F138,"(2,2)",trained,N [N [N V _] V _] V N [_ V N [N V _]],matrix object relativizer 2,96,96,0.0000,0.0025,0.0000,0.0000,0.2804,0.7124
+F139,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V N] V _],<bos>,32,32,0.9465,0.0000,0.0000,0.0000,0.0000,0.0000
+F139,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V N] V _],matrix verb,64,64,0.0001,0.9805,0.0023,0.0000,0.0000,0.0000
+F139,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V N] V _],matrix subject relativizer 1,96,96,0.0168,0.0000,0.9519,0.0092,0.0000,0.0000
+F139,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V N] V _],matrix subject relativizer 2,96,96,0.0013,0.0000,0.1126,0.8737,0.0000,0.0000
+F139,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V N] V _],matrix object relativizer 1,96,96,0.0000,0.0088,0.0000,0.0000,0.9761,0.0089
+F139,"(2,2)",trained,N [N [N V _] V _] V N [N [_ V N] V _],matrix object relativizer 2,96,0,0.0000,0.0099,0.0001,0.0000,0.8604,0.1281
+F140,"(2,2)",trained,N [N [N V _] V _] V N [N [N V _] V _],<bos>,32,32,0.9487,0.0000,0.0000,0.0000,0.0000,0.0000
+F140,"(2,2)",trained,N [N [N V _] V _] V N [N [N V _] V _],matrix verb,64,64,0.0001,0.9783,0.0028,0.0000,0.0000,0.0000
+F140,"(2,2)",trained,N [N [N V _] V _] V N [N [N V _] V _],matrix subject relativizer 1,96,96,0.0171,0.0000,0.9526,0.0099,0.0000,0.0000
+F140,"(2,2)",trained,N [N [N V _] V _] V N [N [N V _] V _],matrix subject relativizer 2,96,96,0.0013,0.0000,0.1121,0.8725,0.0000,0.0000
+F140,"(2,2)",trained,N [N [N V _] V _] V N [N [N V _] V _],matrix object relativizer 1,96,96,0.0000,0.0079,0.0000,0.0000,0.9780,0.0081
+F140,"(2,2)",trained,N [N [N V _] V _] V N [N [N V _] V _],matrix object relativizer 2,96,0,0.0000,0.0098,0.0000,0.0000,0.8524,0.1363

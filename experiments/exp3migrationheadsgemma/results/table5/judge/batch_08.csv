@@ -1,0 +1,76 @@
+id,target_language,english,translation,expected
+korean-21-047,Korean,the cow that the crane that the crab grabs upsets watches the bird that the bee visits,게맛을 잡은 학이 끄는 소떼가 벌이 방문하는 새를 지켜본다.,[[crab-SUBJ grabs] crane-SUBJ upsets] cow-SUBJ [bee-SUBJ visits] bird-OBJ watches
+japanese-10-042,Japanese,the fish that rescues the deer chases the fox,魚が鹿を助け、狐を追いかける,[deer-OBJ rescues] fish-SUBJ fox-OBJ chases
+japanese-22-025,Japanese,the pig that the bee that pushes the fish follows kicks the chicken that bites the snake that the horse mocks,蜂が魚を押し、追う豚が蛇を馬が嘲笑う鶏を踏みつける。,[[fish-OBJ pushes] bee-SUBJ follows] pig-SUBJ [[horse-SUBJ mocks] snake-OBJ bites] chicken-OBJ kicks
+japanese-01-001,Japanese,the sheep hugs the crane that the hawk drags,ハトが鷹に引きずられている鶴を羊が抱きしめる。,sheep-SUBJ [hawk-SUBJ drags] crane-OBJ hugs
+korean-11-038,Korean,the crab that the sheep sees upsets the dog that drags the dragon,양(yang)이(i) 보는 게(ge) 뚜껑(ttungjeong)을(eul) 끌(kkeul)고(go) 있는 도(do)는 개(gae)가 용(yong)을(eul) 긁(saek)어 냄(nam)puts.,[sheep-SUBJ sees] crab-SUBJ [dragon-OBJ drags] dog-OBJ upsets
+japanese-20-019,Japanese,the tiger that the bird that the bear visits drags observes the fish,熊を訪ねて鳥が訪れる虎が魚を観察する,[[bear-SUBJ visits] bird-SUBJ drags] tiger-SUBJ fish-OBJ observes
+korean-21-032,Korean,the dragon that rescues the dog that visits the cow grabs the crab that lifts the sheep,"용이 소를 방문하는 개를 구하고, 양을 들어 올리는 게이지를 잡는다.",[[cow-OBJ visits] dog-OBJ rescues] dragon-SUBJ [sheep-OBJ lifts] crab-OBJ grabs
+korean-01-006,Korean,the dog observes the cow that upsets the crab,강아지가 게를 덮치는 소를 관찰한다.,dog-SUBJ [crab-OBJ upsets] cow-OBJ observes
+korean-20-029,Korean,the crane that watches the sheep that the bee observes grabs the crab,새를 지켜보는 염소들을 꿀벌이 관찰하는 학이 게를 잡는다.,[[bee-SUBJ observes] sheep-OBJ watches] crane-SUBJ crab-OBJ grabs
+japanese-00-000,Japanese,the tiger grabs the snake,虎が蛇をつかむ (Tora ga hebi o tsukamu),tiger-SUBJ snake-OBJ grabs
+korean-20-009,Korean,the crab that ignores the bee that the crane lifts grabs the dragon,도마뱀이 벌레를 무시하고 학이 들어올리는 새를 잡는 용을 움켜쥐다.,[[crane-SUBJ lifts] bee-OBJ ignores] crab-SUBJ dragon-OBJ grabs
+korean-20-002,Korean,the bee that the sheep that follows the crane mocks observes the bird,참새를 따라오는 양떼가 비웃는 벌이 새를 관찰한다.,[[crane-OBJ follows] sheep-SUBJ mocks] bee-SUBJ bird-OBJ observes
+korean-01-040,Korean,the dog bites the sheep that drags the bird,개가 새를 끌고 가는 양을 물어뜯는다.,dog-SUBJ [bird-OBJ drags] sheep-OBJ bites
+korean-00-007,Korean,the dog upsets the crab,개(gae)가 게(ge)를 놀라게 한다.,dog-SUBJ crab-OBJ upsets
+japanese-10-011,Japanese,the pig that the deer grabs kicks the snake,鹿が取る豚が蹴る蛇,[deer-SUBJ grabs] pig-SUBJ snake-OBJ kicks
+korean-22-044,Korean,the dog that the crab that the bird drags touches upsets the crane that bites the sheep that lifts the bee,새를 끌어당기는 새우가 만지는 개가 양을 들어 올리는 기러기를 괴롭힌다.,[[bird-SUBJ drags] crab-SUBJ touches] dog-SUBJ [[bee-OBJ lifts] sheep-OBJ bites] crane-OBJ upsets
+japanese-01-015,Japanese,the horse hugs the pigeon that the chicken mocks,馬が嘲笑う鶏に抱きつくハト,horse-SUBJ [chicken-SUBJ mocks] pigeon-OBJ hugs
+korean-00-006,Korean,the crab visits the dog,게가 개를 방문한다.,crab-SUBJ dog-OBJ visits
+japanese-10-019,Japanese,the fish that the hawk grabs chases the bee,鷹が掴む魚は、蜂を追いかける。,[hawk-SUBJ grabs] fish-SUBJ bee-OBJ chases
+japanese-00-047,Japanese,the sheep drags the tiger,羊が虎を引っ張る (Hitsuji ga ko o hitteiru),sheep-SUBJ tiger-OBJ drags
+japanese-22-028,Japanese,the snake that the tiger that the bear visits drags chases the wolf that hugs the bee that observes the crane,熊を訪ねる虎の蛇が、蜂を見つめる鶴を追いかける狼が、ベアを抱く蛇を dragging する。,[[bear-SUBJ visits] tiger-SUBJ drags] snake-SUBJ [[crane-OBJ observes] bee-OBJ hugs] wolf-OBJ chases
+korean-22-007,Korean,the bee that rescues the crab that the crane pushes upsets the cow that the sheep that the dog lifts drags,참새가 고래를 밀어낸 고양이가 개가 든 양을 끌어당겨 소를 놀라게 한다.,[[crane-SUBJ pushes] crab-OBJ rescues] bee-SUBJ [[dog-SUBJ lifts] sheep-SUBJ drags] cow-OBJ upsets
+japanese-22-011,Japanese,the snake that the monkey that mocks the chicken chases watches the pigeon that the fish that the bee visits upsets,猿が鶏を嘲笑う蛇が追いかける蛇は、蜂が訪れる魚を怒らせる鳩を見ている。,[[chicken-OBJ mocks] monkey-SUBJ chases] snake-SUBJ [[bee-SUBJ visits] fish-SUBJ upsets] pigeon-OBJ watches
+japanese-00-032,Japanese,the crane rescues the pig,鶴が豚を助ける (Tsuru ga buta o tasukeru),crane-SUBJ pig-OBJ rescues
+korean-10-036,Korean,the bird that upsets the cow mocks the dragon,새가 소를 놀라게 하는 자는 용을 조롱한다.,[cow-OBJ upsets] bird-SUBJ dragon-OBJ mocks
+korean-21-028,Korean,the cow that the dog that grabs the bee sees drags the bird that rescues the crane,개가 벌레를 잡는 소가 새를 구하는 새끼를 끌고 간다.,[[bee-OBJ grabs] dog-SUBJ sees] cow-SUBJ [crane-OBJ rescues] bird-OBJ drags
+japanese-21-037,Japanese,the tiger that the chicken that follows the snake grabs kicks the hawk that the pigeon observes,蛇を追う鶏が掴む虎が蹴る、蛇を観察するカラス,[[snake-OBJ follows] chicken-SUBJ grabs] tiger-SUBJ [pigeon-SUBJ observes] hawk-OBJ kicks
+korean-21-021,Korean,the cow that the dragon that pushes the bee mocks rescues the bird that the sheep grabs,용이 벌레를 밀어붙이는 소가 벌떼를 잡은 양새를 구한다.,[[bee-OBJ pushes] dragon-SUBJ mocks] cow-SUBJ [sheep-SUBJ grabs] bird-OBJ rescues
+japanese-11-028,Japanese,the fox that mocks the fish observes the pig that follows the deer,狐が魚を嘲笑い、鹿を追う豚を観察する。,[fish-OBJ mocks] fox-SUBJ [deer-OBJ follows] pig-OBJ observes
+korean-10-047,Korean,the bird that the crane visits bites the dragon,학이 방문하는 새가 용을 물어뜯는다.,[crane-SUBJ visits] bird-SUBJ dragon-OBJ bites
+japanese-10-013,Japanese,the monkey that the dog kicks chases the cow,犬が蹴る猿は牛を追いかける。,[dog-SUBJ kicks] monkey-SUBJ cow-OBJ chases
+japanese-20-042,Japanese,the pig that the fish that upsets the tiger bites follows the cat,魚が虎を怒らせる猪が猫を追いかける,[[tiger-OBJ upsets] fish-SUBJ bites] pig-SUBJ cat-OBJ follows
+japanese-10-046,Japanese,the fish that pushes the horse bites the wolf,魚が馬を押し、狼を噛む。,[horse-OBJ pushes] fish-SUBJ wolf-OBJ bites
+korean-10-008,Korean,the sheep that ignores the crane visits the bee,참새를 무시하는 양은 벌을 방문한다.,[crane-OBJ ignores] sheep-SUBJ bee-OBJ visits
+korean-21-038,Korean,the crab that the cow that the bee touches visits pushes the sheep that watches the bird,"꿀을 든 벌에 닿은 소가 방문하는 게, 새를 보는 양에게 짓는 게.",[[bee-SUBJ touches] cow-SUBJ visits] crab-SUBJ [bird-OBJ watches] sheep-OBJ pushes
+korean-20-028,Korean,the crab that upsets the dragon that visits the crane watches the bird,"용이 학을 방문하는 게, 학을 못생긴 게물로 여기며 학을 지켜보는 새는 고개 갸웃거린다.",[[crane-OBJ visits] dragon-OBJ upsets] crab-SUBJ bird-OBJ watches
+japanese-22-024,Japanese,the fox that the bee that drags the cat upsets visits the bear that observes the monkey that rescues the crane,蜂が猫を引っ張る狐が訪問する熊が猿を助け、鶴を救助する観察する,[[cat-OBJ drags] bee-SUBJ upsets] fox-SUBJ [[crane-OBJ rescues] monkey-OBJ observes] bear-OBJ visits
+korean-11-009,Korean,the bird that lifts the cow follows the sheep that the dragon grabs,두레불을 들어 소를 든 새는 용이 잡는 양을 따라간다.,[cow-OBJ lifts] bird-SUBJ [dragon-SUBJ grabs] sheep-OBJ follows
+korean-22-019,Korean,the crane that ignores the dog that follows the crab observes the sheep that the bird that the cow sees upsets,까망새가 소를 보는 염소에게 새가 쫓기는 개를 무시하는 관목이 양을 쫓는 독수리를 관찰한다.,[[crab-OBJ follows] dog-OBJ ignores] crane-SUBJ [[cow-SUBJ sees] bird-SUBJ upsets] sheep-OBJ observes
+japanese-02-035,Japanese,the monkey visits the horse that the fish that the bear pushes upsets,猿は、魚が熊を押して倒した馬を訪ねる。,monkey-SUBJ [[bear-SUBJ pushes] fish-SUBJ upsets] horse-OBJ visits
+korean-12-001,Korean,the cow that follows the dragon pushes the bird that upsets the sheep that the crab touches,용을 따라오는 소는 양을 놀라게 하는 새를 밀고,[dragon-OBJ follows] cow-SUBJ [[crab-SUBJ touches] sheep-OBJ upsets] bird-OBJ pushes
+korean-10-004,Korean,the dragon that ignores the dog visits the crane,개(dog)를 무시하는 용(dragon)이 학(crane)을 방문한다.,[dog-OBJ ignores] dragon-SUBJ crane-OBJ visits
+korean-11-031,Korean,the bee that the bird watches observes the crab that the cow touches,새가 보는 벌은 소가 만지는 게미를 관찰한다.,[bird-SUBJ watches] bee-SUBJ [cow-SUBJ touches] crab-OBJ observes
+korean-22-040,Korean,the bee that the dragon that follows the bird touches lifts the dog that drags the crane that rescues the crab,새를 따라오는 용이 만지는 벌이 학을 끌고 들어올리는 개가 게를 구하는,[[bird-OBJ follows] dragon-SUBJ touches] bee-SUBJ [[crab-OBJ rescues] crane-OBJ drags] dog-OBJ lifts
+korean-10-024,Korean,the crab that visits the sheep lifts the cow,새우가 양을 방문하면 소를 들어올린다.,[sheep-OBJ visits] crab-SUBJ cow-OBJ lifts
+japanese-21-010,Japanese,the fish that chases the deer that the snake rescues watches the tiger that kicks the dog,魚が鹿を追いかけ、蛇が助けた魚が、犬を蹴る虎を見ている。,[[snake-SUBJ rescues] deer-OBJ chases] fish-SUBJ [dog-OBJ kicks] tiger-OBJ watches
+korean-00-043,Korean,the bird watches the crab,새는 게를 바라본다.,bird-SUBJ crab-OBJ watches
+japanese-11-045,Japanese,the chicken that rescues the fox visits the sheep that the deer pushes,鶏が狐を助け、鹿が羊を押しやる動物が訪ねる。,[fox-OBJ rescues] chicken-SUBJ [deer-SUBJ pushes] sheep-OBJ visits
+japanese-02-038,Japanese,the pigeon follows the bear that the cow that observes the fish hugs,鳩は魚を見て、牛が抱きしめる熊を追いかける。,pigeon-SUBJ [[fish-OBJ observes] cow-SUBJ hugs] bear-OBJ follows
+japanese-12-037,Japanese,the dog that the bear bites watches the fish that drags the wolf that the sheep observes,熊が噛む犬は、魚が引きずる狼を羊が観察するのを眺める。,[bear-SUBJ bites] dog-SUBJ [[sheep-SUBJ observes] wolf-OBJ drags] fish-OBJ watches
+korean-12-003,Korean,the dog that follows the sheep rescues the bird that the cow that the dragon lifts observes,그 양을 따라오는 개는 용이 들어올린 새를 관찰하는 소가 구한다.,[sheep-OBJ follows] dog-SUBJ [[dragon-SUBJ lifts] cow-SUBJ observes] bird-OBJ rescues
+korean-12-032,Korean,the dragon that pushes the crab lifts the sheep that follows the bee that touches the cow,용이 게를 밀면 벌레가 소를 만지는 양을 들어올린다.,[crab-OBJ pushes] dragon-SUBJ [[cow-OBJ touches] bee-OBJ follows] sheep-OBJ lifts
+korean-12-049,Korean,the bee that watches the bird follows the dragon that mocks the crab that the dog grabs,새를 바라보는 벌이는 게으름뱅이 개를 잡는 용을 따라간다.,[bird-OBJ watches] bee-SUBJ [[dog-SUBJ grabs] crab-OBJ mocks] dragon-OBJ follows
+japanese-01-030,Japanese,the bee hugs the monkey that follows the fish,蜂が魚を追いかける猿を抱く。,bee-SUBJ [fish-OBJ follows] monkey-OBJ hugs
+korean-00-018,Korean,the crab rescues the cow,게가 소를 구한다.,crab-SUBJ cow-OBJ rescues
+japanese-00-012,Japanese,the horse pushes the bear,馬が熊を押しる,horse-SUBJ bear-OBJ pushes
+korean-02-024,Korean,the dragon sees the crab that visits the crane that rescues the bee,용은 학을 구출하는 새를 방문하는 게으름뱅이를 본다.,dragon-SUBJ [[bee-OBJ rescues] crane-OBJ visits] crab-OBJ sees
+japanese-10-007,Japanese,the tiger that the bear follows mocks the pig,熊が追う虎が豚を嘲笑う,[bear-SUBJ follows] tiger-SUBJ pig-OBJ mocks
+korean-11-021,Korean,the crab that pushes the dragon drags the bee that the crane follows,새우가 용을 밀면 학이 따라가는 벌을 끌어당긴다.,[dragon-OBJ pushes] crab-SUBJ [crane-SUBJ follows] bee-OBJ drags
+japanese-21-047,Japanese,the bear that the tiger that the crane pushes hugs visits the chicken that the cow mocks,鶴が押しやる虎が抱く熊が嘲笑う牛を訪問する鶏,[[crane-SUBJ pushes] tiger-SUBJ hugs] bear-SUBJ [cow-SUBJ mocks] chicken-OBJ visits
+korean-20-007,Korean,the dog that the bee that the dragon grabs ignores visits the bird,"용이 잡지 않는 벌이, 그 벌을 따라간 개가 새를 방문한다.",[[dragon-SUBJ grabs] bee-SUBJ ignores] dog-SUBJ bird-OBJ visits
+japanese-20-018,Japanese,the tiger that the deer that bites the crane watches chases the pigeon,鶴を噛む鹿が watching する虎が鳩を追いかける,[[crane-OBJ bites] deer-SUBJ watches] tiger-SUBJ pigeon-OBJ chases
+korean-21-017,Korean,the cow that ignores the sheep that upsets the dog pushes the bird that the dragon follows,당신이 양을 괴롭히고 개를 화나게 하는 소가 새를 따라다니는 용에게 밀어붙인다.,[[dog-OBJ upsets] sheep-OBJ ignores] cow-SUBJ [dragon-SUBJ follows] bird-OBJ pushes
+korean-02-032,Korean,the bird follows the bee that observes the sheep that mocks the cow,새는 양을 비웃는 소떼를 관찰하는 벌을 따라간다.,bird-SUBJ [[cow-OBJ mocks] sheep-OBJ observes] bee-OBJ follows
+japanese-22-019,Japanese,the horse that watches the wolf that upsets the bird bites the sheep that the deer that the tiger observes rescues,狼が鳥を落とす馬が羊を救う鹿の虎が見ている馬が羊を噛む。,[[bird-OBJ upsets] wolf-OBJ watches] horse-SUBJ [[tiger-SUBJ observes] deer-SUBJ rescues] sheep-OBJ bites
+korean-00-032,Korean,the sheep mocks the dragon,양은 용을 비웃다.,sheep-SUBJ dragon-OBJ mocks
+japanese-00-013,Japanese,the deer observes the sheep,鹿は羊を観察する (Sika wa you wo kansatsu suru),deer-SUBJ sheep-OBJ observes
+japanese-10-029,Japanese,the monkey that the bear watches pushes the pigeon,"熊が watching するサルが, 鳩を دفعする。",[bear-SUBJ watches] monkey-SUBJ pigeon-OBJ pushes
+korean-00-002,Korean,the bird follows the crane,새는 학을 따라간다.,bird-SUBJ crane-OBJ follows
+korean-10-011,Korean,the bird that the crab bites sees the dog,게가  Crab이 쪼는 새가 개를 본다.,[crab-SUBJ bites] bird-SUBJ dog-OBJ sees
+japanese-02-020,Japanese,the sheep visits the hawk that pushes the snake that grabs the chicken,羊は、蛇を掴むハトを押し、鶏を掴むハヤブサを訪ねる。,sheep-SUBJ [[chicken-OBJ grabs] snake-OBJ pushes] hawk-OBJ visits
+korean-22-025,Korean,the cow that the sheep that touches the crab visits observes the crane that sees the bee that the dog bites,염소 바퀴를 치는 소가 학을 관찰하는 개가 벌레를 물어뜯는 암소,[[crab-OBJ touches] sheep-SUBJ visits] cow-SUBJ [[dog-SUBJ bites] bee-OBJ sees] crane-OBJ observes
+korean-01-042,Korean,the dog rescues the bird that visits the bee,강아지가 벌에 방문하는 새를 구한다.,dog-SUBJ [bee-OBJ visits] bird-OBJ rescues
+japanese-21-000,Japanese,the tiger that mocks the sheep that upsets the fox grabs the bee that chases the snake,虎が羊を嘲笑い、狐を怒らせる蜂を捕らえる。,[[fox-OBJ upsets] sheep-OBJ mocks] tiger-SUBJ [snake-OBJ chases] bee-OBJ grabs
+japanese-10-015,Japanese,the hawk that the bee bites visits the cow,蜂が噛む鷹は牛を訪ねる,[bee-SUBJ bites] hawk-SUBJ cow-OBJ visits

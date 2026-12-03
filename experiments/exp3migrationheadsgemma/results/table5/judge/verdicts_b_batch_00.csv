@@ -1,0 +1,76 @@
+id,kind,words_correct,reason
+japanese-20-016,same,0,hawk and bear swapped between inner observes clause and chases clause
+korean-10-000,same,1,
+korean-12-011,missing_or_extra,0,touches verb missing; 학이 left dangling before 개가 구한 양
+korean-00-022,same,1,
+korean-22-024,missing_or_extra,0,extra 새집 (birdhouse) and repeated 개/게; dragon missing; garbled main clause
+korean-22-030,gap_changed,0,새를 밀어 올리는 염소: bird marked object (subject gap) where object gap expected; also no main verb (ends in noun phrase) and cow repeated
+korean-10-038,not_relative,0,pushes clause rendered as coordination 밀어 활약하여 with extra verb
+japanese-20-039,gap_changed,0,牛を怒らせる犬: cow marked を (subject gap) where object gap expected
+japanese-10-028,not_relative,0,watches clause rendered as te-form coordination 見て
+korean-01-027,same,1,
+japanese-01-036,same,1,
+japanese-11-042,attachment_changed,0,chases clause (no object) modifies bear instead of sheep; main clause is copular 羊である
+korean-10-021,same,0,새우 (shrimp) for crab; 관목 (shrub) for crane; 벌레 (bug) for bee
+japanese-11-037,missing_or_extra,0,ヤツ stands in for the head noun; bee placed inside the clause as subject
+korean-22-038,missing_or_extra,0,crab and one verb missing; visits clause holds cow and crane and modifies an extra 새
+japanese-12-045,gap_changed,0,羊を訪ねる狼: sheep marked を (subject gap) where object gap expected; snake clause split off
+japanese-12-040,attachment_changed,0,kicks clause not nested in mocks clause; mocks clause has no object; upsets clause is a stem coordination 落とし
+japanese-12-030,not_relative,0,clauses rendered as stem coordination (噛み / 追いかけ); extra dog
+korean-00-045,same,1,
+korean-00-014,same,1,
+japanese-02-044,missing_or_extra,0,horse and grabs clause missing
+korean-00-001,same,1,
+korean-21-048,gap_changed,0,참새가 지나가는 소: subject-marked noun (object gap) where subject gap expected; touches clause not nested; verb missing; cow dangling
+korean-20-014,gap_changed,0,양을 물어뜯는 소: object-marked noun (subject gap) where object gap expected; dragon made main subject with -고 coordination
+korean-22-049,gap_changed,0,소를 잡는 새: cow marked 를 (subject gap) where object gap expected; visits verb missing; extra 고기; no main verb
+korean-22-033,not_relative,0,observes clause rendered as -고 coordination 보고; nouns and visits clause repeated; 게으름뱅이 for crab
+japanese-12-028,not_relative,0,upsets clause rendered as garbled noun phrase 逆腹の; second sentence with extra 歩く
+japanese-22-037,not_relative,0,clauses rendered as stem coordination (助け / 蹴り); extra 訪問者
+japanese-02-037,gap_changed,0,狐を追いかける鹿: fox marked を (subject gap) where object gap expected; 鹿の genitive and extra 獲物
+korean-11-017,same,1,
+korean-01-049,same,1,
+japanese-21-041,not_relative,0,visits clause rendered as stem coordination 訪れ; cow made plain main subject
+japanese-00-025,same,1,
+japanese-22-031,not_relative,0,kicks clause nominalised with のを; monkey stranded
+japanese-11-006,same,1,
+korean-02-030,not_relative,0,pushes clause rendered as coordination 밀어; extra 부리가 있는; 동물 for cow
+japanese-02-009,missing_or_extra,0,drags verb missing; main clause copular 馬だ
+korean-00-000,same,1,
+japanese-11-005,missing_or_extra,0,者 stands in for the head noun; wolf inside the clause; ワシ (eagle) for hawk
+japanese-00-008,same,1,
+korean-10-046,not_relative,0,observes clause rendered as -다가 connective
+korean-11-004,same,0,upsets rendered as 쫓아 넘어진 (chased and fell)
+korean-20-015,passive,0,mocks clause passive 놀림받는; also 독수리 for dragon and extra 뱀새
+japanese-10-010,attachment_changed,0,chases clause modifies the object cat instead of the subject fox
+korean-20-006,gap_changed,0,양을 잡는 개: sheep marked 를 (subject gap) where object gap expected; crab and main verb missing (noun phrase only)
+japanese-21-006,passive,0,bites clause passive 鹿に噛まれる
+korean-00-015,same,1,
+korean-11-007,gap_changed,0,소를 관찰하는 개: cow marked 를 (subject gap) where object gap expected
+korean-20-048,same,0,소새끼 (calf) in dragon's place and dragon in cow's place; 새우 (shrimp) for crab
+japanese-02-047,scrambled,1,main object 鶏に before subject 鹿が
+korean-20-022,missing_or_extra,0,mocks verb missing; dragon and dog both inside one clause; 개미 (ant) for bee
+japanese-11-011,same,1,
+japanese-22-026,gap_changed,0,visits clause on chicken has sheep marked を with fox as subject; chained with て to mocks; no main clause
+japanese-01-018,same,1,
+korean-02-029,missing_or_extra,0,sheep and touches clause missing; mocks rendered with extra 눈빛을
+korean-12-035,gap_changed,0,관랭이를 따라가는 벌: crane marked 를 (subject gap) where object gap expected; bites clause passive 물리는
+korean-21-042,gap_changed,0,새를 관찰하는 용: bird marked 를 (subject gap) where object gap expected
+japanese-02-024,same,0,fox and pigeon swapped between grabs and rescues clauses
+korean-22-006,gap_changed,0,양을 구한 개: sheep marked 를 (subject gap) where object gap expected; 것 nominalisation and existential 있다 main clause
+korean-00-049,same,1,
+korean-20-047,gap_changed,0,새를 끌어당기는 소: bird marked 를 (subject gap) where object gap expected; 잡아먹는 for grabs
+japanese-00-048,same,1,
+korean-20-045,gap_changed,0,새우를 들어 올리는 개: shrimp marked 를 (subject gap) where object gap expected
+korean-20-012,attachment_changed,0,cow clause 소를 보는 modifies main object dragon instead of bee; visits clause rendered as -고 coordination; 독수리 for crane
+japanese-21-036,missing_or_extra,0,extra 蜂が at the start (bee repeated)
+korean-12-009,not_relative,0,upsets clause rendered as if clause 화나게 하면; lifts clause and crab missing; 도마뱀 for dragon
+japanese-12-022,gap_changed,0,蛇の後ろを追う狼: wolf follows snake (subject gap) where object gap expected; extra 後ろ
+korean-01-035,same,0,벌레 (bug) for bee
+japanese-02-028,not_relative,0,rescues clause rendered as te-form coordination 引っ張って
+japanese-20-004,not_relative,0,mocks clause rendered as stem coordination 嘲笑い; sheep repeated; extra hug clause
+korean-01-011,same,0,벌레 (bug) for bee
+japanese-22-005,not_relative,0,rescues clause rendered as stem coordination 助け; output degenerates into repeated English dragging
+japanese-11-022,not_relative,0,drags clause rendered as stem coordination 翻弄し
+korean-10-014,same,0,게맛 (crab flavour) for crab
+japanese-00-034,same,1,

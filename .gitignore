@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project
+wandb/
+# Job logs; the folder itself is tracked (slurm/logs/.gitkeep) so that sbatch can write there in a fresh clone.
+slurm/logs/*
+!slurm/logs/.gitkeep
+# Large, regenerable outputs (checkpoints, patching grids, generated datasets).
+# Small results that the figures and tables are drawn from live in results/ and are tracked.
+artifacts/

@@ -1,0 +1,76 @@
+id,kind,words_correct,reason
+japanese-12-017,not_relative,0,"stem-form coordination (助け, 掴み); no relative clauses; ends with 場所へ行く"
+korean-02-040,missing_or_extra,0,"verb sees missing; one gapless clause 게가 학을 방문하는 on sheep; 염소 goat"
+japanese-00-045,same,0,スズメ (sparrow) for pigeon
+japanese-01-039,passive,0,relative clause passive 魚に追われる
+japanese-01-038,same,1,
+japanese-11-043,gap_changed,0,"牛に従う犬 = dog follows cow (subject gap, object gap expected); also object clause passive 馬によって荒らされる"
+korean-01-002,same,0,벌레 (bug) for bee
+korean-20-034,missing_or_extra,0,"no main clause: ends as noun phrase ...벌을 바라보는 새, bird repeated"
+korean-10-006,not_relative,0,subject clause rendered as conditional 보면
+korean-01-026,not_relative,0,object clause rendered as adverbial 본 채
+japanese-01-040,same,1,
+japanese-12-025,not_relative,0,"subject clause as coordination 抱きしめ; 鹿が眺める鳩 appended after the main verb"
+korean-21-030,missing_or_extra,0,"bee missing; main clause existential 소가 있다; 새우 shrimp for crab"
+korean-11-041,same,0,무리 (herd/group) for crane
+korean-20-005,missing_or_extra,0,"extra noun: 게가 added as subject of bites, 새가 inside the sees clause"
+japanese-11-021,same,0,翻弄する (toy with) for upsets
+japanese-21-023,passive,0,object clause passive 蛇に噛まれた
+korean-01-012,same,1,
+korean-10-002,same,1,
+korean-21-023,missing_or_extra,0,"verb watches missing; 개는 a stray topic; 새우 shrimp for crab"
+japanese-10-025,not_relative,0,subject clause rendered as 'when' clause 邪魔すると
+japanese-12-020,gap_changed,0,"魚を訪れる虎 = tiger visits fish (subject gap, object gap expected); object clause also lacks snake and a verb"
+japanese-02-014,not_relative,0,"て-form chain 見て救う and genitive 羊の馬"
+japanese-11-002,missing_or_extra,0,"object clause 虎を見て微笑む adds a verb (微笑む, smiles)"
+korean-20-027,gap_changed,0,"양을 구한 개 = dog rescued sheep (subject gap, object gap expected); extra 구명한; 괴롭힌다 for visits"
+korean-21-026,passive,0,"무시받는 passive; plus repeated 게 and English glosses inside the sentence"
+japanese-10-037,same,0,watches left in English (watching する)
+japanese-21-040,not_relative,0,"object clause gone, main verb chain 引っ張って、怒らせる; words displaced"
+korean-00-046,same,1,
+korean-21-001,missing_or_extra,0,"verb observes missing; gapless clause 용이 학을 들어 올리는 on bird"
+korean-11-015,same,0,놀라게 하다 (startle) for upsets
+korean-21-016,missing_or_extra,0,"no main clause (noun phrase ...벌떼); sheep missing, 벌떼 added, 과 coordination"
+korean-02-002,missing_or_extra,0,"verb rescues missing; two subjects 독수리가 and 용이"
+japanese-20-002,not_relative,0,inner clause as て-form 奪って inside the relative clause
+korean-21-037,gap_changed,0,"게를 구한 새 = bird rescued crab (subject gap, object gap expected); subject clause also -고 coordination with dog repeated"
+korean-11-014,gap_changed,0,"새를 따라가는 양 = sheep follows bird (object gap expected); main verb observes replaced by 있다"
+korean-20-000,not_relative,0,clause rendered as -고 coordination 구하고
+korean-00-004,same,0,벌레 (bug) for bee
+korean-20-004,missing_or_extra,0,"copula sentence ...개다; dog repeated, 새우 added, gapless clause 게가 양을 만지는"
+japanese-10-006,not_relative,0,subject clause as coordination 嘲笑い
+japanese-20-044,attachment_changed,0,"馬を見ている clause on fox (main object) instead of dog; bites clause as coordination 噛み"
+korean-12-007,gap_changed,0,"양을 엉망으로 만드는 게벌레 = crab upsets sheep (object gap expected); 게벌레 for crab"
+japanese-21-018,not_relative,0,"main clause split into coordination 噛み、...噛む; grabs missing, cow and bear repeated"
+korean-10-019,gap_changed,0,"새를 무시하는 = crane ignores bird (object gap expected); 관룡새 for crane"
+korean-01-030,gap_changed,0,"학이 방문하는 양 = crane visits sheep (subject gap expected)"
+japanese-22-038,attachment_changed,0,"clauses rearranged: snake clause on a repeated horse, monkey without clause; extra 馬が and 見た"
+japanese-22-018,not_relative,0,"whole sentence a stem-form coordination (抱き、怒らせ、救い)"
+korean-11-016,same,1,
+korean-10-031,gap_changed,0,"양을 잡는 용 = dragon grabs sheep (object gap expected)"
+korean-21-033,attachment_changed,0,"sheep-drags clause on sheep inside subject clause, not on bird; 보고 coordination; 도라지 떼 added"
+korean-02-005,attachment_changed,0,"학이 지켜보는 clause on crab instead of inside on bird; 보고 coordination, 새 repeated"
+korean-02-027,missing_or_extra,0,"verb lifts missing; gapless clause 병아리가 게를 놀라게 한 on dog; object before subject"
+japanese-00-038,same,1,
+korean-22-047,gap_changed,0,"새를 밀어 올리는 학 = crane pushes bird (object gap expected); main verb passive 조롱당한다"
+japanese-11-033,passive,0,"main verb passive 抱かれる; bee repeated"
+korean-22-028,passive,0,"밀리는 passive; whole output a garbled noun phrase with no main verb (게맛, 부리)"
+japanese-21-022,attachment_changed,0,"upsets clause appended after the main verb on an added 馬, not on cow"
+korean-21-027,gap_changed,0,"개를 잡는 개 = dog grabs dog (object gap expected); main verb 만난다 for touches"
+japanese-11-000,missing_or_extra,0,"者 'the one who' stands in for wolf, clause gapless"
+korean-02-008,scrambled,0,"object NP dislocated before subject 학은; 거위 goose for sheep, added 무용망측한"
+japanese-01-046,missing_or_extra,0,"chicken repeated; gapless clause 鳩が鶏を掴む on crane, two subjects"
+japanese-21-013,attachment_changed,0,"nesting flattened: 熊が馬を助けた on pig, kicks moved to main verb chain 蹴って掴む"
+korean-11-040,same,0,당나귀 (donkey) for dog
+japanese-21-042,same,0,"カラス (crow) for pigeon, 翻弄する for upsets"
+japanese-21-003,not_relative,0,subject clauses rendered as stem-form coordination 押し
+japanese-20-030,not_relative,0,"て-form 掴んで inside the clause; 跳ねる for kicks"
+japanese-10-001,passive,0,relative clause passive 鳩に抱えられている
+korean-12-037,gap_changed,0,"새를 찾아오는 = crane visits bird (object gap expected); object clause as adverbial 놀라"
+japanese-10-022,missing_or_extra,0,"者 'the one who' stands in for wolf, clause gapless"
+japanese-11-039,same,1,
+japanese-00-030,same,1,
+japanese-01-006,same,1,
+japanese-20-021,not_relative,0,"subject clause as coordination 蹴り, hawk clause dangling"
+japanese-20-034,not_relative,0,"snake clause as て-form sentence 見て; drags missing, tiger repeated"
+japanese-01-049,passive,0,"狼に押され passive, and coordination; no relative clause"

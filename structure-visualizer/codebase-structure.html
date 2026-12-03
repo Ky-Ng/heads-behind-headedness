@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heads Behind Headedness: codebase structure</title>
+<!--
+  Dependency-free viewer for structure.js. That file is generated: when the code changes, run
+  generate_structure.py in this folder and reload; this page needs no change.
+  Open directly from disk: file:///.../structure-visualizer/codebase-structure.html
+
+  Click a file   -> right panel shows its description, its commands, its third-party packages and the
+                    signature, docstring summary and docstring example of every class, function and constant
+                    red arrows INTO it   = what it requires / imports
+                    green arrows OUT     = what it provides to others
+  Top-right button toggles every sample input/output open or closed.
+  Block colors are per column (group); the panel's "Contents" list is made from the `name` and `kind`
+  of each entry of `functions` in structure.js.
+  Each group carries a `row` id (see structure.js `rows`): rows are stacked top to bottom in the order
+  of the paper and separated by a labelled divider band.
+  A dashed arrow from the batch script means: the script is run through it (`sbatch slurm/... script.py`).
+-->
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #d9d9d4;
+    --node: #ffffff; --node-ink: #1d1d1b; --node-stroke: #8a8a84; --node-sel: #fff4cc;
+    --edge: #b9b9b3; --req: #d23f3f; --prov: #2e9e4f; --code: #f0f0ec; --accent: #3b5bdb;
+    /* per-group block colors: fill / border */
+    --g0: #dbe7ff; --g0s: #3b6fd8; --g1: #ffe3c7; --g1s: #d9771f; --g2: #d7f2df; --g2s: #2f9a55;
+    --g3: #ecdcff; --g3s: #8a4fd6; --g4: #e4e4df; --g4s: #77776f; --g5: #ffd9e2; --g5s: #d0446b;
+    --g6: #d3f1f2; --g6s: #1f9ba3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614; --panel: #1f1f1c; --ink: #ebebe6; --muted: #a0a099; --line: #3a3a36;
+      --node: #262623; --node-ink: #ebebe6; --node-stroke: #777770; --node-sel: #4a3f14;
+      --edge: #55554f; --req: #ff6b6b; --prov: #51cf66; --code: #2b2b27; --accent: #91a7ff;
+      --g0: #1d2b4a; --g0s: #7da2ff; --g1: #45301a; --g1s: #f5a254; --g2: #183b26; --g2s: #5fd38a;
+      --g3: #33244d; --g3s: #b98cff; --g4: #2e2e2a; --g4s: #a3a39b; --g5: #4a1f2b; --g5s: #ff7f9f;
+      --g6: #163d40; --g6s: #5fd4db;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { font-size: 19px; margin: 0; font-weight: 600; }
+  header .legend { display: flex; gap: 16px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
+  header .legend span::before { content: ""; display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--edge); margin-right: 5px; vertical-align: middle; }
+  header .legend .req::before { border-color: var(--req); }
+  header .legend .prov::before { border-color: var(--prov); }
+  header .legend .runs::before { border-top-style: dashed; }
+  header .legend .plain::before { display: none; }
+  header button { margin-left: auto; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); cursor: pointer; font-size: 14px; }
+  header button:hover { border-color: var(--accent); }
+  main { display: flex; flex: 1; min-height: 0; }
+  #graph { flex: 1; overflow: auto; }
+  svg { display: block; }
+  aside { width: 480px; max-width: 50%; border-left: 1px solid var(--line); background: var(--panel); overflow: auto; padding: 16px; }
+  aside .empty { color: var(--muted); }
+  aside h2 { font-size: 16px; margin: 0 0 4px; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .badge { display: inline-block; font-size: 13px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); margin-right: 6px; }
+  aside p.desc { margin: 10px 0 14px; }
+  aside p.pk { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+  .fn { border-top: 1px solid var(--line); padding: 10px 0; }
+  .fn code { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; background: var(--code); padding: 6px 8px; border-radius: 4px; white-space: pre-wrap; word-break: break-word; }
+  .fn .fdesc { margin: 6px 0; }
+  .fn details summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+  .fn details .io { margin-top: 6px; }
+  .fn details .io b { color: var(--muted); font-weight: 500; font-size: 14px; display: block; margin-top: 4px; }
+  .contents { margin: 0 0 16px; padding: 10px 12px; background: var(--code); border-radius: 6px; }
+  .contents h3, .sigs-h { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+  .contents ul { list-style: none; margin: 0; padding: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+  .contents li { margin: 2px 0; }
+  .contents ul.lines li { margin: 0 0 4px; white-space: pre-wrap; word-break: break-word; }
+  .contents ul ul { padding-left: 22px; }
+  .contents .k { display: inline-block; min-width: 44px; font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted); }
+  .deps { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .deps div { margin: 2px 0; }
+  .deps .r { color: var(--req); } .deps .p { color: var(--prov); }
+  @media (max-width: 720px) { main { flex-direction: column; } aside { width: auto; max-width: none; border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Heads Behind Headedness: codebase structure</h1>
+  <div class="legend">
+    <span class="req">requires (into selected)</span>
+    <span class="prov">provides (out of selected)</span>
+    <span class="runs">run through the batch script</span>
+    <span class="plain">📄 data only, or a Markdown file</span>
+    <span class="plain">⚙️ constants of a package or experiment</span>
+  </div>
+  <button id="toggleAll">Expand all examples</button>
+</header>
+<main>
+  <div id="graph"></div>
+  <aside id="panel"><div class="empty">Click a file to see what it requires, what it provides, and its classes, functions and constants.</div></aside>
+</main>
+
+<script src="structure.js"></script>
+<script>
+(function () {
+  const DATA = window.CODEBASE;
+  const ICON = { code: "", data: "📄 ", doc: "📄 ", config: "⚙️ " };
+  const NODE_W = 280, NODE_H = 38, GAP = 14, COL_W = 350, HEAD_H = 60, PAD = 30;
+  const DIV_H = 64; // height of the labelled divider band drawn between two rows
+  const PALETTE_SIZE = 7; // number of --gN color pairs defined in CSS
+
+  // ---- layout: one column per group, nodes stacked in data order.
+  // Groups are assigned to rows (group.row, default = first entry of DATA.rows); each row is a
+  // band of columns, rows are stacked vertically with a DIV_H divider between consecutive rows.
+  const groups = DATA.groups;
+  const rows = (DATA.rows && DATA.rows.length) ? DATA.rows : [{ id: "all", label: "" }];
+  const rowIdx = new Map(rows.map((r, i) => [r.id, i]));
+  const colInRow = new Map();                      // group id -> column index within its row
+  const colsPerRow = rows.map(() => 0);
+  groups.forEach(g => {
+    const ri = rowIdx.has(g.row) ? rowIdx.get(g.row) : 0;
+    g.ri = ri; colInRow.set(g.id, colsPerRow[ri]); colsPerRow[ri] += 1;
+  });
+  const byId = new Map();
+  const colCount = new Map(groups.map(g => [g.id, 0]));
+  DATA.nodes.forEach(n => { colCount.set(n.group, colCount.get(n.group) + 1); });
+  const rowH = rows.map((r, ri) => HEAD_H + Math.max(0, ...groups.filter(g => g.ri === ri).map(g => colCount.get(g.id))) * (NODE_H + GAP));
+  const rowTop = rows.map((r, ri) => PAD + rowH.slice(0, ri).reduce((a, b) => a + b, 0) + ri * DIV_H);
+  colCount.forEach((v, k) => colCount.set(k, 0));
+  const groupX = g => PAD + colInRow.get(g.id) * COL_W;
+  DATA.nodes.forEach(n => {
+    const g = groups.find(g => g.id === n.group);
+    const i = colCount.get(n.group); colCount.set(n.group, i + 1);
+    n.x = groupX(g); n.y = rowTop[g.ri] + HEAD_H + i * (NODE_H + GAP);
+    byId.set(n.path, n);
+  });
+  const width = PAD * 2 + Math.max(...colsPerRow) * COL_W;
+  const height = PAD * 2 + rowH.reduce((a, b) => a + b, 0) + (rows.length - 1) * DIV_H;
+
+  const svgNS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(svgNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+  const svg = el("svg", { width, height, viewBox: `0 0 ${width} ${height}` }, document.getElementById("graph"));
+  const defs = el("defs", {}, svg);
+  for (const [id, color] of [["m-edge", "var(--edge)"], ["m-req", "var(--req)"], ["m-prov", "var(--prov)"]]) {
+    const m = el("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+  }
+
+  // group headers
+  // Labels like "src/foo  (note)" become two lines: the path, then the note in smaller text.
+  // Any line wider than its column is shrunk to fit so neighbouring headers never overlap.
+  const HEAD_MAX_W = COL_W - 20;
+  groups.forEach((g, gi) => {
+    const x = groupX(g), top = rowTop[g.ri], color = `var(--g${gi % PALETTE_SIZE}s)`;
+    const [main, ...rest] = g.label.split(/\s{2,}/);
+    const lines = [[main, 15, 700, top + 14], [rest.join(" "), 13, 500, top + 32]].filter(l => l[0]);
+    lines.forEach(([txt, size, weight, y]) => {
+      const t = el("text", { x, y, fill: color, "font-size": size, "font-weight": weight }, svg);
+      t.textContent = txt;
+      el("title", {}, t).textContent = g.label;
+      const w = t.getComputedTextLength();
+      if (w > HEAD_MAX_W) t.setAttribute("font-size", (size * HEAD_MAX_W / w).toFixed(2));
+    });
+    el("line", { x1: x, y1: top + 42, x2: x + NODE_W, y2: top + 42, stroke: color, "stroke-width": 2 }, svg);
+  });
+
+  // row dividers: a full-width rule between consecutive rows, labelled with the row above
+  // ("▲ …") and the row below ("▼ …"), styled like the panel's section headings.
+  rows.forEach((r, ri) => {
+    if (ri === 0) return;
+    const yMid = rowTop[ri] - DIV_H / 2, x1 = PAD - 10, x2 = width - PAD + 10;
+    el("line", { x1, y1: yMid, x2, y2: yMid, stroke: "var(--node-stroke)", "stroke-width": 2 }, svg);
+    const lbl = (txt, y) => {
+      const t = el("text", { x: PAD, y, fill: "var(--muted)", "font-size": 13, "font-weight": 600,
+        "letter-spacing": ".04em", style: "text-transform: uppercase" }, svg);
+      t.textContent = txt;
+    };
+    if (rows[ri - 1].label) lbl("▲ " + rows[ri - 1].label, yMid - 9);
+    if (r.label) lbl("▼ " + r.label, yMid + 20);
+  });
+
+  // edges: drawn provider -> consumer (arrowhead at the file that imports)
+  const edgeEls = [];
+  const edgeLayer = el("g", {}, svg);
+  DATA.edges.forEach(e => {
+    const consumer = byId.get(e.from), provider = byId.get(e.to);
+    if (!consumer || !provider) { console.warn("edge references unknown node", e); return; }
+    let x1, x2, c1, c2;
+    if (provider.x < consumer.x) { x1 = provider.x + NODE_W; x2 = consumer.x; c1 = x1 + 60; c2 = x2 - 60; }
+    else if (provider.x > consumer.x) { x1 = provider.x; x2 = consumer.x + NODE_W; c1 = x1 - 60; c2 = x2 + 60; }
+    else { x1 = provider.x + NODE_W; x2 = consumer.x + NODE_W; c1 = x1 + 70; c2 = x2 + 70; }
+    const y1 = provider.y + NODE_H / 2, y2 = consumer.y + NODE_H / 2;
+    const p = el("path", { d: `M${x1},${y1} C${c1},${y1} ${c2},${y2} ${x2},${y2}`, fill: "none",
+      stroke: "var(--edge)", "stroke-width": 1.5, "marker-end": "url(#m-edge)" }, edgeLayer);
+    if (e.kind === "runs") p.setAttribute("stroke-dasharray", "6 4");
+    el("title", {}, p).textContent = `${e.from}  ${e.kind}  ${e.to}` + (e.names.length ? `  (${e.names.join(", ")})` : "");
+    edgeEls.push({ e, p });
+  });
+
+  // nodes
+  const nodeEls = new Map();
+  const groupIdx = new Map(groups.map((g, i) => [g.id, i % PALETTE_SIZE]));
+  DATA.nodes.forEach(n => {
+    const gi = groupIdx.get(n.group);
+    n.fill = `var(--g${gi})`; n.stroke = `var(--g${gi}s)`;
+    const g = el("g", { cursor: "pointer" }, svg);
+    const r = el("rect", { x: n.x, y: n.y, width: NODE_W, height: NODE_H, rx: 7, fill: n.fill, stroke: n.stroke, "stroke-width": 1.5 }, g);
+    // folder paths end in "/": show the folder name, e.g. "frames/"
+    const base = n.path.endsWith("/") ? n.path.slice(0, -1).split("/").pop() + "/" : n.path.split("/").pop();
+    const label = (ICON[n.kind] || "") + base;
+    const t = el("text", { x: n.x + 10, y: n.y + NODE_H / 2 + 5, fill: "var(--node-ink)", "font-size": 15,
+      "font-family": n.kind === "code" ? "ui-monospace, Menlo, monospace" : "inherit" }, g);
+    t.textContent = label.length > 29 ? label.slice(0, 28) + "…" : label;
+    el("title", {}, g).textContent = `${n.path}\n${n.description}`;
+    g.addEventListener("click", ev => { ev.stopPropagation(); select(n.path); });
+    nodeEls.set(n.path, { r, n });
+  });
+  svg.addEventListener("click", () => select(null));
+
+  // ---- selection + panel
+  let selected = null, allOpen = false;
+  const panel = document.getElementById("panel");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function select(path) {
+    selected = path;
+    nodeEls.forEach(({ r, n }, p) => {
+      const on = p === path;
+      r.setAttribute("fill", on ? "var(--node-sel)" : n.fill);
+      r.setAttribute("stroke", on ? "var(--ink)" : n.stroke);
+      r.setAttribute("stroke-width", on ? 3 : 1.5);
+    });
+    edgeEls.forEach(({ e, p }) => {
+      let cls = "edge";
+      if (path && e.from === path) cls = "req";      // selected imports e.to  -> arrow INTO selected
+      else if (path && e.to === path) cls = "prov";  // e.from imports selected -> arrow OUT of selected
+      p.setAttribute("stroke", `var(--${cls})`);
+      p.setAttribute("marker-end", `url(#m-${cls})`);
+      p.setAttribute("stroke-width", cls === "edge" ? 1.5 : 2.5);
+      p.setAttribute("opacity", path && cls === "edge" ? 0.35 : 1);
+      if (cls !== "edge") p.parentNode.appendChild(p); // raise highlighted edges
+    });
+    renderPanel();
+  }
+
+  // The panel's "Contents" list: names only. Classes come first, each with its methods, properties and
+  // class constants under it, then type aliases, functions and constants; file order is kept within a kind.
+  function renderContents(fns) {
+    if (!fns.length) return "";
+    const classes = new Map(fns.filter(f => f.kind === "class").map(f => [f.name, { name: f.name, kind: f.kind, members: [] }]));
+    const top = [];
+    fns.forEach(f => {
+      if (f.kind === "class") { top.push(classes.get(f.name)); return; }
+      const owner = f.name.includes(".") && classes.get(f.name.split(".")[0]);
+      if (owner) owner.members.push(f);
+      else top.push({ name: f.name, kind: f.kind, members: [] });
+    });
+    const order = { class: 0, type: 1, def: 2, method: 2, prop: 2, const: 3 };
+    top.sort((a, b) => order[a.kind] - order[b.kind]);
+    const li = i => `<li><span class="k">${i.kind}</span>${esc(i.name)}${i.kind === "def" ? "()" : ""}`
+      + (i.members.length ? `<ul>${i.members.map(m => `<li>.${esc(m.name.split(".").pop())}${m.kind === "method" ? "()" : ""}</li>`).join("")}</ul>` : "")
+      + "</li>";
+    return `<div class="contents"><h3>Contents</h3><ul>${top.map(li).join("")}</ul></div>`;
+  }
+
+  function renderPanel() {
+    const n = selected && byId.get(selected);
+    if (!n) { panel.innerHTML = '<div class="empty">Click a file to see what it requires, what it provides, and its classes, functions and constants.</div>'; return; }
+    const names = e => e.names.length ? `: ${esc(e.names.join(", "))}` : "";
+    const requires = DATA.edges.filter(e => e.from === n.path).map(e => `<div class="r">⟵ requires ${esc(e.to)} <em>(${e.kind}${names(e)})</em></div>`).join("");
+    const provides = DATA.edges.filter(e => e.to === n.path).map(e => `<div class="p">⟶ provides to ${esc(e.from)} <em>(${e.kind}${names(e)})</em></div>`).join("");
+    // Third-party packages of a Python file: those imported with the file, then those imported only
+    // inside a function, for type checking or in a try block.
+    const packages = [n.packages.join(", "), n.packages_deferred.length ? "only when needed (inside a function, for type checking, or optional): " + n.packages_deferred.join(", ") : ""].filter(Boolean).join("; ");
+    const pk = n.path.endsWith(".py") ? `<p class="pk">Third-party packages: ${esc(packages || "none (standard library and this repository only)")}</p>` : "";
+    const fns = n.functions.length ? n.functions.map(f => `
+      <div class="fn">
+        <code>${esc(f.signature)}</code>
+        <div class="fdesc">${esc(f.description)}</div>
+        <details ${allOpen ? "open" : ""}><summary>sample input / output</summary>
+          <div class="io"><b>input</b><code>${esc(f.example_input)}</code><b>output</b><code>${esc(f.example_output)}</code></div>
+        </details>
+      </div>`).join("") : '<div class="fn" style="color:var(--muted)">No classes, functions or constants (not a Python file).</div>';
+    panel.innerHTML = `
+      <h2>${esc(n.path)}</h2>
+      <span class="badge">${n.kind}</span>
+      <p class="desc">${esc(n.description)}</p>
+      ${pk}
+      ${n.sections.map(sec => `<div class="contents"><h3>${esc(sec.title)}</h3><ul class="lines">${sec.lines.map(l =>
+        `<li>${esc(l)}</li>`).join("")}</ul></div>`).join("")}
+      ${renderContents(n.functions)}
+      ${n.functions.length ? '<div class="sigs-h">Signatures</div>' : ""}
+      ${fns}
+      <div class="deps">${requires}${provides}${requires || provides ? "" : "<div>No recorded imports.</div>"}</div>`;
+  }
+
+  document.getElementById("toggleAll").addEventListener("click", function () {
+    allOpen = !allOpen;
+    this.textContent = allOpen ? "Collapse all examples" : "Expand all examples";
+    renderPanel();
+  });
+
+  select(null);
+})();
+</script>
+</body>
+</html>
