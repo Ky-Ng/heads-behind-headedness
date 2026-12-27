@@ -5,23 +5,35 @@ columns: the five English words, the prefilled answer tokens, the prediction pos
 token being predicted. The chat-template tokens between the English sentence and the answer were patched too and
 are in the stored results, but the paper's figures leave them out (except the last one in Fig 10, where it is the
 prediction position). The column labels are the tokens of pair 1; the cell values are the mean over all pairs.
+
+The migration-curve figures (:func:`draw_migration`, one per language) show two columns of those heat maps as lines
+over the layers, for every pair and for their mean: the source English token and the prediction position.
 Import-only; ``run_figures.py`` is the command.
 """
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 from jaxtyping import Bool, Float, Shaped
 
 from experiments.exp3migrationheadsgemma.config import (
-    COLUMN_KINDS, FONT_FAMILIES, FONT_FILES, FONTS, MODEL_NAME, SOURCE_WORD, SPACE, TARGET_TITLES,
+    COLUMN_KINDS, FONT_FAMILIES, FONT_FILES, FONTS, MIGRATION_COLOURS, MIGRATION_Y_LIMITS, MODEL_NAME, SOURCE_WORD, SPACE,
+    TARGET_TITLES,
 )
 from experiments.exp3migrationheadsgemma.result import PatchingResult, logit_dif
 from experiments.exp3migrationheadsgemma.stimuli import LANGUAGES
-from residualpatching.heatmap import cell_text, draw_heatmap
+from residualpatching.heatmap import PNG_DPI, cell_text, draw_heatmap
 from residualpatching.hf_patch import site_names
+
+if TYPE_CHECKING:
+    from matplotlib.figure import Figure
+
+MIGRATION_LABELS: tuple[str, str] = ("Source Token", "Prediction Position")
+"""Legend entries of the two line colours of a migration-curve figure, in the order of ``config.MIGRATION_COLOURS``."""
 
 
 def use_cjk_fonts() -> None:
@@ -219,3 +231,163 @@ def migration_table(result: PatchingResult) -> str:
         lines.append(f"| {name} | {cell_text(mean[site, source])} ± {std[site, source]:.2f} | "
                      f"{cell_text(mean[site, -1])} ± {std[site, -1]:.2f} |")
     return "\n".join(lines)
+
+
+def migration_curves(result: PatchingResult) -> tuple[Float[np.ndarray, "pair layer"], Float[np.ndarray, "pair layer"]]:
+    """LogitDif of every pair by patch layer at the two columns the word migrates between.
+
+    Parameters
+    ----------
+    result : PatchingResult
+
+    Returns
+    -------
+    tuple[Float[np.ndarray, "pair layer"], Float[np.ndarray, "pair layer"]]
+        LogitDif when the source English token is patched, and when the prediction position is patched. Column
+        ``layer`` is the patch after that layer's output (0-indexed); the embedding output, the first patch site of
+        the heat maps, is left out.
+
+    Examples
+    --------
+    >>> from experiments.exp3migrationheadsgemma.config import PATCHING
+    >>> source, prediction = migration_curves(PatchingResult.load(PATCHING / "japanese" / "patching_matrix_verb.npz"))
+    >>> source.shape, prediction.shape
+    ((32, 34), (32, 34))
+    >>> f"{source[:, 17].mean():.2f} {prediction[:, 17].mean():.2f} {source[:, 23].mean():.2f} {prediction[:, 23].mean():.2f}"
+    '0.70 0.11 0.11 0.79'
+    """
+    per_layer = logit_dif(result.logits, result.base, result.counterfactual)[:, 1:]  # site 0 is the embedding output
+    return per_layer[:, :, SOURCE_WORD[result.target]], per_layer[:, :, -1]
+
+
+def migration_title(language: str) -> str:
+    """The title above a migration-curve figure.
+
+    Parameters
+    ----------
+    language : str
+        Key of ``stimuli.LANGUAGES``.
+
+    Returns
+    -------
+    str
+
+    Examples
+    --------
+    >>> migration_title("korean")
+    'Migration in English to Korean Translation'
+    """
+    return f"Migration in English to {LANGUAGES[language].name} Translation"
+
+
+def migration_figure(results: Sequence[PatchingResult]) -> Figure:
+    """The migration-curve figure of one language: one panel per prediction target, stacked on a shared layer axis.
+
+    Every panel has LogitDif on the y-axis (ticks from 0 to 1 in steps of 0.1) and the patch layer on the x-axis (one
+    labelled tick per layer). A thin light line is one pair, a thick line the mean over the pairs; blue is the source English
+    token, red the prediction position (``config.MIGRATION_COLOURS``). The title is above the panels and the legend
+    under the title.
+
+    Parameters
+    ----------
+    results : Sequence[PatchingResult]
+        Results of one language with the same number of pairs and patch sites (asserted), one per panel from the top
+        down.
+
+    Returns
+    -------
+    Figure
+        Not saved and not closed; :func:`draw_migration` does both.
+
+    Examples
+    --------
+    >>> from experiments.exp3migrationheadsgemma.config import PATCHING
+    >>> results = [PatchingResult.load(PATCHING / "japanese" / f"patching_{target}.npz") for target in TARGET_TITLES]
+    >>> figure = migration_figure(results)
+    >>> [axes.get_title(loc="left") for axes in figure.axes]
+    ['Subject Noun', 'Object Noun', 'Matrix Verb']
+    >>> [text.get_text() for text in figure.legends[0].get_texts()]
+    ['Source Token', 'Prediction Position', 'Mean of 32 Pairs', 'Single Pair']
+    >>> import matplotlib.pyplot as plt
+    >>> plt.close(figure)
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    languages = {result.language for result in results}
+    shapes = {result.logits.shape[:2] for result in results}
+    assert len(results) > 0 and len(languages) == 1 and len(shapes) == 1, (len(results), languages, shapes)
+    n_pairs, n_sites = next(iter(shapes))
+    layers = np.arange(n_sites - 1)
+    pair_style = {"linewidth": 0.6, "alpha": 0.22}
+    width, panel, above, below, between = 7.8, 2.3, 0.85, 0.5, 0.8  # inches; between: a panel's layer labels and the next title
+    height = above + len(results) * panel + (len(results) - 1) * between + below
+    fig, axes = plt.subplots(len(results), 1, sharex=True, sharey=True, squeeze=False, figsize=(width, height), facecolor="white")
+    fig.subplots_adjust(left=0.65 / width, right=1 - 0.15 / width, bottom=below / height, top=1 - above / height,
+                        hspace=between / panel)
+    for ax, result in zip(axes[:, 0], results):
+        curves = dict(zip(MIGRATION_COLOURS, migration_curves(result)))
+        for kind, colour in MIGRATION_COLOURS.items():
+            ax.plot(layers, curves[kind].T, color=colour, zorder=2, **pair_style)
+        for kind, colour in MIGRATION_COLOURS.items():  # the means lie over every single pair
+            ax.plot(layers, curves[kind].mean(0), color=colour, linewidth=2.0, zorder=3)
+        ax.set_title(TARGET_TITLES[result.target], loc="left", fontsize=9, color="black")
+        ax.set_ylabel("LogitDif", color="black")
+        ax.set_yticks(np.linspace(0.0, 1.0, 11))
+        ax.set_ylim(*MIGRATION_Y_LIMITS)
+        ax.set_xticks(layers)
+        ax.set_xlim(-0.5, layers[-1] + 0.5)
+        ax.tick_params(labelsize=7, length=2, labelbottom=True)  # the shared axis would label the bottom panel only
+        ax.set_xlabel("Patch Layer", color="black")
+        ax.grid(color="#e4e3df", linewidth=0.5, zorder=0)
+        ax.set_axisbelow(True)
+        for edge in ("top", "right"):
+            ax.spines[edge].set_visible(False)
+    fig.suptitle(migration_title(next(iter(languages))), y=1 - 0.1 / height, va="top", fontsize=11, color="black")
+    handles = [Line2D([], [], color=colour, linewidth=2.0, label=label)
+               for colour, label in zip(MIGRATION_COLOURS.values(), MIGRATION_LABELS)]
+    handles += [Line2D([], [], color="#444444", linewidth=2.0, label=f"Mean of {n_pairs} Pairs"),
+                Line2D([], [], color="#444444", linewidth=pair_style["linewidth"], alpha=0.5, label="Single Pair")]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1 - 0.3 / height), ncols=len(handles), frameon=False,
+               fontsize=8)
+    return fig
+
+
+def draw_migration(results: Sequence[PatchingResult], path: Path) -> Path:
+    """Draw the migration-curve figure of one language and save it as PNG and PDF.
+
+    Parameters
+    ----------
+    results : Sequence[PatchingResult]
+        As for :func:`migration_figure`.
+    path : Path
+        The PNG; a PDF is written next to it. Missing parent folders are created. The PDF carries no creation date,
+        so drawing the same input twice gives the same two files.
+
+    Returns
+    -------
+    Path
+        ``path``.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> from experiments.exp3migrationheadsgemma.config import PATCHING
+    >>> results = [PatchingResult.load(PATCHING / "korean" / f"patching_{target}.npz") for target in TARGET_TITLES]
+    >>> with tempfile.TemporaryDirectory() as tmp:
+    ...     out = draw_migration(results, Path(tmp) / "migration_curves_korean.png")
+    ...     print(out.exists(), out.with_suffix(".pdf").exists())
+    True True
+    """
+    import matplotlib
+    import matplotlib.pyplot as plt
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with matplotlib.rc_context():
+        fig = migration_figure(results)
+        fig.savefig(path, dpi=PNG_DPI, bbox_inches="tight", facecolor="white")
+        fig.savefig(path.with_suffix(".pdf"), bbox_inches="tight", facecolor="white", metadata={"CreationDate": None})
+        plt.close(fig)
+    return path

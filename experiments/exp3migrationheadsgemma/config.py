@@ -155,6 +155,20 @@ FIGURE_NAMES: Mapping[tuple[str, str], str] = MappingProxyType({
 })
 """(language, prediction target) -> file name, without suffix, of the paper figure drawn from it."""
 
+MIGRATION_FIGURE_NAMES: Mapping[str, str] = MappingProxyType({"japanese": "migration_curves_japanese",
+                                                              "korean": "migration_curves_korean"})
+"""Language -> file name, without suffix, of its migration-curve figure: LogitDif by patch layer at the source token
+and at the prediction position, one line per pair and their mean, one panel per prediction target in the order of
+``TARGET_TITLES``. Drawn from the results of Figs 9-11; not one of the paper's numbered figures."""
+
+MIGRATION_COLOURS: Mapping[str, str] = MappingProxyType({"source": "#257de0", "prediction": "#ec4647"})
+"""Line colours of the migration-curve figures: blue where the source English token is patched, red where the
+prediction position is patched."""
+
+MIGRATION_Y_LIMITS: tuple[float, float] = (-0.15, 1.2)
+"""y-axis range of the migration-curve figures. The ticks run from 0 to 1; the range is wider because single pairs
+leave that interval (stored results, layers 0 to 33, the two drawn columns: -0.114 to 1.166)."""
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Translation accuracy by construction (Sec 6, App. B.2, Table 5)
 # ---------------------------------------------------------------------------------------------------------------------
@@ -240,7 +254,7 @@ PATCHING: Path = RESULTS / "patching"
 ``<language>/patching_<target>_run_info.json`` next to each."""
 
 FIGURES: Path = RESULTS / "figures"
-"""Figs 9, 10, 11 as PDF and PNG, written by ``run_figures.py``."""
+"""Figs 9, 10, 11 and the migration-curve figures as PDF and PNG, written by ``run_figures.py``."""
 
 TABLE5: Path = RESULTS / "table5"
 """``translations_<language>.csv`` (``run_translate.py``), ``table5.tex`` and ``table5.md`` (``run_table5.py``)."""

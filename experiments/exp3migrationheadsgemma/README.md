@@ -18,6 +18,7 @@ All commands are run from the repository root.
 | Fig 11a, Japanese matrix object | same command | `results/figures/fig11a_japanese_matrix_object.{pdf,png}` |
 | Fig 11b, Korean matrix object | same command | `results/figures/fig11b_korean_matrix_object.{pdf,png}` |
 | Sec 6 "layer 17 ... layer 23", App. B.3 "layers 22 to 25" | same command | `results/figures/migration_by_layer.md` (LogitDif per layer at the source token and at the prediction position) |
+| Migration curves, Japanese and Korean (not a numbered figure of the paper, see "Migration curves") | same command | `results/figures/migration_curves_japanese.{pdf,png}`, `results/figures/migration_curves_korean.{pdf,png}` |
 | App. B.1 prompt templates | none (constants) | `config.py` (`USER_PROMPT`), `prompting.py` (`encode`); the full text of every patched prompt is stored in the `.npz` files (`original_prompt`, `counterfactual_prompt`) |
 | Translations for Table 5 (GPU) | `sbatch slurm/run_gpu.sbatch experiments/exp3migrationheadsgemma/run_translate.py --force` (replaces the stored translations, see "Running on a GPU") | `results/table5/translations_<language>.csv`, `results/table5/translations_<language>_run_info.json` |
 | Judge batches for Table 5 | `uv run python experiments/exp3migrationheadsgemma/run_judge_batches.py` | `results/table5/judge/batch_00.csv` .. `batch_11.csv` |
@@ -67,7 +68,7 @@ sbatch slurm/run_gpu.sbatch experiments/exp3migrationheadsgemma/run_translate.py
 | `prompting.py` | Loading the model, the chat prompt of App. B.1 (`encode`), the greedy answer, the run information written next to GPU outputs. |
 | `patching.py` | Pair selection, answer prefill and residual-stream patching of one language (`select_pairs`, `patch_target`, `patch_language`). |
 | `result.py` | `PatchingResult` (the content of one `.npz`) and `logit_dif`. |
-| `figures.py` | What a figure shows of a result, its labels and title, the CJK fonts, the per-layer summary. Draws with `src/residualpatching/heatmap.py`. |
+| `figures.py` | What a figure shows of a result, its labels and title, the CJK fonts, the per-layer summary; the heat maps are drawn with `src/residualpatching/heatmap.py`. Also the migration curves (`migration_curves`, `draw_migration`). |
 | `constructions.py` | The English sentences of Table 5: frames of the nine constructions built by rule, seeded sentences. |
 | `translation.py` | Greedy translation of the construction sentences; reading and writing the CSV files. |
 | `judging.py` | The expected head-final structure shown to the judges, the judge batches, the check that the batches on disk are the judged ones, reading and settling the stored verdicts. |
@@ -92,7 +93,8 @@ The patching itself (forward hooks on a Hugging Face decoder) is `src/residualpa
 | `table5/judge/batch_<k>.csv` (12 files) | Copied; identical to what `run_judge_batches.py` writes from the stored translations. Their sha256 digests are recorded in `config.JUDGED_BATCH_SHA256`, which ties the verdicts to the text that was judged. | `run_judge_batches.py` |
 | `table5/judge/judge_instructions.md` | Copied: what each judge was told. | not regenerable |
 | `table5/judge/verdicts_{a,b}_batch_<k>.csv` (24 files), `verdicts_adjudicated.csv` | Copied: written by the LLM judges on 2026-12-01. | not regenerable by a script |
-| `figures/*.pdf`, `figures/*.png`, `figures/migration_by_layer.md` | Written by `run_figures.py` from the stored `.npz`. The paper includes the PDF versions. Each PDF here has the same objects (page content, heat-map image, embedded fonts) as the PDF used in the paper; the one difference is that it carries no creation date, so that a redraw gives the same bytes. Each PNG is byte-identical to the PNG that the original run wrote next to that PDF. | `run_figures.py` |
+| `figures/fig*.pdf`, `figures/fig*.png`, `figures/migration_by_layer.md` | Written by `run_figures.py` from the stored `.npz`. The paper includes the PDF versions. Each PDF here has the same objects (page content, heat-map image, embedded fonts) as the PDF used in the paper; the one difference is that it carries no creation date, so that a redraw gives the same bytes. Each PNG is byte-identical to the PNG that the original run wrote next to that PDF. | `run_figures.py` |
+| `figures/migration_curves_<language>.{pdf,png}` (4 files) | Written by `run_figures.py` from the stored `.npz` on 2026-12-13, after the paper's figures. A redraw gives the same bytes. | `run_figures.py` |
 | `table5/table5.tex`, `table5/table5.md` | Written by `run_table5.py` from the stored translations and verdicts. All 36 values and standard errors equal Table 5 of the paper. | `run_table5.py` |
 
 The original runs used `transformers` 5.20.2 and `torch` 2.14.1 on one GPU and were started interactively; their command lines were not recorded. No script of this repository has been run on the real model yet: the GPU scripts are tested with a rule-based stand-in model and with Gemma's own tokenizer, and the patching hooks give the same tensors as the original code on small random Gemma 3 models. A GPU rerun is expected to reproduce the stored numbers closely but not bit for bit. If a recomputed translation differs from the stored one, the stored verdicts no longer apply to it: `run_judge_batches.py` and `run_table5.py` stop with a message in that case (see "Judging").
@@ -135,6 +137,12 @@ The numbers behind the sentences of Sec 6 and App. B.3, from `results/figures/mi
 | 23 | 0.11 / 0.79 | 0.06 / 0.89 | 0.47 / 0.48 | 0.38 / 0.53 | 0.22 / 0.77 | 0.11 / 0.92 |
 | 25 | 0.03 / 0.91 | 0.01 / 0.95 | 0.34 / 0.61 | 0.20 / 0.72 | 0.14 / 0.85 | 0.06 / 0.96 |
 | 26 | 0.01 / 0.93 | 0.00 / 0.97 | 0.13 / 0.81 | 0.03 / 0.95 | 0.04 / 0.94 | 0.01 / 0.99 |
+
+### Migration curves
+
+`results/figures/migration_curves_<language>` shows two columns of the three heat maps of a language as lines over the layers: LogitDif when the source English token is patched (blue) and when the prediction position is patched (red). There is one panel per prediction target (subject noun, object noun, matrix verb, from the top down) on a shared layer axis. A thin light line is one of the 32 pairs, a thick line the mean over the pairs, which is the value of the heat-map cell. The x-axis of every panel has the 34 layers, 0 to 33; the embedding output, the bottom row of the heat maps, is left out. The y-axis has ticks from 0 to 1 and runs from -0.15 to 1.2, because single pairs leave the interval (lowest and highest drawn value: -0.11 and 1.17).
+
+The figure shows that the gradual handoff of the heat maps is not made by averaging pairs that switch at different layers: every pair by itself moves over several layers. For the Japanese matrix verb at layer 20, where the mean at the source token is 0.50, 31 of the 32 pairs lie between 0.2 and 0.8, and the standard deviation over the pairs is 0.16 (it would be 0.50 if every pair were at 0 or at 1).
 
 ## How Table 5 is made
 

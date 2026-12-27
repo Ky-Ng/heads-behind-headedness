@@ -61,6 +61,9 @@ def test_patching_constants():
         ("japanese", "matrix_verb"): "fig9a_japanese_matrix_verb", ("korean", "matrix_verb"): "fig9b_korean_matrix_verb",
         ("japanese", "subject_noun"): "fig10a_japanese_matrix_subject", ("korean", "subject_noun"): "fig10b_korean_matrix_subject",
         ("japanese", "object_noun"): "fig11a_japanese_matrix_object", ("korean", "object_noun"): "fig11b_korean_matrix_object"}
+    assert dict(config.MIGRATION_FIGURE_NAMES) == {"japanese": "migration_curves_japanese", "korean": "migration_curves_korean"}
+    assert dict(config.MIGRATION_COLOURS) == {"source": "#257de0", "prediction": "#ec4647"}  # blue, red
+    assert config.MIGRATION_Y_LIMITS == (-0.15, 1.2)
 
 
 def test_table5_constants():
@@ -92,7 +95,8 @@ def test_part_of_speech_names():
 
 def test_mappings_are_read_only():
     for name in ("LANGUAGE_NAMES", "NOUNS", "VERBS", "SUBJECT_PARTICLES", "OBJECT_PARTICLES", "SPACED", "EXAMPLE_PAIRS", "N_PREFILL",
-                 "TARGET_TITLES", "SOURCE_WORD", "FIGURE_NAMES", "JUDGED_BATCH_SHA256", "UNIDIC_PART_OF_SPEECH"):
+                 "TARGET_TITLES", "SOURCE_WORD", "FIGURE_NAMES", "MIGRATION_FIGURE_NAMES", "MIGRATION_COLOURS", "JUDGED_BATCH_SHA256",
+                 "UNIDIC_PART_OF_SPEECH"):
         assert isinstance(getattr(config, name), MappingProxyType), name
 
 

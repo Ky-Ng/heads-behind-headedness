@@ -1,4 +1,5 @@
-"""Figs 9, 10, 11 (``figures``, ``run_figures.py``) from the stored results: the numbers the paper reads off, and the pictures."""
+"""Figs 9, 10, 11 and the migration curves (``figures``, ``run_figures.py``) from the stored results: the numbers the
+paper reads off, and the pictures."""
 
 from __future__ import annotations
 
@@ -12,9 +13,12 @@ import pytest
 from PIL import Image
 
 from experiments.exp3migrationheadsgemma import run_figures
-from experiments.exp3migrationheadsgemma.config import FIGURE_NAMES, FIGURES, PATCHING, SOURCE_WORD
+from experiments.exp3migrationheadsgemma.config import (
+    FIGURE_NAMES, FIGURES, MIGRATION_COLOURS, MIGRATION_FIGURE_NAMES, MIGRATION_Y_LIMITS, PATCHING, SOURCE_WORD, TARGET_TITLES,
+)
 from experiments.exp3migrationheadsgemma.figures import (
-    column_label, draw_figure, figure_title, heatmap_inputs, migration_table, shown_columns, use_cjk_fonts,
+    column_label, draw_figure, draw_migration, figure_title, heatmap_inputs, migration_curves, migration_figure,
+    migration_table, migration_title, shown_columns, use_cjk_fonts,
 )
 from experiments.exp3migrationheadsgemma.patching import result_path
 from experiments.exp3migrationheadsgemma.result import PatchingResult, logit_dif
@@ -216,17 +220,120 @@ def test_migration_table():
     assert "-0.00" not in "\n".join(lines)
 
 
+def language_results(key: str) -> list[PatchingResult]:
+    return [stored(key, target) for target in TARGET_TITLES]
+
+
+@pytest.mark.parametrize("key, target", list(MIGRATION))
+def test_migration_curves_are_two_columns_of_the_heat_map_without_the_embedding(key, target):
+    result = stored(key, target)
+    source, prediction = migration_curves(result)
+    per_pair = logit_dif(result.logits, result.base, result.counterfactual)
+    assert source.shape == prediction.shape == (32, 34)
+    assert np.array_equal(source, per_pair[:, 1:, SOURCE_WORD[target]]) and np.array_equal(prediction, per_pair[:, 1:, -1])
+    for layer, (source_mean, _, prediction_mean, _) in MIGRATION[key, target].items():  # column = 0-indexed layer
+        assert (source[:, layer].mean(), prediction[:, layer].mean()) == pytest.approx((source_mean, prediction_mean), abs=5e-5)
+    low, high = MIGRATION_Y_LIMITS  # no line of the stored results leaves the drawn range
+    assert low < min(source.min(), prediction.min()) and max(source.max(), prediction.max()) < high
+
+
+def test_single_pairs_migrate_gradually():
+    """README, "Migration curves": half way, the pairs are near the mean, not split between 0 and 1."""
+    source, _ = migration_curves(stored("japanese", "matrix_verb"))
+    at_20 = source[:, 20]
+    assert f"{at_20.mean():.2f} {at_20.std():.2f}" == "0.50 0.16" and int(((at_20 > 0.2) & (at_20 < 0.8)).sum()) == 31
+    assert f"{np.sqrt(at_20.mean() * (1 - at_20.mean())):.2f}" == "0.50"  # the spread of pairs that are all at 0 or at 1
+
+
+def test_migration_title():
+    assert [migration_title(key) for key in MIGRATION_FIGURE_NAMES] == ["Migration in English to Japanese Translation",
+                                                                        "Migration in English to Korean Translation"]
+
+
+@pytest.mark.parametrize("key", list(MIGRATION_FIGURE_NAMES))
+def test_migration_figure_axes_title_and_legend(key):
+    """LogitDif ticks 0 to 1 in steps of 0.1, one tick per layer 0 to 33, the title on top and the legend under it."""
+    from matplotlib import pyplot as plt
+    figure = migration_figure(language_results(key))
+    try:
+        assert [axes.get_title(loc="left") for axes in figure.axes] == ["Subject Noun", "Object Noun", "Matrix Verb"]
+        for axes in figure.axes:
+            assert axes.get_yticks() == pytest.approx(np.arange(11) / 10) and axes.get_ylim() == MIGRATION_Y_LIMITS
+            assert axes.get_xticks().tolist() == list(range(34)) and axes.get_xlim() == (-0.5, 33.5)
+            assert (axes.get_ylabel(), axes.get_xlabel()) == ("LogitDif", "Patch Layer")
+            labels = axes.get_xticklabels()  # every panel names its layers, not only the bottom one
+            assert [label.get_text() for label in labels] == [str(layer) for layer in range(34)]
+            assert all(label.get_visible() for label in labels) and axes.xaxis.get_tick_params()["labelbottom"]
+        assert figure.get_suptitle() == migration_title(key)
+        legend, = figure.legends
+        assert [text.get_text() for text in legend.get_texts()] == ["Source Token", "Prediction Position", "Mean of 32 Pairs", "Single Pair"]
+        assert [line.get_color() for line in legend.get_lines()[:2]] == ["#257de0", "#ec4647"] == list(MIGRATION_COLOURS.values())
+        figure.canvas.draw()  # the legend lies between the title and the top panel
+        title_box, legend_box, panel_box = (item.get_window_extent() for item in (figure._suptitle, legend, figure.axes[0].title))
+        assert title_box.y0 > legend_box.y1 and legend_box.y0 > panel_box.y1
+    finally:
+        plt.close(figure)
+
+
+@pytest.mark.parametrize("key", list(MIGRATION_FIGURE_NAMES))
+def test_migration_figure_lines_are_the_pairs_and_their_means(key):
+    """Per panel and colour: 32 thin light lines, one per pair, and one thick opaque line through their mean."""
+    from matplotlib import pyplot as plt
+    results = language_results(key)
+    figure = migration_figure(results)
+    try:
+        for axes, result in zip(figure.axes, results):
+            lines = axes.get_lines()
+            assert len(lines) == 2 * 32 + 2
+            for curves, colour, pairs, mean in zip(migration_curves(result), MIGRATION_COLOURS.values(),
+                                                   (lines[:32], lines[32:64]), lines[64:]):
+                assert {line.get_color() for line in (*pairs, mean)} == {colour}
+                assert np.array_equal(np.stack([line.get_ydata() for line in pairs]), curves)
+                assert np.array_equal(mean.get_ydata(), curves.mean(0)) and mean.get_xdata().tolist() == list(range(34))
+                assert all(line.get_linewidth() < mean.get_linewidth() and line.get_alpha() < 0.5 for line in pairs)
+                assert mean.get_alpha() is None and mean.get_linestyle() == "-" and mean.get_zorder() > pairs[0].get_zorder()
+    finally:
+        plt.close(figure)
+
+
+def test_migration_figure_has_a_panel_per_result_and_takes_one_language(make_result):
+    from matplotlib import pyplot as plt
+    figure = migration_figure([make_result("matrix_verb"), make_result("subject_noun")])  # 3 pairs, embedding and 3 layers
+    try:
+        assert [axes.get_title(loc="left") for axes in figure.axes] == ["Matrix Verb", "Subject Noun"]
+        assert figure.axes[0].get_xticks().tolist() == [0, 1, 2] and len(figure.axes[0].get_lines()) == 2 * 3 + 2
+        assert figure.legends[0].get_texts()[2].get_text() == "Mean of 3 Pairs"
+    finally:
+        plt.close(figure)
+    with pytest.raises(AssertionError):
+        migration_figure([stored("japanese", "matrix_verb"), stored("korean", "matrix_verb")])
+    with pytest.raises(AssertionError):
+        migration_figure([])
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(matplotlib.__version__ != "3.11.2", reason="the tracked figures were rendered with matplotlib 3.11.2")
+@pytest.mark.parametrize("key", list(MIGRATION_FIGURE_NAMES))
+def test_tracked_migration_figure_is_a_redraw(tmp_path, key):
+    """A redraw leaves the tracked migration-curve figures as they are, byte for byte."""
+    out = draw_migration(language_results(key), tmp_path / "figures" / f"{MIGRATION_FIGURE_NAMES[key]}.png")
+    tracked = FIGURES / out.name
+    assert out.read_bytes() == tracked.read_bytes() and out.with_suffix(".pdf").read_bytes() == tracked.with_suffix(".pdf").read_bytes()
+    assert out.with_suffix(".pdf").read_bytes().startswith(b"%PDF") and b"/CreationDate" not in tracked.with_suffix(".pdf").read_bytes()
+
+
 @pytest.mark.slow
 def test_run_figures_writes_every_figure_and_the_summary(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(run_figures, "FIGURES", tmp_path)
     run_figures.main([])
     names = sorted(path.name for path in tmp_path.iterdir())
-    assert names == sorted([f"{name}.{suffix}" for name in FIGURE_NAMES.values() for suffix in ("png", "pdf")] + ["migration_by_layer.md"])
+    assert names == sorted([f"{name}.{suffix}" for name in (*FIGURE_NAMES.values(), *MIGRATION_FIGURE_NAMES.values())
+                            for suffix in ("png", "pdf")] + ["migration_by_layer.md"])
     summary = (tmp_path / "migration_by_layer.md").read_text()
     assert summary == (FIGURES / "migration_by_layer.md").read_text()  # the tracked summary is up to date
     assert summary.count("\n## ") == 6 and "## fig9a_japanese_matrix_verb: Japanese, matrix verb, 32 pairs" in summary
     assert "| Layer 17 | 0.70 ± 0.13 | 0.11 ± 0.06 |" in summary and "| Layer 23 | 0.11 ± 0.07 | 0.79 ± 0.09 |" in summary
-    assert capsys.readouterr().out.count(".png") == 6
+    assert capsys.readouterr().out.count(".png") == 8
 
 
 def test_run_figures_smoke_draws_what_exists(tmp_path, monkeypatch, capsys, make_result):
@@ -238,9 +345,11 @@ def test_run_figures_smoke_draws_what_exists(tmp_path, monkeypatch, capsys, make
     run_figures.main(["--smoke"])
     names = sorted(path.name for path in (tmp_path / "figures").iterdir())
     assert names == ["fig10a_japanese_matrix_subject.pdf", "fig10a_japanese_matrix_subject.png", "fig9a_japanese_matrix_verb.pdf",
-                     "fig9a_japanese_matrix_verb.png", "migration_by_layer.md"]
+                     "fig9a_japanese_matrix_verb.png", "migration_by_layer.md", "migration_curves_japanese.pdf",
+                     "migration_curves_japanese.png"]
     printed = capsys.readouterr().out
     assert printed.count("skipped fig") == 4 and "skipped fig9b_korean_matrix_verb" in printed
+    assert "skipped migration_curves_korean: no result of Korean" in printed and "skipped migration_curves_japanese" not in printed
     summary = (tmp_path / "figures" / "migration_by_layer.md").read_text()
     assert "## fig9a_japanese_matrix_verb: Japanese, matrix verb, 3 pairs" in summary and "| Layer 2 | 0.00 ± 0.00 | 1.00 ± 0.00 |" in summary
     assert not (tmp_path / "must_not_be_written").exists()
