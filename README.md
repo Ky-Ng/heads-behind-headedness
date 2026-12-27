@@ -18,12 +18,13 @@ Note: this is a cleaned up version of the code used to do the experiments using 
 | App. A Additional toy grammar details | [`src/grammar/`](src/grammar/README.md) | Where a relative clause and its relativizer go in each word order is `rules.TABLE_4`, executed by `linearise.py`; the README prints Tables 1, 3 and 4. |
 | App. B Supplemental Gemma-3-4b-it results | [`experiments/exp3migrationheadsgemma/`](experiments/exp3migrationheadsgemma/README.md) | B.1: the prompt (`config.USER_PROMPT`, `prompting.encode`). B.2: Table 5. B.3: Figs 10 and 11. |
 
-Two follow-up experiments are **not in the paper**. They use the same toy model:
+Three follow-up experiments are **not in the paper**. Experiments 4 and 5 use the same toy model; experiment 6 trains new ones:
 
 | Follow-up | Folder | What is there |
 |---|---|---|
 | Exp. 4: Det / Adj minimal pairs (not in the paper) | [`experiments/exp4/`](experiments/exp4/README.md) | Where the model decides which head-initial word its translation starts with, tested by swapping a determiner for an adjective: residual-stream grids, attention and path patching. |
 | Exp. 5: which clause does a verb close? (not in the paper) | [`experiments/exp5/`](experiments/exp5/README.md) | Where the model decides which clause a verb closes, tested on seeds 42 to 46 by swapping an adjective for a transitive verb earlier in the sentence: residual-stream grids, attention, path patching, and a trace of what writes the verb's key. Short version with pictures: [`SUMMARY.md`](experiments/exp5/SUMMARY.md). |
+| Exp. 6: seeds and separate vocabularies (not in the paper) | [`experiments/exp6/`](experiments/exp6/README.md) | Whether the mechanisms recur across 15 seeds when source and target share no word tokens. Training code and Slurm submission are ready; no results yet. |
 
 An experiment folder holds a `config.py` with every constant of the experiment, one `run_<what>.py` per paper item, a `results/` folder with what the runners wrote, and a README. Logic shared by experiments is in `src/`.
 
@@ -147,6 +148,7 @@ experiments/exp2anchortokenhead/       Sec 5: Fig 7, the anchor tokens, the thre
 experiments/exp3migrationheadsgemma/   Sec 6 and App. B: Figs 9, 10, 11, Table 5, the prompts; results/, fonts/
 experiments/exp4/                      follow-up, not in the paper: Det / Adj minimal pairs; results/
 experiments/exp5/                      follow-up, not in the paper: which clause a verb closes; SUMMARY.md, design/, page/, results/
+experiments/exp6/                      follow-up, not in the paper: seeds and separate vocabularies; HANDOFF.md
 tests/                                 mirrors src/ and experiments/
 slurm/                                 run_gpu.sbatch, the GPU launcher, and logs/
 artifacts/                             not tracked: checkpoints/, dataset/, training/
