@@ -230,3 +230,10 @@ slurm/logs/*
 # Large, regenerable outputs (checkpoints, patching grids, generated datasets).
 # Small results that the figures and tables are drawn from live in results/ and are tracked.
 artifacts/
+# Exp. 5: per-pair arrays and per-grid figures, regenerable (experiments/exp5/README.md, "Commands and files").
+# The two figures that its README and SUMMARY.md link are kept.
+/experiments/exp5/results/seed*/*.npz
+/experiments/exp5/results/seed*/*.png
+!/experiments/exp5/results/seed42/C3_bare_adj_into_verb_offset0.png
+!/experiments/exp5/results/seed43/paths_C3-trained_bare_adj_into_verb_offset0_m2.png
+/experiments/exp5/*.pdf

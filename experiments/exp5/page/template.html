@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Experiment 5: which clause does a verb close? Results page</title>
+<style>
+<!--exp5:style-->
+</style>
+<script>
+  // The theme is part of the state in the URL hash; set it before the first paint.
+  (function () { var m = /(?:^|[#&])theme=(light|dark)(?:&|$)/.exec(location.hash); if (m) document.documentElement.dataset.theme = m[1]; })();
+</script>
+</head>
+<body>
+
+<nav class="toc" aria-label="Contents">
+  <div class="toc-inner">
+    <ol>
+      <li><a href="#explorer">Explorer</a></li>
+      <li><a href="#summary">This grid</a></li>
+      <li><a href="#across">Across seeds</a></li>
+      <li><a href="#paths">Path patching</a></li>
+      <li><a href="#attention">Attention</a></li>
+      <li><a href="#headfinal">Head-final patch</a></li>
+      <li><a href="#findings">Findings</a></li>
+      <li><a href="#redefined">Why M2 was redefined</a></li>
+      <li><a href="#howto">How to read</a></li>
+      <li><a href="#table">Table view</a></li>
+    </ol>
+    <div class="theme" role="group" aria-label="Colour scheme">
+      <button type="button" data-set-theme="system" aria-pressed="true">System</button>
+      <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<header class="topline" id="top">
+  <h1>Experiment 5: which clause does a verb close?</h1>
+  <p class="status"><!--exp5:status--> <a href="#howto">What is on this page</a></p>
+</header>
+
+<section id="explorer" aria-label="The explorer">
+  <div class="controls" id="controls"></div>
+  <div class="stage" id="stage">
+    <div class="card" id="picture-card">
+      <div class="cardhead">
+        <h2 class="cardtitle" id="picture-title">The patch</h2>
+        <ul class="keys" id="picture-keys"></ul>
+      </div>
+      <div class="scroll" id="picture"></div>
+      <p class="note context" id="picture-note"></p>
+    </div>
+    <div class="card" id="grids-card">
+      <h2 class="cardtitle">Every cell, three measurements</h2>
+      <p class="kept" id="kept"></p>
+      <div class="gridrow" id="grids"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+  <div class="reads" id="reads" aria-label="The selected cell: what each measurement reads"></div>
+</section>
+
+<section id="summary">
+  <h2>What this grid shows</h2>
+  <p class="note">Two terms of the sentences below. The <b>flip rate</b> of a cell is the share of the kept pairs whose top prediction, after a patch of that cell, is the counterfactual's word. The <b>standard error</b> of a cell's mean is its standard deviation over the kept pairs divided by the square root of their number; a mean within two standard errors of a cut-off has a verdict that is not firm.</p>
+  <p class="context" id="summary-context"></p>
+  <div id="summary-body"></div>
+</section>
+
+<section id="across">
+  <h2>Across seeds</h2>
+  <p>The same contrast, variant, direction and offset in every seed. Each small lattice has the cells of the picture above: sites from the Embedding (bottom) to Layer 3 (top), patched positions 1 to the shared verb. All of them share one colour scale, the one of the explorer. Under a lattice, the bold numbers are the positions of the swapped word and of the shared verb. A seed whose grid is not reported is blank, with its kept count. Click a lattice to show that seed in the picture of the explorer; a control at the edge of the window, and the browser's Back button, lead back here.</p>
+  <p class="context" id="across-context"></p>
+  <div class="card" id="across-body"></div>
+  <h3>The shared verb, for every contrast and seed</h3>
+  <p>For the selected variant, direction and offset: the largest mean of M2 at the shared verb after Layer 0, Layer 1 or Layer 2, and the layer it is at. Click a cell, or press Enter on it, to show that contrast, seed and cell in the picture of the explorer.</p>
+  <div class="card"><div class="scroll" id="matrix-body"></div></div>
+</section>
+
+<section id="paths">
+  <h2>Path patching: which input of which head moves the measurement</h2>
+  <p class="pilot"><b>Design confirmed on 2026-12-23, after the runs.</b> The single and joint patches stand as run. The rule for tracing what writes a key was changed in that review: a sender is followed by its share of the change in attention score, and the key and the value are judged with both heads of a layer together. Each number is one checkpoint; the seeds differ.</p>
+  <p>The grids above replace the whole residual stream of one position. A path patch replaces one input of one attention head. A head that is read at a <b>query</b> position takes one query vector <code>q</code> there, and from every position up to it a key <code>k</code> and a value <code>v</code>; its output at the query is <code>z</code>. A <b>single patch</b> replaces one of these inputs by the counterfactual's input at the aligned position. Nothing else is replaced; everything the original run computes after that input at the query is computed again, so a patch of a Layer 2 head can also act through the heads and MLPs above it. The pair written <code>&lt;token(position).k, query token(position).z&gt;</code> is an <b>edge</b>: one input, and the output it feeds. What the numbers and ± mean is under <a href="#howto">How to read this page</a>. The picture draws every single patch of one head at once; the first table has every head.</p>
+  <p class="context" id="paths-context"></p>
+  <div class="pickrow followbar" id="paths-controls"></div>
+  <div id="paths-body"></div>
+  <h3>Across seeds: every single patch of every head</h3>
+  <div class="card" id="paths-across"></div>
+</section>
+
+<section id="attention">
+  <h2>Attention: where the heads look from the M2 reading position</h2>
+  <p class="pilot"><b>Design confirmed on 2026-12-23, after the runs.</b> The eight runs and the two query positions stand as run. Each number is one checkpoint; the seeds differ.</p>
+  <p>The attention weights of every head, read from the M2 reading position of each run and from the shared verb. Eight runs are held: the original run, the counterfactual run, and six intervened runs of the original, each with one cell of the residual grid copied from the counterfactual: the shared verb or the swapped word, after Layer 0, Layer 1 or Layer 2. If a patch at the shared verb that moves M2 also moves a head's weight between the swapped word and the shared verb (towards the shared verb in <code>adj_into_verb</code>, away from it in <code>verb_into_adj</code>), the patch changed where the head looks. For the heads of the layer right above the patch that is the key; heads further up can also have a changed query, so the test of the key alone is the path patching.</p>
+  <p class="context" id="attention-context"></p>
+  <div id="attention-body"></div>
+  <h3>Across seeds: the weight on the swapped word and on the shared verb</h3>
+  <div class="card" id="attention-across"></div>
+</section>
+
+<section id="headfinal">
+  <h2>Head-final patch: the same residual patch from <code>&lt;sep&gt;</code> on</h2>
+  <p class="pilot"><b>Design confirmed on 2026-12-23, after the runs.</b> The two sentences are aligned by the noun after <code>&lt;sep&gt;</code>; at the embedding this also copies the other position's embedding. Each number is one checkpoint; the seeds differ.</p>
+  <p>The grids of the explorer patch positions 1 to the shared verb. This is the same patch at <code>&lt;sep&gt;</code>, at the head-final words that both translations share before the noun, and at the M2 reading position itself, each copied from the aligned position of the counterfactual. The measurement is M2 at the original's M2 reading position.</p>
+  <p><b>Why the cell of the M2 reading position after Layer 2 differs by seed.</b> A patch after Layer 2 brings only what layers 0 to 2 have written at that position. Path patching shows which heads' inputs move M2, and the cell follows them (bare and det, both directions, offset 0). Seed 43: the heads of Layer 2; the cell is 0.96 to 1.02. Seed 44: only Layer 3 head 0; the cell is 0. Seeds 45 and 46: one head in Layer 2 and one in Layer 3; the cell is 0.17 to 0.36 and 0.08 to 0.55. Seed 42: both heads of Layer 2 and one of Layer 3; the cell is 0.70 to 0.83.</p>
+  <p class="context" id="headfinal-context"></p>
+  <div id="headfinal-body"></div>
+  <h3>Across seeds</h3>
+  <div class="card" id="headfinal-across"></div>
+</section>
+
+<section id="findings">
+  <h2><!--exp5:findings_title--></h2>
+<!--exp5:findings-->
+</section>
+
+<section id="redefined">
+  <h2>Why M2 was redefined</h2>
+  <p>The first design read M2 as <code>logit(relativizer) − logit(shared verb)</code> at one head-final word index in both sentences: the index of the shared verb in the adjective sentence's translation. That number stays in the saved files under the name <b>relativizer measurement</b>, without verdicts. At its position the two sentences have already been given different head-final words, and the verb sentence is one word further on. The picture shows the first design's reading position in both sentences of the selected grid, with the head-final words already written outlined.</p>
+  <p class="context" id="redefined-context"></p>
+  <div class="card"><div class="scroll" id="redefined-picture"></div><p class="note context" id="redefined-note"></p></div>
+<!--exp5:redefined-->
+  <p><b>The decision</b> (2026-12-22): M2 is now read in each sentence right after the relative clause's noun, where that clause's verb comes next. At the two positions the last word written is the same noun, and both sentences are about to write the relative clause's verb. The head-final words written before that noun are not the same in the two: the adjective sentence has one more, the adjective, as the picture shows. The numbers of the extra check above say how much the words already written decide of each measurement. The table view below has the relativizer measurement for the selected grid.</p>
+</section>
+
+<section id="howto">
+  <h2>How to read this page</h2>
+  <h3>The experiment in short</h3>
+  <p>The model is a 4-layer, 2-head GPT-2 that translates a head-initial sentence into a head-final one. Its input is <code>&lt;bos&gt;</code>, the head-initial words, <code>&lt;sep&gt;</code>, then the head-final words. A pair of this experiment is an <b>adjective sentence</b> and a <b>verb sentence</b>. The two differ in one <b>swapped word</b>: an adjective in the first, a transitive verb in the second. A later <b>shared verb</b> is the same word at the same position in both sentences, but it closes a different clause; the tiles of the contrast picker name the two clauses for each of the eight contrasts. Every contrast has two <b>variants</b>: <code>bare</code> has no determiners, and <code>det</code> has a determiner on every noun outside the swapped clause. The question is at which position and layer the model decides which clause the shared verb closes.</p>
+  <p>It is asked by patching. The residual stream of one run (the <b>counterfactual</b>) is copied into the other run (the <b>original</b>) at one head-initial position and one <b>site</b>, and the rest of the original run is computed again. A site is the output of the embedding or of one of the four layers, Layer 0 to Layer 3. The patched positions are 1 to the shared verb. Every cell of a grid is a separate run with one cell copied. A <b>direction</b> is named counterfactual first: <code>adj_into_verb</code> copies the adjective sentence into the verb sentence, which is the original, and <code>verb_into_adj</code> copies the verb sentence into the adjective sentence.</p>
+  <p>A <b>measurement</b> says how far the original's prediction has moved towards the counterfactual's: 0 is the original's own value, 1 is the counterfactual's. The number in a cell is the mean of the measurement over the <b>kept</b> pairs, the pairs of which the model translates both sentences. A cell <b>carries</b> when that mean is at least <!--exp5:carries-->, and is <b>partial</b> when it is at least <!--exp5:partial-->.</p>
+  <h3>The measurements</h3>
+  <ul>
+    <li><b>M2, the primary measurement.</b> <code>logit(swapped verb) − logit(shared verb)</code>, read where the relative clause's noun has just been written and its verb comes next. After that noun the adjective sentence writes the shared verb and the verb sentence writes the swapped verb. The two runs are therefore read at different positions, each right after the same noun: the verb sentence one head-final word earlier than the adjective sentence. The value 1 is the counterfactual's own run at its own position.</li>
+    <li><b>M1.</b> <code>log P(verb) − log P(determiner, adjective or noun)</code> of the next head-initial word, read at the shared verb's own position. In the adjective sentence a verb must follow the shared verb; in the verb sentence an object follows. M1 is reported for C1 to C3 and their trained versions.</li>
+    <li><b>M0, a control.</b> <code>logit(noun) − logit(adjective)</code> at the first head-final word on which the two translations differ. It is expected near 1 at the swapped word at the Embedding and after Layer 0, and near 0 at the shared verb. It has no verdict.</li>
+    <li><b>The relativizer measurement</b> is the first design's M2. It is in the tooltip of a cell and in the table view, without a verdict.</li>
+    <li><b>The raw difference</b> is <code>logit(the original's word) − logit(the counterfactual's word)</code> at the original's M2 position. It is positive before the patch.</li>
+    <li><b>The top prediction</b> at the original's M2 position after the patch is the original's word, the counterfactual's word, or another word; the page gives the share of the kept pairs for each. The share of the counterfactual's word is the <b>flip rate</b>. Where another word is on top in at least <!--exp5:other_share--> of the kept pairs, the most frequent such words are named (at most <!--exp5:other_words-->), each with the kind of word it is in most of the pairs that predict it; it can be of another kind in some of them.</li>
+  </ul>
+  <h3>The picture</h3>
+  <ul>
+    <li>Panel a is the original run and panel b the counterfactual run, each at its own positions; the two sentences can differ in length. Panel c is the original run again under the lattice of cells that can be patched: sites from the Embedding (bottom) to Layer 3 (top), by head-initial positions 1 to the shared verb.</li>
+    <li>Every cell of the lattice shows the mean, over the kept pairs, of the chosen measurement after a patch of that cell alone, and is coloured by it. The colour is the mean clipped to the range 0 to 1; the numbers are not clipped. A filled diamond marks a cell that carries, an open diamond a partial cell.</li>
+    <li>Grey is the original run. Blue is the counterfactual run, and, in the lattice and the grids, how far a measurement has moved towards the counterfactual's value. A cell at 0 has not moved and has nearly the colour of the page; a cell at 1 has the strongest blue. The tokens of the counterfactual run have a pale blue fill, so that their words stay readable, and a bar in the blue of a cell at 1. A hatched cell has no number.</li>
+    <li>A bracket under the tokens marks a position where a measurement is read; it points to the next token. For M2 and M0 that token has a dashed outline in panels a and b: in a kept pair it is the word the unpatched run predicts there. Where pair 0 is not a kept pair, the caption says so, and the dashed word is the next word of the correct translation. For M1 the next token is the given next head-initial word. A solid outline marks the relative clause's noun, after which M2 is read. In the verb sentence that noun is also the token after M0's position; it keeps its solid outline and gets no dashed one.</li>
+    <li>The outlined cell is the selected one; its outline has a ring in the ink and a ring in the colour of the page, so that it shows on a cell of any value. The arrow is its patch: the counterfactual's residual stream at that site and position, copied into the original's. Panel b names the site at the left of the row of the copied cell. Everything the original run computes after that cell is computed again. In a narrow column the arrow has no head, and the mark of a verdict is left out of a cell that has no room for it.</li>
+    <li>The words are those of pair 0. Every number is over all kept pairs, each with its own words. The <b>offset</b> shifts every position index of the input by 0, 50 or 99; the picture always numbers positions from 0.</li>
+    <li>Numbers are written with two decimals. A mean that is below a cut-off and would round to it is written with more decimals (0.199, not 0.20), so that the number and its verdict agree. A negative number that rounds to zero keeps its minus sign. A raw logit difference that would round to zero is written with more decimals (+0.04, not +0.0).</li>
+    <li>The standard error of a cell is its standard deviation over the kept pairs divided by the square root of their number. The tooltip of a cell gives it, and says when the mean is within two standard errors of a cut-off.</li>
+  </ul>
+  <h3>The follow-up sections: path patching, attention, the head-final patch</h3>
+  <ul>
+    <li><b>Means, ± and standard errors.</b> Every measurement and weight of this page is a mean over the kept pairs of its grid: the sentence pairs that the seed translates correctly in both sentences, at most <!--exp5:n_pairs-->. The number after ± is the standard deviation over those pairs: how much the pairs differ from each other. The standard error is that standard deviation divided by the square root of the number of kept pairs: how far the mean could move with another draw of pairs, for this one checkpoint; it says nothing about another seed. A mean within two standard errors of <!--exp5:partial--> or <!--exp5:carries--> is flagged with ≈, because its verdict could go either way.</li>
+    <li><b>q, k and v.</b> An attention head that is read at a query position looks at every position up to it. Each position <code>j</code> offers a key <code>k[j]</code> and a value <code>v[j]</code>; the query position has one query vector <code>q[query]</code>, used with every key. The weight on position <code>j</code> is <code>A[query, j]</code>, where <code>A = softmax over j of q[query] · k[j]</code> (divided by the square root of the head's width), and the head's output is <code>z[query] = sum over j of A[query, j] v[j]</code>, written into the residual stream through <code>W_O</code>. The key sets how much the head attends to a position; the value is what it copies from there.</li>
+    <li><b>An edge</b> is written <code>&lt;kicks(3).k, dog(8).z&gt;</code>: the input (<code>k</code>, <code>v</code> or <code>q</code>) that a head takes from the token <code>kicks</code> at position 3, and that head's output <code>z</code> at the query token <code>dog</code> at position 8. A single patch replaces that one input by the counterfactual's, <code>&lt;zany(3).k, dog(9).z&gt;</code>; a K patch changes only the score <code>q[query] · k[j]</code> of that one position (the softmax then moves weight between the positions), and a V patch only what is copied from that one position, in proportion to the original run's weight on it. The words are pair 0's.</li>
+    <li><b>A sender swap</b> is a different, finer patch: one input of a head is computed again with the output of one earlier component (the sender) taken from the counterfactual, and the other senders into that input left as in the original.</li>
+    <li><b>The picture of a head</b> follows Figure 3 of "Position-aware Automatic Circuit Discovery" (arXiv 2502.04577). One box per position; a box of a patched position holds its <code>v</code> and its <code>k</code>, and the query box holds <code>q</code>, one pair <code>(k q)</code> per patched position with that position's <code>v</code> over it, and <code>W_O</code> with an arrow to the measurement. The pairs stand under each other, and not side by side as in the figure, so that no two lines cross. A line is one edge, replaced alone: it is labelled with the mean of the measurement after that patch, and it is thicker for a larger mean; a line under 0.02 is thin and pale. Purple is a value, blue a key, pink the query; every line also carries its letter.</li>
+    <li><b>Joint sets.</b> Several inputs replaced in one run, for example the keys of both heads of a layer at the shared verb. Single patches do not add up: in about a third of the K or V sets of one layer that reach <!--exp5:partial--> at offset 0, neither head reaches it alone.</li>
+    <li><b>Tracing what writes a key.</b> The recursion of this page follows a sender only when its swap alone reaches <!--exp5:partial-->. For the shared verb's key that rule names almost no sender, so the confirmed rule uses each sender's share of the change in attention score instead (20% or more). Its results are in <code>results/keytrace/keytrace.md</code>, not on this page.</li>
+    <li><b>The attention runs.</b> An intervened run is the original run with one cell of the residual grid copied from the counterfactual; it is read at the original's M2 reading position. A weight says where a head looks, not what it copies.</li>
+  </ul>
+  <h3>Limits</h3>
+  <ul>
+    <li>A patch replaces the whole residual stream of one cell. It locates information by position and layer; it does not name the components that write or read it.</li>
+    <li>A cell that does not carry does not show that the position is unused: a single-cell patch leaves the run in a state the model does not produce by itself.</li>
+    <li>In <code>verb_into_adj</code> the swapped verb does not occur in the original, so a patch has to bring the identity of that verb as well as the clause decision. A cell at the shared verb that carries in that direction says that the shared verb is no longer preferred, not that the swapped verb is written; the shares of the top prediction show which. <code>adj_into_verb</code> is the cleaner direction for the shared verb's column. The swapped word's own column mixes the clause decision with the identity of the swapped word, in both directions.</li>
+    <li>Each seed is one checkpoint, at step <!--exp5:step-->, and the pairs come from one seeded stream.</li>
+    <li>A grid with fewer than <!--exp5:min_kept--> kept pairs is not reported: it is drawn blank, with its kept count.</li>
+    <li>Two values are fixed by construction and serve as checks on the code: every cell before the swapped word is 0, and M1 at the shared verb after Layer 3 is 1. After Layer 3 the head-final measurements are 0 at every patched position.</li>
+    <li>Nothing on this page is in the paper.</li>
+  </ul>
+</section>
+
+<section id="table">
+  <h2>Table view of the selected grid</h2>
+  <p class="context" id="table-context"></p>
+  <ul class="facts" id="table-facts"></ul>
+  <div class="card"><div class="scroll" id="table-body"></div></div>
+</section>
+
+</main>
+
+<div class="backbar" id="back" hidden></div>
+<div class="tip" id="tip" hidden></div>
+
+<script type="application/json" id="exp5-data"><!--exp5:data--></script>
+<script>
+<!--exp5:script-->
+</script>
+</body>
+</html>

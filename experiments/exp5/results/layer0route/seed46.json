@@ -1,0 +1,3676 @@
+{
+ "experiment": "exp5",
+ "what": "the layer 0 route from the swapped word to the shared verb, read by M2",
+ "seed": 46,
+ "sets": [
+  "v",
+  "k",
+  "kv"
+ ],
+ "grids": {
+  "C1_bare_verb_into_adj_offset0": {
+   "contrast": "C1",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 23,
+   "kept_text": "23 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.1303006303520126,
+     "std": 0.13023468727168783,
+     "top": [
+      0.8260869565217391,
+      0.0,
+      0.17391304347826086
+     ]
+    },
+    "k": {
+     "mean": -0.0013074711177498532,
+     "std": 0.002468692617444778,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.4897119570649559,
+     "std": 0.183393649915623,
+     "top": [
+      0.08695652173913043,
+      0.043478260869565216,
+      0.8695652173913043
+     ]
+    }
+   },
+   "residual": [
+    0.48971205949783325,
+    0.5149202346801758,
+    0.1565091460943222
+   ],
+   "check": 7.447605520072287e-07
+  },
+  "C1_bare_adj_into_verb_offset0": {
+   "contrast": "C1",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 23,
+   "kept_text": "23 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.741807603274325,
+     "std": 0.12387919322468467,
+     "top": [
+      0.0,
+      0.9565217391304348,
+      0.043478260869565216
+     ]
+    },
+    "k": {
+     "mean": 0.01641059115625168,
+     "std": 0.00962054452296296,
+     "top": [
+      0.9565217391304348,
+      0.0,
+      0.043478260869565216
+     ]
+    },
+    "kv": {
+     "mean": 0.7235564908778983,
+     "std": 0.12423601439212276,
+     "top": [
+      0.0,
+      0.9565217391304348,
+      0.043478260869565216
+     ]
+    }
+   },
+   "residual": [
+    0.7235564589500427,
+    0.5592878460884094,
+    0.07984433323144913
+   ],
+   "check": 1.764660581660138e-06
+  },
+  "C1_bare_verb_into_adj_offset50": {
+   "contrast": "C1",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 1,
+   "kept_text": "1 of 64 pairs translated",
+   "reported": false
+  },
+  "C1_bare_adj_into_verb_offset50": {
+   "contrast": "C1",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 1,
+   "kept_text": "1 of 64 pairs translated",
+   "reported": false
+  },
+  "C1_bare_verb_into_adj_offset99": {
+   "contrast": "C1",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 3,
+   "kept_text": "3 of 64 pairs translated",
+   "reported": false
+  },
+  "C1_bare_adj_into_verb_offset99": {
+   "contrast": "C1",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 3,
+   "kept_text": "3 of 64 pairs translated",
+   "reported": false
+  },
+  "C1_det_verb_into_adj_offset0": {
+   "contrast": "C1",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.1369788291658009,
+     "std": 0.10662212925042852,
+     "top": [
+      0.828125,
+      0.0,
+      0.171875
+     ]
+    },
+    "k": {
+     "mean": -0.0005602344685932008,
+     "std": 0.0017786127091470774,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.45787109101385026,
+     "std": 0.16334220168756894,
+     "top": [
+      0.046875,
+      0.015625,
+      0.9375
+     ]
+    }
+   },
+   "residual": [
+    0.45787107944488525,
+    0.48745834827423096,
+    0.1615295261144638
+   ],
+   "check": 8.897209570757347e-07
+  },
+  "C1_det_adj_into_verb_offset0": {
+   "contrast": "C1",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.7036473599038653,
+     "std": 0.09105163876698139,
+     "top": [
+      0.0625,
+      0.9375,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.007919582319204036,
+     "std": 0.004752191253358525,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.6941694625115866,
+     "std": 0.08984639405582051,
+     "top": [
+      0.0625,
+      0.9375,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.6941695809364319,
+    0.527040958404541,
+    0.18560349941253662
+   ],
+   "check": 2.1025477864311526e-06
+  },
+  "C1_det_verb_into_adj_offset50": {
+   "contrast": "C1",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 63,
+   "kept_text": "63 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.1042820456129507,
+     "std": 0.084558738574458,
+     "top": [
+      0.9523809523809523,
+      0.0,
+      0.047619047619047616
+     ]
+    },
+    "k": {
+     "mean": -0.0007395257405484197,
+     "std": 0.0018731467572905254,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.45405520998931204,
+     "std": 0.1487236775735377,
+     "top": [
+      0.09523809523809523,
+      0.031746031746031744,
+      0.873015873015873
+     ]
+    }
+   },
+   "residual": [
+    0.45405516028404236,
+    0.49088379740715027,
+    0.16784697771072388
+   ],
+   "check": 1.6210589525167407e-06
+  },
+  "C1_det_adj_into_verb_offset50": {
+   "contrast": "C1",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 63,
+   "kept_text": "63 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.7539276055084875,
+     "std": 0.09236044903028065,
+     "top": [
+      0.031746031746031744,
+      0.9206349206349206,
+      0.047619047619047616
+     ]
+    },
+    "k": {
+     "mean": 0.02156343825733677,
+     "std": 0.01573952977805494,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.7508474765700015,
+     "std": 0.08975737454365483,
+     "top": [
+      0.031746031746031744,
+      0.9365079365079365,
+      0.031746031746031744
+     ]
+    }
+   },
+   "residual": [
+    0.7508473992347717,
+    0.6388508677482605,
+    0.19388200342655182
+   ],
+   "check": 2.5361629470976865e-06
+  },
+  "C1_det_verb_into_adj_offset99": {
+   "contrast": "C1",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 62,
+   "kept_text": "62 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.06164251812092168,
+     "std": 0.05626551491533141,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0006619628400832416,
+     "std": 0.002189817406819764,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.38704473509193776,
+     "std": 0.16152695591769342,
+     "top": [
+      0.24193548387096775,
+      0.0,
+      0.7580645161290323
+     ]
+    }
+   },
+   "residual": [
+    0.38704460859298706,
+    0.42719680070877075,
+    0.1634129285812378
+   ],
+   "check": 1.3022226574288531e-06
+  },
+  "C1_det_adj_into_verb_offset99": {
+   "contrast": "C1",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 62,
+   "kept_text": "62 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.5705736402741749,
+     "std": 0.09912496317866551,
+     "top": [
+      0.14516129032258066,
+      0.7741935483870968,
+      0.08064516129032258
+     ]
+    },
+    "k": {
+     "mean": 0.019908468623705253,
+     "std": 0.01548658587315993,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5493499046830427,
+     "std": 0.09898778112487783,
+     "top": [
+      0.20967741935483872,
+      0.7096774193548387,
+      0.08064516129032258
+     ]
+    }
+   },
+   "residual": [
+    0.5493497252464294,
+    0.3858721852302551,
+    0.0671277865767479
+   ],
+   "check": 2.9273400959928253e-06
+  },
+  "C2_bare_verb_into_adj_offset0": {
+   "contrast": "C2",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.03061975100028919,
+     "std": 0.02972836455424285,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0009178953154537929,
+     "std": 0.0014022539952833043,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.27350953882799545,
+     "std": 0.17551256460863482,
+     "top": [
+      0.734375,
+      0.015625,
+      0.25
+     ]
+    }
+   },
+   "residual": [
+    0.27350953221321106,
+    0.22903543710708618,
+    0.1864619255065918
+   ],
+   "check": 1.5045501381982795e-06
+  },
+  "C2_bare_adj_into_verb_offset0": {
+   "contrast": "C2",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.014249726459377353,
+     "std": 0.008064826042125078,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.002095694950941717,
+     "std": 0.0021188510593823087,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.013517013860820408,
+     "std": 0.007502706505459428,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.013517008163034916,
+    0.05103917047381401,
+    0.06880424916744232
+   ],
+   "check": 3.4291022991961295e-07
+  },
+  "C2_bare_verb_into_adj_offset50": {
+   "contrast": "C2",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.027081180831071434,
+     "std": 0.029949487236325827,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0008807797279247777,
+     "std": 0.001381723146692487,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.1468252266102195,
+     "std": 0.10605353023903268,
+     "top": [
+      0.9375,
+      0.0,
+      0.0625
+     ]
+    }
+   },
+   "residual": [
+    0.1468251496553421,
+    0.12301123142242432,
+    0.15928463637828827
+   ],
+   "check": 9.359216638568646e-07
+  },
+  "C2_bare_adj_into_verb_offset50": {
+   "contrast": "C2",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.015714756303077303,
+     "std": 0.007866711388860073,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0048350257923064814,
+     "std": 0.004857183812353507,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.01515065532515469,
+     "std": 0.007385934988404836,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.015150678344070911,
+    0.10166212171316147,
+    0.1270287185907364
+   ],
+   "check": 2.052862839441172e-07
+  },
+  "C2_bare_verb_into_adj_offset99": {
+   "contrast": "C2",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.01811208498698949,
+     "std": 0.024615968914065357,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0011643840967975171,
+     "std": 0.0014207414145365556,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.15104008666858898,
+     "std": 0.1321680393988039,
+     "top": [
+      0.921875,
+      0.015625,
+      0.0625
+     ]
+    }
+   },
+   "residual": [
+    0.15104009211063385,
+    0.1333640068769455,
+    0.17060081660747528
+   ],
+   "check": 1.1449022998266667e-06
+  },
+  "C2_bare_adj_into_verb_offset99": {
+   "contrast": "C2",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.015031814801969384,
+     "std": 0.007184977744124768,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.003996816783289,
+     "std": 0.004165791631569087,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.014433576707467047,
+     "std": 0.006759473135598903,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.014433583244681358,
+    0.08487919718027115,
+    0.173782616853714
+   ],
+   "check": 3.195085017948518e-07
+  },
+  "C2_det_verb_into_adj_offset0": {
+   "contrast": "C2",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 0,
+   "kept_text": "0 of 64 pairs translated",
+   "reported": false
+  },
+  "C2_det_adj_into_verb_offset0": {
+   "contrast": "C2",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 0,
+   "kept_text": "0 of 64 pairs translated",
+   "reported": false
+  },
+  "C2_det_verb_into_adj_offset50": {
+   "contrast": "C2",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 0,
+   "kept_text": "0 of 64 pairs translated",
+   "reported": false
+  },
+  "C2_det_adj_into_verb_offset50": {
+   "contrast": "C2",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 0,
+   "kept_text": "0 of 64 pairs translated",
+   "reported": false
+  },
+  "C2_det_verb_into_adj_offset99": {
+   "contrast": "C2",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 1,
+   "kept_text": "1 of 64 pairs translated",
+   "reported": false
+  },
+  "C2_det_adj_into_verb_offset99": {
+   "contrast": "C2",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 1,
+   "kept_text": "1 of 64 pairs translated",
+   "reported": false
+  },
+  "C3_bare_verb_into_adj_offset0": {
+   "contrast": "C3",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.5187573353239026,
+     "std": 0.11458056446797012,
+     "top": [
+      0.015625,
+      0.078125,
+      0.90625
+     ]
+    },
+    "k": {
+     "mean": -0.0010888297227625947,
+     "std": 0.0014340071245344378,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5350802664549746,
+     "std": 0.10491990943956642,
+     "top": [
+      0.0,
+      0.078125,
+      0.921875
+     ]
+    }
+   },
+   "residual": [
+    0.5350802540779114,
+    0.5371154546737671,
+    0.29754209518432617
+   ],
+   "check": 1.1935265641360715e-06
+  },
+  "C3_bare_adj_into_verb_offset0": {
+   "contrast": "C3",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.6506894579216715,
+     "std": 0.16449754068913705,
+     "top": [
+      0.140625,
+      0.859375,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0006841078624314327,
+     "std": 0.0012151627053340836,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.6333215392858124,
+     "std": 0.16270854622988823,
+     "top": [
+      0.15625,
+      0.84375,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.6333217024803162,
+    0.7415550351142883,
+    0.7471370100975037
+   ],
+   "check": 5.977064152062894e-06
+  },
+  "C3_bare_verb_into_adj_offset50": {
+   "contrast": "C3",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.4532466301462178,
+     "std": 0.17592675143688627,
+     "top": [
+      0.171875,
+      0.078125,
+      0.75
+     ]
+    },
+    "k": {
+     "mean": -0.000765626055509984,
+     "std": 0.0017030411580098155,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5292709317750292,
+     "std": 0.11529304525608859,
+     "top": [
+      0.0,
+      0.078125,
+      0.921875
+     ]
+    }
+   },
+   "residual": [
+    0.5292709469795227,
+    0.5317770838737488,
+    0.2920796573162079
+   ],
+   "check": 9.10110805718567e-07
+  },
+  "C3_bare_adj_into_verb_offset50": {
+   "contrast": "C3",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.5022699867733518,
+     "std": 0.16967439848633306,
+     "top": [
+      0.484375,
+      0.515625,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.00027845217247666907,
+     "std": 0.00030562288132585477,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.45412768443271473,
+     "std": 0.16829290649633344,
+     "top": [
+      0.59375,
+      0.40625,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.45412787795066833,
+    0.5893169045448303,
+    0.6893360614776611
+   ],
+   "check": 4.426719733330309e-06
+  },
+  "C3_bare_verb_into_adj_offset99": {
+   "contrast": "C3",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.5228838723777506,
+     "std": 0.12176736947344836,
+     "top": [
+      0.03125,
+      0.078125,
+      0.890625
+     ]
+    },
+    "k": {
+     "mean": -0.000837190367665908,
+     "std": 0.0015167059473347128,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5334871941550178,
+     "std": 0.11797251268098667,
+     "top": [
+      0.015625,
+      0.078125,
+      0.90625
+     ]
+    }
+   },
+   "residual": [
+    0.5334872007369995,
+    0.5353652238845825,
+    0.2827734351158142
+   ],
+   "check": 5.276675300036615e-07
+  },
+  "C3_bare_adj_into_verb_offset99": {
+   "contrast": "C3",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.3329560147250468,
+     "std": 0.16892023118242067,
+     "top": [
+      0.828125,
+      0.171875,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0011148109941572953,
+     "std": 0.002307176676099225,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.31191092590794406,
+     "std": 0.16178893217109797,
+     "top": [
+      0.84375,
+      0.15625,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.3119109272956848,
+    0.3921043276786804,
+    0.6437127590179443
+   ],
+   "check": 3.0201685115027743e-06
+  },
+  "C3_det_verb_into_adj_offset0": {
+   "contrast": "C3",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 10,
+   "kept_text": "10 of 64 pairs translated",
+   "reported": false
+  },
+  "C3_det_adj_into_verb_offset0": {
+   "contrast": "C3",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 10,
+   "kept_text": "10 of 64 pairs translated",
+   "reported": false
+  },
+  "C3_det_verb_into_adj_offset50": {
+   "contrast": "C3",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 12,
+   "kept_text": "12 of 64 pairs translated",
+   "reported": false
+  },
+  "C3_det_adj_into_verb_offset50": {
+   "contrast": "C3",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 12,
+   "kept_text": "12 of 64 pairs translated",
+   "reported": false
+  },
+  "C3_det_verb_into_adj_offset99": {
+   "contrast": "C3",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 1,
+   "kept_text": "1 of 64 pairs translated",
+   "reported": false
+  },
+  "C3_det_adj_into_verb_offset99": {
+   "contrast": "C3",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 1,
+   "kept_text": "1 of 64 pairs translated",
+   "reported": false
+  },
+  "C4_bare_verb_into_adj_offset0": {
+   "contrast": "C4",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.32130982904392813,
+     "std": 0.19670607176314017,
+     "top": [
+      0.40625,
+      0.0625,
+      0.53125
+     ]
+    },
+    "k": {
+     "mean": -0.00038238126342351705,
+     "std": 0.001507813377090488,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5025835919352012,
+     "std": 0.12770433312438295,
+     "top": [
+      0.015625,
+      0.03125,
+      0.953125
+     ]
+    }
+   },
+   "residual": [
+    0.5025835633277893,
+    0.5031474232673645,
+    0.29337355494499207
+   ],
+   "check": 1.05175707321159e-06
+  },
+  "C4_bare_adj_into_verb_offset0": {
+   "contrast": "C4",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.13264144554297558,
+     "std": 0.04720104641669713,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0006100099173828024,
+     "std": 0.0004773745824675319,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.13744333091119937,
+     "std": 0.04813400091707956,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.1374433934688568,
+    0.12858931720256805,
+    0.5568958520889282
+   ],
+   "check": 1.491583599300128e-06
+  },
+  "C4_bare_verb_into_adj_offset50": {
+   "contrast": "C4",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.4051560799118922,
+     "std": 0.16446443620563767,
+     "top": [
+      0.234375,
+      0.03125,
+      0.734375
+     ]
+    },
+    "k": {
+     "mean": -0.0006761226789338514,
+     "std": 0.0018467238817976295,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5011858728117602,
+     "std": 0.123966310367971,
+     "top": [
+      0.03125,
+      0.03125,
+      0.9375
+     ]
+    }
+   },
+   "residual": [
+    0.5011858940124512,
+    0.5011877417564392,
+    0.27472934126853943
+   ],
+   "check": 8.321107486386481e-07
+  },
+  "C4_bare_adj_into_verb_offset50": {
+   "contrast": "C4",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.21185300008182825,
+     "std": 0.069894088204024,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0007821525241736038,
+     "std": 0.0005269864433208656,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.21899360489261271,
+     "std": 0.0716965225958645,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.2189936488866806,
+    0.21280108392238617,
+    0.5433520078659058
+   ],
+   "check": 1.939402087758335e-06
+  },
+  "C4_bare_verb_into_adj_offset99": {
+   "contrast": "C4",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.4216925493006719,
+     "std": 0.14922940055752834,
+     "top": [
+      0.171875,
+      0.046875,
+      0.78125
+     ]
+    },
+    "k": {
+     "mean": -0.0005271934888296689,
+     "std": 0.0019130725807347275,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.48637765770240204,
+     "std": 0.13017147090941494,
+     "top": [
+      0.0625,
+      0.046875,
+      0.890625
+     ]
+    }
+   },
+   "residual": [
+    0.48637768626213074,
+    0.48434630036354065,
+    0.2344907522201538
+   ],
+   "check": 9.768923358022263e-07
+  },
+  "C4_bare_adj_into_verb_offset99": {
+   "contrast": "C4",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.193468405533632,
+     "std": 0.07447698677527163,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0007692659698119755,
+     "std": 0.0005453349385023257,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.20457468731397976,
+     "std": 0.07673499643063103,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.20457474887371063,
+    0.18702591955661774,
+    0.5221118330955505
+   ],
+   "check": 1.7455367293806034e-06
+  },
+  "C4_det_verb_into_adj_offset0": {
+   "contrast": "C4",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.14864913590960047,
+     "std": 0.17937731229183926,
+     "top": [
+      0.796875,
+      0.03125,
+      0.171875
+     ]
+    },
+    "k": {
+     "mean": -0.0003013801384275839,
+     "std": 0.0011342877321685652,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.505253156789998,
+     "std": 0.112368831030868,
+     "top": [
+      0.015625,
+      0.046875,
+      0.9375
+     ]
+    }
+   },
+   "residual": [
+    0.5052531361579895,
+    0.5110328793525696,
+    0.3316188454627991
+   ],
+   "check": 4.173966056120193e-07
+  },
+  "C4_det_adj_into_verb_offset0": {
+   "contrast": "C4",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.14543144766331467,
+     "std": 0.05417549874981826,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0007624960021938559,
+     "std": 0.0005540476399953811,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.1468771125244821,
+     "std": 0.05441812568776502,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.14687706530094147,
+    0.19706471264362335,
+    0.6532729268074036
+   ],
+   "check": 1.474386291111518e-06
+  },
+  "C4_det_verb_into_adj_offset50": {
+   "contrast": "C4",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.07768016421651293,
+     "std": 0.13711625884446185,
+     "top": [
+      0.953125,
+      0.0,
+      0.046875
+     ]
+    },
+    "k": {
+     "mean": 4.941189089138614e-05,
+     "std": 0.0017577732456101809,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.4976135470153231,
+     "std": 0.12125094600456468,
+     "top": [
+      0.015625,
+      0.03125,
+      0.953125
+     ]
+    }
+   },
+   "residual": [
+    0.49761366844177246,
+    0.5058330297470093,
+    0.32421353459358215
+   ],
+   "check": 5.631664430350014e-07
+  },
+  "C4_det_adj_into_verb_offset50": {
+   "contrast": "C4",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.11729270831217575,
+     "std": 0.03987211487889006,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0007107465040983276,
+     "std": 0.0005886672690762093,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.12238801108322292,
+     "std": 0.04061454805474865,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.12238803505897522,
+    0.14004267752170563,
+    0.5733655095100403
+   ],
+   "check": 6.191757356555083e-07
+  },
+  "C4_det_verb_into_adj_offset99": {
+   "contrast": "C4",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.3067832595051649,
+     "std": 0.1987275694774135,
+     "top": [
+      0.5,
+      0.046875,
+      0.453125
+     ]
+    },
+    "k": {
+     "mean": -0.0004335798999059067,
+     "std": 0.0019173026815197504,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.4979678622666679,
+     "std": 0.1164112569591034,
+     "top": [
+      0.03125,
+      0.046875,
+      0.921875
+     ]
+    }
+   },
+   "residual": [
+    0.49796780943870544,
+    0.5005900859832764,
+    0.31799617409706116
+   ],
+   "check": 3.874969146666629e-07
+  },
+  "C4_det_adj_into_verb_offset99": {
+   "contrast": "C4",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.10604988525310001,
+     "std": 0.041441354434829346,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0005770604268872616,
+     "std": 0.0005707027478714278,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.10791684343864294,
+     "std": 0.041122308637283535,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.10791682451963425,
+    0.1329978108406067,
+    0.5215749740600586
+   ],
+   "check": 7.971287779295899e-07
+  },
+  "C5_bare_verb_into_adj_offset0": {
+   "contrast": "C5",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.004067520586813207,
+     "std": 0.02009744786101991,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0010759715447509494,
+     "std": 0.0015007525894524512,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.22467470083224234,
+     "std": 0.1737461039823461,
+     "top": [
+      0.65625,
+      0.0,
+      0.34375
+     ]
+    }
+   },
+   "residual": [
+    0.2246747463941574,
+    0.42158377170562744,
+    0.39506277441978455
+   ],
+   "check": 1.7935733199747617e-06
+  },
+  "C5_bare_adj_into_verb_offset0": {
+   "contrast": "C5",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.053808322532329644,
+     "std": 0.019263466512351304,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0029160577389637627,
+     "std": 0.001211717928936796,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.04984625414784448,
+     "std": 0.016828179625075004,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.04984624311327934,
+    0.1178666427731514,
+    0.7795517444610596
+   ],
+   "check": 3.999795298720299e-07
+  },
+  "C5_bare_verb_into_adj_offset50": {
+   "contrast": "C5",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": -0.0008426795191284605,
+     "std": 0.016348573409603627,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0007023604261072568,
+     "std": 0.0019446206469371835,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.27392283253922844,
+     "std": 0.15338338712432936,
+     "top": [
+      0.515625,
+      0.0,
+      0.484375
+     ]
+    }
+   },
+   "residual": [
+    0.27392271161079407,
+    0.4366789162158966,
+    0.37831610441207886
+   ],
+   "check": 1.696565129355454e-06
+  },
+  "C5_bare_adj_into_verb_offset50": {
+   "contrast": "C5",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.04125883008369215,
+     "std": 0.014885613775810687,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.003114873801633852,
+     "std": 0.0015888292056878892,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.039887823736962244,
+     "std": 0.01431780607213058,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.03988783806562424,
+    0.08338899910449982,
+    0.7057937979698181
+   ],
+   "check": 3.858078092763839e-07
+  },
+  "C5_bare_verb_into_adj_offset99": {
+   "contrast": "C5",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.01884115584236895,
+     "std": 0.0495975507014677,
+     "top": [
+      0.984375,
+      0.0,
+      0.015625
+     ]
+    },
+    "k": {
+     "mean": -0.0010925912412916377,
+     "std": 0.0021168439141918505,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.38935125055030084,
+     "std": 0.12982674014394427,
+     "top": [
+      0.265625,
+      0.0,
+      0.734375
+     ]
+    }
+   },
+   "residual": [
+    0.3893512785434723,
+    0.4614667296409607,
+    0.3859950602054596
+   ],
+   "check": 1.4144571016672103e-06
+  },
+  "C5_bare_adj_into_verb_offset99": {
+   "contrast": "C5",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.04294936768060395,
+     "std": 0.01612905456711789,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0030273281208278544,
+     "std": 0.001430423664617931,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.039978097289928,
+     "std": 0.014815576255003626,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.03997807204723358,
+    0.08563859015703201,
+    0.7193723320960999
+   ],
+   "check": 3.059750623493618e-07
+  },
+  "C5_det_verb_into_adj_offset0": {
+   "contrast": "C5",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": -0.0017278537327279284,
+     "std": 0.011555347418122553,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0006874499169162427,
+     "std": 0.0011299828209963211,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.03659636156714602,
+     "std": 0.06448909172180627,
+     "top": [
+      0.953125,
+      0.0,
+      0.046875
+     ]
+    }
+   },
+   "residual": [
+    0.036596350371837616,
+    0.03604036942124367,
+    0.3662723898887634
+   ],
+   "check": 1.8961415174378882e-06
+  },
+  "C5_det_adj_into_verb_offset0": {
+   "contrast": "C5",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.09532994739886261,
+     "std": 0.05577884973560931,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.006705447563234159,
+     "std": 0.0024264970489012738,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.08975478665428034,
+     "std": 0.050373795213344584,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.08975477516651154,
+    0.2807149887084961,
+    0.7905396819114685
+   ],
+   "check": 1.4520360843151003e-06
+  },
+  "C5_det_verb_into_adj_offset50": {
+   "contrast": "C5",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": -0.001141821390632462,
+     "std": 0.012755372922002255,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.00040280024256968074,
+     "std": 0.0012663369527384403,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.140685205602202,
+     "std": 0.12739737109086094,
+     "top": [
+      0.5625,
+      0.0,
+      0.4375
+     ]
+    }
+   },
+   "residual": [
+    0.14068524539470673,
+    0.12907570600509644,
+    0.38647258281707764
+   ],
+   "check": 1.8760624420077754e-06
+  },
+  "C5_det_adj_into_verb_offset50": {
+   "contrast": "C5",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.04175589427733988,
+     "std": 0.017974151049733062,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.003691108694763884,
+     "std": 0.001301078997941801,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.04009418799193552,
+     "std": 0.016763480855664523,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.04009418934583664,
+    0.10151608288288116,
+    0.6954268217086792
+   ],
+   "check": 8.394298326441785e-07
+  },
+  "C5_det_verb_into_adj_offset99": {
+   "contrast": "C5",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": -0.0015361152291635503,
+     "std": 0.01391216458878406,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0005661535983171469,
+     "std": 0.0012175173977225775,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.1739753441585799,
+     "std": 0.14762097767094962,
+     "top": [
+      0.5,
+      0.0,
+      0.5
+     ]
+    }
+   },
+   "residual": [
+    0.1739753633737564,
+    0.16048738360404968,
+    0.3768477141857147
+   ],
+   "check": 2.2681579859296086e-06
+  },
+  "C5_det_adj_into_verb_offset99": {
+   "contrast": "C5",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.05060677269015709,
+     "std": 0.02235760265983645,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0055527097607382175,
+     "std": 0.001928979057299923,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.05096525777610361,
+     "std": 0.022668437203650967,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.05096524953842163,
+    0.1510312259197235,
+    0.7818947434425354
+   ],
+   "check": 1.229869017141394e-06
+  },
+  "C1-trained_bare_verb_into_adj_offset0": {
+   "contrast": "C1-trained",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.1342326513023806,
+     "std": 0.10800674299954954,
+     "top": [
+      0.921875,
+      0.0,
+      0.078125
+     ]
+    },
+    "k": {
+     "mean": -0.001719405685413491,
+     "std": 0.0020835959861754305,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.4797411440879005,
+     "std": 0.12512984304412106,
+     "top": [
+      0.03125,
+      0.046875,
+      0.921875
+     ]
+    }
+   },
+   "residual": [
+    0.47974100708961487,
+    0.4803309440612793,
+    0.09148479998111725
+   ],
+   "check": 3.6399493449912335e-07
+  },
+  "C1-trained_bare_adj_into_verb_offset0": {
+   "contrast": "C1-trained",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.41799403208430175,
+     "std": 0.17046369431792305,
+     "top": [
+      0.65625,
+      0.34375,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0001787849399517958,
+     "std": 0.00029171302623238343,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.388258453062769,
+     "std": 0.16614956904805658,
+     "top": [
+      0.734375,
+      0.265625,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.3882583975791931,
+    0.1899823248386383,
+    0.09170438349246979
+   ],
+   "check": 2.6671331346816984e-06
+  },
+  "C1-trained_bare_verb_into_adj_offset50": {
+   "contrast": "C1-trained",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.33705603302173137,
+     "std": 0.15227987301489473,
+     "top": [
+      0.4375,
+      0.015625,
+      0.546875
+     ]
+    },
+    "k": {
+     "mean": -0.0012871795933242216,
+     "std": 0.002152353888319056,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.4915569501987599,
+     "std": 0.12719383183231545,
+     "top": [
+      0.046875,
+      0.015625,
+      0.9375
+     ]
+    }
+   },
+   "residual": [
+    0.4915570616722107,
+    0.49044814705848694,
+    0.16039276123046875
+   ],
+   "check": 2.8377290417491707e-07
+  },
+  "C1-trained_bare_adj_into_verb_offset50": {
+   "contrast": "C1-trained",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.2532084557394145,
+     "std": 0.13163866527785506,
+     "top": [
+      0.953125,
+      0.046875,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 4.3133883813033164e-05,
+     "std": 0.0002592339916156501,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.23730091120454577,
+     "std": 0.12451365276889469,
+     "top": [
+      0.953125,
+      0.046875,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.237300843000412,
+    0.11422337591648102,
+    0.03899037092924118
+   ],
+   "check": 2.4188040902983765e-06
+  },
+  "C1-trained_bare_verb_into_adj_offset99": {
+   "contrast": "C1-trained",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.20908147566321622,
+     "std": 0.144447087449316,
+     "top": [
+      0.8125,
+      0.0,
+      0.1875
+     ]
+    },
+    "k": {
+     "mean": -0.001703038141128521,
+     "std": 0.002158172061651156,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.4903693672119789,
+     "std": 0.13217709305029757,
+     "top": [
+      0.046875,
+      0.03125,
+      0.921875
+     ]
+    }
+   },
+   "residual": [
+    0.49036937952041626,
+    0.48992201685905457,
+    0.13130119442939758
+   ],
+   "check": 5.877056047376428e-07
+  },
+  "C1-trained_bare_adj_into_verb_offset99": {
+   "contrast": "C1-trained",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.4007649394792159,
+     "std": 0.15971822303098215,
+     "top": [
+      0.734375,
+      0.265625,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.00017730128783342725,
+     "std": 0.0002963008737988924,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.37636052867270314,
+     "std": 0.15578249877940936,
+     "top": [
+      0.765625,
+      0.234375,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.37636035680770874,
+    0.18969881534576416,
+    0.058934926986694336
+   ],
+   "check": 3.7236945427676638e-06
+  },
+  "C1-trained_det_verb_into_adj_offset0": {
+   "contrast": "C1-trained",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.2305011066236173,
+     "std": 0.14549964657303685,
+     "top": [
+      0.71875,
+      0.0,
+      0.28125
+     ]
+    },
+    "k": {
+     "mean": -0.000865012706880615,
+     "std": 0.0017930405429530919,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.4958791574507989,
+     "std": 0.1286503308799545,
+     "top": [
+      0.015625,
+      0.046875,
+      0.9375
+     ]
+    }
+   },
+   "residual": [
+    0.4958791732788086,
+    0.4963453710079193,
+    0.0855872854590416
+   ],
+   "check": 2.4542937560045885e-07
+  },
+  "C1-trained_det_adj_into_verb_offset0": {
+   "contrast": "C1-trained",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.3765749345597512,
+     "std": 0.15670652522100945,
+     "top": [
+      0.765625,
+      0.234375,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.00015928686910901058,
+     "std": 0.0001886197484993846,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.37046435090354746,
+     "std": 0.15331420150638428,
+     "top": [
+      0.78125,
+      0.21875,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.3704645335674286,
+    0.21938456594944,
+    0.09608879685401917
+   ],
+   "check": 2.2742059389013747e-06
+  },
+  "C1-trained_det_verb_into_adj_offset50": {
+   "contrast": "C1-trained",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.09484804102427616,
+     "std": 0.08343758530548853,
+     "top": [
+      0.984375,
+      0.0,
+      0.015625
+     ]
+    },
+    "k": {
+     "mean": -0.0011372236305705712,
+     "std": 0.0018088452087780661,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.4877146284832949,
+     "std": 0.11078906829240028,
+     "top": [
+      0.0,
+      0.015625,
+      0.984375
+     ]
+    }
+   },
+   "residual": [
+    0.4877147376537323,
+    0.4888816773891449,
+    0.10147351026535034
+   ],
+   "check": 1.9411200613550506e-07
+  },
+  "C1-trained_det_adj_into_verb_offset50": {
+   "contrast": "C1-trained",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.44644767091444393,
+     "std": 0.16118162016315776,
+     "top": [
+      0.59375,
+      0.40625,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0002492751349825508,
+     "std": 0.0002925365857221958,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.44514248710872306,
+     "std": 0.1596778221941368,
+     "top": [
+      0.609375,
+      0.390625,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.44514256715774536,
+    0.31415045261383057,
+    0.08728375285863876
+   ],
+   "check": 2.28159980397713e-06
+  },
+  "C1-trained_det_verb_into_adj_offset99": {
+   "contrast": "C1-trained",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.04909650031847264,
+     "std": 0.053808337766035136,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0009326049758881144,
+     "std": 0.002049160412198803,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.4551448066753471,
+     "std": 0.11486539470752498,
+     "top": [
+      0.0625,
+      0.015625,
+      0.921875
+     ]
+    }
+   },
+   "residual": [
+    0.4551446735858917,
+    0.46130093932151794,
+    0.08775436878204346
+   ],
+   "check": 1.0292741105533132e-06
+  },
+  "C1-trained_det_adj_into_verb_offset99": {
+   "contrast": "C1-trained",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.2227686003632876,
+     "std": 0.0915193949301179,
+     "top": [
+      0.984375,
+      0.015625,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0002779598583482955,
+     "std": 0.00029876480505140404,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.20978564148188,
+     "std": 0.08851824417284115,
+     "top": [
+      0.984375,
+      0.015625,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.20978572964668274,
+    0.14062285423278809,
+    0.018557226285338402
+   ],
+   "check": 1.8152716085850784e-06
+  },
+  "C2-trained_bare_verb_into_adj_offset0": {
+   "contrast": "C2-trained",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.03436630403397113,
+     "std": 0.030583552911497173,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0009903603399631106,
+     "std": 0.0013829810913673446,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.3670299733038497,
+     "std": 0.16307438685422132,
+     "top": [
+      0.390625,
+      0.03125,
+      0.578125
+     ]
+    }
+   },
+   "residual": [
+    0.36702993512153625,
+    0.30755969882011414,
+    0.20620405673980713
+   ],
+   "check": 9.063039682066787e-07
+  },
+  "C2-trained_bare_adj_into_verb_offset0": {
+   "contrast": "C2-trained",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.014417742457617063,
+     "std": 0.00703693985921371,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0008868731140675212,
+     "std": 0.0010323957928864605,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.014037286046971558,
+     "std": 0.0067410250957286545,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.01403728872537613,
+    0.040550798177719116,
+    0.06371927261352539
+   ],
+   "check": 2.1163774964819138e-07
+  },
+  "C2-trained_bare_verb_into_adj_offset50": {
+   "contrast": "C2-trained",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.030318077120188087,
+     "std": 0.030794328663480388,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0008663769428785376,
+     "std": 0.001411107154184538,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.35118036037948663,
+     "std": 0.17143704880984995,
+     "top": [
+      0.40625,
+      0.015625,
+      0.578125
+     ]
+    }
+   },
+   "residual": [
+    0.3511803448200226,
+    0.2947627007961273,
+    0.25854673981666565
+   ],
+   "check": 2.239176854657021e-06
+  },
+  "C2-trained_bare_adj_into_verb_offset50": {
+   "contrast": "C2-trained",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.029212516672859543,
+     "std": 0.01277533855842536,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0026807614114318003,
+     "std": 0.004416180240523931,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.028650656671833828,
+     "std": 0.012357938473852742,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.028650633990764618,
+    0.0986088216304779,
+    0.15697897970676422
+   ],
+   "check": 2.747701744951203e-07
+  },
+  "C2-trained_bare_verb_into_adj_offset99": {
+   "contrast": "C2-trained",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.021833576809067414,
+     "std": 0.026791420334799025,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.001175776119828194,
+     "std": 0.0014333240543404572,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.28709294884610304,
+     "std": 0.1766139185508153,
+     "top": [
+      0.5625,
+      0.015625,
+      0.421875
+     ]
+    }
+   },
+   "residual": [
+    0.2870928943157196,
+    0.248972550034523,
+    0.20452889800071716
+   ],
+   "check": 1.1487650333763533e-06
+  },
+  "C2-trained_bare_adj_into_verb_offset99": {
+   "contrast": "C2-trained",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.03214814962458498,
+     "std": 0.016355404528017557,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0022527607956445467,
+     "std": 0.0035156554759226814,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.031060914182513454,
+     "std": 0.015426953125915618,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.031060906127095222,
+    0.0782620906829834,
+    0.151648610830307
+   ],
+   "check": 4.1497761658210175e-07
+  },
+  "C2-trained_det_verb_into_adj_offset0": {
+   "contrast": "C2-trained",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.031217535885210854,
+     "std": 0.029694425976115085,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.000737406754604795,
+     "std": 0.001220933943681707,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.36849955924073224,
+     "std": 0.168268686235564,
+     "top": [
+      0.359375,
+      0.0,
+      0.640625
+     ]
+    }
+   },
+   "residual": [
+    0.3684994578361511,
+    0.3327956199645996,
+    0.1190536767244339
+   ],
+   "check": 7.643178059901778e-07
+  },
+  "C2-trained_det_adj_into_verb_offset0": {
+   "contrast": "C2-trained",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.006610617746998323,
+     "std": 0.003092153272524743,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0006942055660862843,
+     "std": 0.0006831726374573289,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.006586510117499254,
+     "std": 0.0030523311260745407,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.00658651115372777,
+    0.036840926855802536,
+    0.07986527681350708
+   ],
+   "check": 1.8245533536711406e-07
+  },
+  "C2-trained_det_verb_into_adj_offset50": {
+   "contrast": "C2-trained",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.021488813129017327,
+     "std": 0.02703903375215719,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0007331181407009022,
+     "std": 0.001257457187817031,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.28606082119345677,
+     "std": 0.1720822820974391,
+     "top": [
+      0.53125,
+      0.0,
+      0.46875
+     ]
+    }
+   },
+   "residual": [
+    0.2860606908798218,
+    0.2614792585372925,
+    0.1342245489358902
+   ],
+   "check": 1.833024233066638e-06
+  },
+  "C2-trained_det_adj_into_verb_offset50": {
+   "contrast": "C2-trained",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.015092085225350917,
+     "std": 0.006975785113838158,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0012750820074072682,
+     "std": 0.001703902583463289,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.014803531116075764,
+     "std": 0.0067662403913138144,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.014803523197770119,
+    0.0834130123257637,
+    0.24525697529315948
+   ],
+   "check": 2.061622290557008e-07
+  },
+  "C2-trained_det_verb_into_adj_offset99": {
+   "contrast": "C2-trained",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.023288303244666533,
+     "std": 0.02813996273833105,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -0.0007042248036941964,
+     "std": 0.0014193428460207468,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.1401536847948882,
+     "std": 0.12939686104334924,
+     "top": [
+      0.90625,
+      0.0,
+      0.09375
+     ]
+    }
+   },
+   "residual": [
+    0.140153706073761,
+    0.12865281105041504,
+    0.12271398305892944
+   ],
+   "check": 1.1844840475672136e-06
+  },
+  "C2-trained_det_adj_into_verb_offset99": {
+   "contrast": "C2-trained",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.0074496791721389895,
+     "std": 0.0030713110115677114,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 0.0005760947537215013,
+     "std": 0.0006443434765730391,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.00739270367361585,
+     "std": 0.003045818891081706,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.007392688654363155,
+    0.03327847644686699,
+    0.02231352962553501
+   ],
+   "check": 2.0652632629677287e-07
+  },
+  "C3-trained_bare_verb_into_adj_offset0": {
+   "contrast": "C3-trained",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.5433556770961245,
+     "std": 0.14072355413072532,
+     "top": [
+      0.0,
+      0.078125,
+      0.921875
+     ]
+    },
+    "k": {
+     "mean": -0.0011105866193455737,
+     "std": 0.0013777031660975254,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5473920798275325,
+     "std": 0.13998373582772475,
+     "top": [
+      0.0,
+      0.078125,
+      0.921875
+     ]
+    }
+   },
+   "residual": [
+    0.5473920106887817,
+    0.5480735301971436,
+    0.268913209438324
+   ],
+   "check": 2.851659394176309e-07
+  },
+  "C3-trained_bare_adj_into_verb_offset0": {
+   "contrast": "C3-trained",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.4319482009403933,
+     "std": 0.18729733860148967,
+     "top": [
+      0.640625,
+      0.359375,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 7.981073488854846e-05,
+     "std": 0.00016602502304840765,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.41184627201522267,
+     "std": 0.181494893485504,
+     "top": [
+      0.65625,
+      0.328125,
+      0.015625
+     ]
+    }
+   },
+   "residual": [
+    0.4118461310863495,
+    0.6235289573669434,
+    0.7708582878112793
+   ],
+   "check": 4.739290202171453e-06
+  },
+  "C3-trained_bare_verb_into_adj_offset50": {
+   "contrast": "C3-trained",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.509529300063647,
+     "std": 0.16830477885723916,
+     "top": [
+      0.03125,
+      0.0625,
+      0.90625
+     ]
+    },
+    "k": {
+     "mean": -0.0008335956657159661,
+     "std": 0.0017261070306106364,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5386779896125253,
+     "std": 0.1464001978966588,
+     "top": [
+      0.0,
+      0.046875,
+      0.953125
+     ]
+    }
+   },
+   "residual": [
+    0.5386780500411987,
+    0.5394212007522583,
+    0.2664867639541626
+   ],
+   "check": 4.013253945833739e-07
+  },
+  "C3-trained_bare_adj_into_verb_offset50": {
+   "contrast": "C3-trained",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.3125355710372866,
+     "std": 0.1558105959681257,
+     "top": [
+      0.859375,
+      0.125,
+      0.015625
+     ]
+    },
+    "k": {
+     "mean": 1.9873378147348776e-05,
+     "std": 0.00016349720030913118,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.27668350616155385,
+     "std": 0.14566308299521497,
+     "top": [
+      0.859375,
+      0.125,
+      0.015625
+     ]
+    }
+   },
+   "residual": [
+    0.27668365836143494,
+    0.4626785218715668,
+    0.6954582929611206
+   ],
+   "check": 3.4536083897140912e-06
+  },
+  "C3-trained_bare_verb_into_adj_offset99": {
+   "contrast": "C3-trained",
+   "variant": "bare",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.5318877752003708,
+     "std": 0.1394159777279282,
+     "top": [
+      0.015625,
+      0.0625,
+      0.921875
+     ]
+    },
+    "k": {
+     "mean": -0.000854922510143022,
+     "std": 0.0015072766833533202,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5375939174042549,
+     "std": 0.137314389818269,
+     "top": [
+      0.015625,
+      0.0625,
+      0.921875
+     ]
+    }
+   },
+   "residual": [
+    0.5375939011573792,
+    0.5386385321617126,
+    0.2812885344028473
+   ],
+   "check": 3.0007385898311867e-07
+  },
+  "C3-trained_bare_adj_into_verb_offset99": {
+   "contrast": "C3-trained",
+   "variant": "bare",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.16159435527327962,
+     "std": 0.10644199713343137,
+     "top": [
+      0.984375,
+      0.015625,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": 9.898768116017195e-05,
+     "std": 0.00024679465393540886,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.15064276844617705,
+     "std": 0.0979854966647169,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.15064285695552826,
+    0.2599226236343384,
+    0.6733303666114807
+   ],
+   "check": 2.686731454148994e-06
+  },
+  "C3-trained_det_verb_into_adj_offset0": {
+   "contrast": "C3-trained",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.4919248992913112,
+     "std": 0.15823473414194877,
+     "top": [
+      0.078125,
+      0.0625,
+      0.859375
+     ]
+    },
+    "k": {
+     "mean": -0.00044385352272771286,
+     "std": 0.0011734953355183881,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5416339522138582,
+     "std": 0.12844510731317488,
+     "top": [
+      0.0,
+      0.0625,
+      0.9375
+     ]
+    }
+   },
+   "residual": [
+    0.5416339635848999,
+    0.5430626273155212,
+    0.31364116072654724
+   ],
+   "check": 2.082224134225541e-07
+  },
+  "C3-trained_det_adj_into_verb_offset0": {
+   "contrast": "C3-trained",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 0,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.06564402059018369,
+     "std": 0.04781018280202194,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -4.389701575748991e-05,
+     "std": 8.612508903889661e-05,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.06434089772800002,
+     "std": 0.046705509671830646,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.06434093415737152,
+    0.13178053498268127,
+    0.5164031386375427
+   ],
+   "check": 1.4327204742037303e-06
+  },
+  "C3-trained_det_verb_into_adj_offset50": {
+   "contrast": "C3-trained",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.48865131577292686,
+     "std": 0.16772488333934912,
+     "top": [
+      0.109375,
+      0.046875,
+      0.84375
+     ]
+    },
+    "k": {
+     "mean": -0.00018214360112983992,
+     "std": 0.001437667696752583,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.541592095266363,
+     "std": 0.1354279326205591,
+     "top": [
+      0.0,
+      0.0625,
+      0.9375
+     ]
+    }
+   },
+   "residual": [
+    0.5415920615196228,
+    0.5435051321983337,
+    0.3387551009654999
+   ],
+   "check": 3.856054816009369e-07
+  },
+  "C3-trained_det_adj_into_verb_offset50": {
+   "contrast": "C3-trained",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 50,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.08626803056494753,
+     "std": 0.06636873818207523,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -4.460987305297763e-05,
+     "std": 0.00012635124318666717,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.08259562382277144,
+     "std": 0.061057574332724227,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.08259564638137817,
+    0.18231379985809326,
+    0.5980794429779053
+   ],
+   "check": 1.0573461046159416e-06
+  },
+  "C3-trained_det_verb_into_adj_offset99": {
+   "contrast": "C3-trained",
+   "variant": "det",
+   "direction": "verb_into_adj",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.5111689271546258,
+     "std": 0.11866433793745687,
+     "top": [
+      0.015625,
+      0.046875,
+      0.9375
+     ]
+    },
+    "k": {
+     "mean": -0.0001261557592063997,
+     "std": 0.0016119873369048585,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.5305115671061622,
+     "std": 0.10956655842590055,
+     "top": [
+      0.0,
+      0.046875,
+      0.953125
+     ]
+    }
+   },
+   "residual": [
+    0.5305114388465881,
+    0.5327908992767334,
+    0.36282652616500854
+   ],
+   "check": 3.761254302458994e-07
+  },
+  "C3-trained_det_adj_into_verb_offset99": {
+   "contrast": "C3-trained",
+   "variant": "det",
+   "direction": "adj_into_verb",
+   "offset": 99,
+   "n_kept": 64,
+   "kept_text": "64 of 64 pairs translated",
+   "reported": true,
+   "sets": {
+    "v": {
+     "mean": 0.06410168945867925,
+     "std": 0.044394021157396955,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "k": {
+     "mean": -7.84496776108213e-05,
+     "std": 0.00015213941773735962,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "kv": {
+     "mean": 0.06533442170419144,
+     "std": 0.043043856713808094,
+     "top": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "residual": [
+    0.06533445417881012,
+    0.15404410660266876,
+    0.4921363592147827
+   ],
+   "check": 1.3038165517786915e-06
+  }
+ }
+}

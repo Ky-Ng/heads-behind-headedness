@@ -18,6 +18,13 @@ Note: this is a cleaned up version of the code used to do the experiments using 
 | App. A Additional toy grammar details | [`src/grammar/`](src/grammar/README.md) | Where a relative clause and its relativizer go in each word order is `rules.TABLE_4`, executed by `linearise.py`; the README prints Tables 1, 3 and 4. |
 | App. B Supplemental Gemma-3-4b-it results | [`experiments/exp3migrationheadsgemma/`](experiments/exp3migrationheadsgemma/README.md) | B.1: the prompt (`config.USER_PROMPT`, `prompting.encode`). B.2: Table 5. B.3: Figs 10 and 11. |
 
+Two follow-up experiments are **not in the paper**. They use the same toy model:
+
+| Follow-up | Folder | What is there |
+|---|---|---|
+| Exp. 4: Det / Adj minimal pairs (not in the paper) | [`experiments/exp4/`](experiments/exp4/README.md) | Where the model decides which head-initial word its translation starts with, tested by swapping a determiner for an adjective: residual-stream grids, attention and path patching. |
+| Exp. 5: which clause does a verb close? (not in the paper) | [`experiments/exp5/`](experiments/exp5/README.md) | Where the model decides which clause a verb closes, tested on seeds 42 to 46 by swapping an adjective for a transitive verb earlier in the sentence: residual-stream grids, attention, path patching, and a trace of what writes the verb's key. Short version with pictures: [`SUMMARY.md`](experiments/exp5/SUMMARY.md). |
+
 An experiment folder holds a `config.py` with every constant of the experiment, one `run_<what>.py` per paper item, a `results/` folder with what the runners wrote, and a README. Logic shared by experiments is in `src/`.
 
 ## Setup
@@ -67,7 +74,7 @@ All commands are run from the repository root. In the column "Output", a folder 
 | Sec 6: "glosses parsed from the morphological analyzer" | `uv run python experiments/exp3migrationheadsgemma/run_glosses.py` (extra `japanese`) | printed, not stored | CPU, seconds |
 
 - Every command of `src/`, Exp. 1 and Exp. 2 takes `--out DIR` (default: as in the table), and those that load the toy model take `--checkpoint DIR`. The CPU commands of Exp. 3 take neither: they work on the stored results and rewrite the tracked figures, batches and tables with the same bytes.
-- The 83 minutes of `run_train.py` are the time of the research run of the paper's model on one GPU. `run_train.py --steps 20 --device cpu --workers 0 --out artifacts/smoke` is a CPU check of the same run (7 to 8 minutes: 20 steps and one evaluation).
+- The 83 minutes of `run_train.py` are the time of the research run of the paper's model on one GPU. `run_train.py --steps 20 --device cpu --workers 0 --out artifacts/smoke` is a CPU check of the same run (7 to 8 minutes: 20 steps and one evaluation). `src/training/run_seeds.py --seeds 47-56` trains more seeds of the recipe one after another, resuming interrupted runs; `experiments/exp1migrationheads/run_seed_robustness.py` repeats the patching of Fig 4 on them and on the Hub's seeds 42 to 46 along training (`experiments/exp1migrationheads/README.md`, "Seed robustness").
 - `run_patching.py` and `run_translate.py` skip every output that exists, and the repository ships all of them: without `--force` they do nothing. `--smoke 2` is the trial run to make first; it writes under `experiments/exp3migrationheadsgemma/artifacts/smoke/` and leaves `results/` alone. The GPU times are those the README of the experiment states.
 - `run_table5.py` stops when the stored verdicts do not belong to the translations on disk, which is the case after `run_translate.py --force` changed a translation (`experiments/exp3migrationheadsgemma/README.md`, "Judging").
 
@@ -117,6 +124,7 @@ uv run pytest -m "not checkpoint"    # only the tests that do not
 # Sec 3.2: retrain the paper's model, or another run of the sweep
 sbatch slurm/run_gpu.sbatch src/training/run_train.py
 sbatch slurm/run_gpu.sbatch src/training/run_train.py --mixture 00_22 --architecture gpt2-4l4h256d --seed 43
+sbatch slurm/run_gpu.sbatch src/training/run_train.py --seed 47 --resume      # continue an interrupted run
 
 # Sec 6, trial run: writes under experiments/exp3migrationheadsgemma/artifacts/smoke/, leaves results/ alone
 sbatch slurm/run_gpu.sbatch experiments/exp3migrationheadsgemma/run_patching.py --smoke 2
@@ -137,6 +145,8 @@ src/attentionvis/                      attention patterns of a head and the draw
 experiments/exp1migrationheads/        Sec 4: Fig 4, the depth budget, Table 2, Fig 6; results/
 experiments/exp2anchortokenhead/       Sec 5: Fig 7, the anchor tokens, the three interventions; results/
 experiments/exp3migrationheadsgemma/   Sec 6 and App. B: Figs 9, 10, 11, Table 5, the prompts; results/, fonts/
+experiments/exp4/                      follow-up, not in the paper: Det / Adj minimal pairs; results/
+experiments/exp5/                      follow-up, not in the paper: which clause a verb closes; SUMMARY.md, design/, page/, results/
 tests/                                 mirrors src/ and experiments/
 slurm/                                 run_gpu.sbatch, the GPU launcher, and logs/
 artifacts/                             not tracked: checkpoints/, dataset/, training/
