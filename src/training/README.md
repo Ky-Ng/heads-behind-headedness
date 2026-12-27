@@ -25,9 +25,10 @@ paper's checkpoint (see `src/residualpatching/model.py` for where it is looked f
 | `model.py` | The architecture (`Architecture`, `ARCHITECTURES`), the Hugging Face configuration, seeded construction of a model, the tokenizer and the checkpoint folder. |
 | `optim.py` | AdamW and the learning-rate schedule (warm-up, plateau, linear decay). |
 | `evaluation.py` | Teacher-forced exact match on the frozen evaluation sets at the offsets 0, 50, 99; result rows per frame, their pooling over frames and their means; the text of `exact_match.md`; CSV reading and writing. |
-| `train.py` | The training loop of one run (`train`, `training_step`), the run folder and `run_config.json`, optional Weights & Biases logging. |
+| `train.py` | The training loop of one run (`train`, `training_step`), the run folder and `run_config.json`, the resumable state (`save_resume_state`, `load_resume_state`), optional Weights & Biases logging. |
 | `sweep.py` | The sweep: a run's last evaluation as rows, scores per run and split, the three tables, the text of `sweep.md` and the rows of `per_run.csv`. |
-| `run_train.py` | Command line: train one run (mixture, architecture, seed). |
+| `run_train.py` | Command line: train one run (mixture, architecture, seed); `--resume` continues an interrupted one. |
+| `run_seeds.py` | Command line: train several seeds one after another, skipping finished runs and resuming interrupted ones. |
 | `run_evaluate.py` | Command line: evaluate a checkpoint; writes `results/evaluation/`. |
 | `run_results.py` | Command line: the tables of the sweep from the stored metrics (or, with `--runs`, from training runs); writes `results/sweep/sweep.md` and `per_run.csv`. |
 | `results/evaluation/exact_match.md` | Exact match of the paper's checkpoint per evaluation set and offset, computed here. |
@@ -41,6 +42,8 @@ paper's checkpoint (see `src/residualpatching/model.py` for where it is looked f
 uv run python src/training/run_train.py                    # train the paper's model (GPU, about 83 minutes)
 uv run python src/training/run_train.py --mixture 00_22 --architecture gpt2-4l4h256d --seed 43    # another run of the sweep
 uv run python src/training/run_train.py --steps 20 --device cpu --workers 0 --out artifacts/smoke  # CPU check, 7 to 8 minutes
+uv run python src/training/run_train.py --seed 47 --resume                                  # continue an interrupted run of seed 47
+caffeinate -i uv run python src/training/run_seeds.py --seeds 47-56 --device mps            # ten more seeds, one after another, on Apple silicon
 uv run python src/training/run_evaluate.py                 # evaluate the paper's checkpoint (CPU, 5 to 10 minutes)
 uv run python src/training/run_results.py                  # the tables of the sweep from the stored metrics (CPU, seconds)
 uv run python src/training/run_results.py --runs artifacts/training --out artifacts/training_sweep    # the same tables for runs you trained
@@ -62,13 +65,14 @@ made with this package.
 `run_train.py` options: `--mixture` (one of `00_22`, `00_11_22`, `00_02_12_22`, `00_02_12_21_22`,
 `00_02_12_20_21_22`; default the paper's), `--architecture` (`gpt2-4l2h256d`, default, or
 `gpt2-4l4h256d`), `--seed` (default 42), `--steps` (default 75000), `--out` (default
-`artifacts/training`), `--device`, `--workers` (loader processes, default 4; the batches do not depend
-on it), `--wandb`. A run writes
+`artifacts/training`), `--device` (`cuda`, `cpu` or `mps`; default `cuda` when available, else `cpu`),
+`--workers` (loader processes, default 4; the batches do not depend on it), `--wandb`, `--resume`. A run writes
 
 ```
 artifacts/training/<mixture name>/<architecture>-s<seed>/run_config.json
 artifacts/training/<mixture name>/<architecture>-s<seed>/metrics.csv
 artifacts/training/<mixture name>/<architecture>-s<seed>/checkpoints/step<NNNNNN>/
+artifacts/training/<mixture name>/<architecture>-s<seed>/resume.pt         (while the run is unfinished)
 ```
 
 `artifacts/` is not tracked by git. A full run keeps 15 checkpoints of 13 MB each (every 5,000 steps;
@@ -76,6 +80,25 @@ the last is `step075000`) and a `metrics.csv` of 5 MB (30 evaluations). `--steps
 after `N` steps: its batches and learning rates are those of the first `N` steps of the full run, and
 step `N` is evaluated and saved. On a CPU with 2 threads one step takes 4 to 5 seconds and one evaluation 5
 to 10 minutes, depending on what else runs on the node.
+
+**Resuming.** Every 500 steps (`config.RESUME_EVERY`) and at every checkpoint the run writes `resume.pt`:
+the weights, the optimiser state, the schedule, the step and the elapsed time. `--resume` continues from it:
+the steps after the saved one are trained, the evaluations after it in `metrics.csv` are replaced, and the
+file is removed when the run finishes. The batches need no saving, since the batch of a step is a function
+of the step number, and the model has no dropout. On a CPU a run interrupted after step 3 and resumed gives
+the weights of the uninterrupted run to 1e-6 (`tests/training/test_train.py`); the research trainer saved the
+same state every 500 steps. Without `--resume` a run starts over and removes a stale `resume.pt`.
+
+**Several seeds.** `run_seeds.py --seeds 47-56` trains the seeds one at a time (numbers and ranges), each with
+`--resume`, and skips a run whose last checkpoint and last evaluation exist, so the command can be repeated after
+an interruption and does what is left. Its other options are those of `run_train.py`. Seeds 42 to 46 are the
+paper's sweep, whose runs are on the Hub (`residualpatching.model.HUB_REPO`, every checkpoint of every run).
+
+**Apple silicon.** `--device mps` runs on the GPU of a Mac. On an M2 (8 cores, 16 GB) one step takes about 1.2 s
+and one evaluation about 220 s, so a full run takes about 27 hours; memory-bound elementwise work, not the
+matmuls, sets the pace. The CPU of the same machine takes 1.8 s per step. The loss on MPS is computed with a
+masked sum instead of boolean indexing (`objective.masked_mean`), which on that device synchronises; the two
+differ in the last bits of a float32 sum. On a CPU or a CUDA device nothing changes.
 
 Weights & Biases logging is off unless `--wandb` is given, and the package is only imported then
 (`uv sync --extra wandb`). It logs, at every evaluation, the mean training loss since the previous one

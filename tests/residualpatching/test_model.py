@@ -12,8 +12,8 @@ from grammar.vocab import VOCAB
 from residualpatching import model
 from residualpatching.counterfactuals import pairs_for_frame
 from residualpatching.model import (
-    HUB_REPO, HUB_SUBFOLDER, LOCAL_CHECKPOINT, MAX_LOGIT_GAP, PROBE, checkpoint_dir, hf_logits, load_bridge, load_hf,
-    logit_gap, position_ids, word_level_tokenizer,
+    HUB_REPO, HUB_SUBFOLDER, LOCAL_CHECKPOINT, MAX_LOGIT_GAP, PROBE, checkpoint_dir, hf_logits, hub_checkpoint, load_bridge,
+    load_hf, logit_gap, position_ids, word_level_tokenizer,
 )
 from residualpatching.patch import pair_fields
 
@@ -55,6 +55,20 @@ def test_hub_fallback_asks_for_the_checkpoint_folder_only(tmp_path, monkeypatch)
     monkeypatch.setattr("huggingface_hub.snapshot_download", fake_download)
     assert checkpoint_dir() == tmp_path / "snapshot" / HUB_SUBFOLDER
     assert calls == [(HUB_REPO, [f"{HUB_SUBFOLDER}/*"])]
+
+
+def test_hub_checkpoint_asks_for_one_run_and_step(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_download(repo_id, allow_patterns):
+        calls.append((repo_id, allow_patterns))
+        return str(tmp_path)
+
+    monkeypatch.setattr("huggingface_hub.snapshot_download", fake_download)
+    assert hub_checkpoint(43, 5_000) == tmp_path / "gpt2-4l2h256d-s43" / "checkpoints" / "step005000"
+    assert hub_checkpoint(46, architecture="gpt2-4l4h256d") == tmp_path / "gpt2-4l4h256d-s46" / "checkpoints" / "step075000"
+    assert calls == [(HUB_REPO, ["gpt2-4l2h256d-s43/checkpoints/step005000/*"]), (HUB_REPO, ["gpt2-4l4h256d-s46/checkpoints/step075000/*"])]
+    assert hub_checkpoint(42) == tmp_path / HUB_SUBFOLDER                  # the paper's checkpoint is the same folder
 
 
 def test_tokenizer_is_the_vocabulary():

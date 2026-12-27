@@ -78,6 +78,11 @@ CHECKPOINT_EVERY: int = 5_000
 EVAL_BATCH_SIZE: int = 1_024
 """Sequences per forward pass of an evaluation."""
 
+RESUME_EVERY: int = 500
+"""Steps between two saves of the resumable state of a run (weights, optimiser, schedule, step, elapsed time); the
+value of the research code. The state is also saved at every checkpoint. It changes nothing in the run: a resumed
+run continues from the saved weights and optimiser state and regenerates its batches from the step number."""
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Seeds and the sweep (Sec 3.2: "For each training mixture, we train 5 seeds")
 # ---------------------------------------------------------------------------------------------------------------------

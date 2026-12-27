@@ -22,7 +22,7 @@ def test_documented_command_runs_as_a_script(run_script: Callable) -> None:
     # the launcher takes the script and its arguments and runs them with `uv run --no-sync python`
     assert command in done.stdout and "    sbatch slurm/run_gpu.sbatch src/training/run_train.py\n" in done.stdout
     assert "sbatch slurm/run_gpu.sbatch uv" not in done.stdout
-    for option in ("--mixture", "--architecture", "--seed", "--steps", "--out", "--device", "--workers", "--wandb"):
+    for option in ("--mixture", "--architecture", "--seed", "--steps", "--out", "--device", "--workers", "--wandb", "--resume"):
         assert option in done.stdout
 
 
@@ -30,13 +30,13 @@ def test_defaults_are_the_paper_model(monkeypatch: pytest.MonkeyPatch, tmp_path:
     calls = []
     monkeypatch.setattr(run_train, "train", lambda *args: calls.append(args) or tmp_path)
     main([])
-    (mixture, architecture, seed, out, steps, device, workers, use_wandb), = calls
+    (mixture, architecture, seed, out, steps, device, workers, use_wandb, resume), = calls
     assert mixture == frozenset({(0, 0), (0, 2), (1, 2), (2, 1), (2, 2)})
-    assert (architecture.name, seed, steps, device, workers, use_wandb) == ("gpt2-4l2h256d", 42, 75_000, None, 4, False)
+    assert (architecture.name, seed, steps, device, workers, use_wandb, resume) == ("gpt2-4l2h256d", 42, 75_000, None, 4, False, False)
     assert out == Path(__file__).resolve().parents[2] / "artifacts" / "training"
     assert capsys.readouterr().out.strip() == str(tmp_path)
-    main(["--mixture", "00_22", "--architecture", "gpt2-4l4h256d", "--seed", "46", "--wandb"])
-    assert (calls[1][0], calls[1][1].name, calls[1][2], calls[1][7]) == (frozenset({(0, 0), (2, 2)}), "gpt2-4l4h256d", 46, True)
+    main(["--mixture", "00_22", "--architecture", "gpt2-4l4h256d", "--seed", "46", "--wandb", "--resume"])
+    assert (calls[1][0], calls[1][1].name, calls[1][2], calls[1][7], calls[1][8]) == (frozenset({(0, 0), (2, 2)}), "gpt2-4l4h256d", 46, True, True)
 
 
 @pytest.mark.parametrize("arguments", [["--mixture", "00_11"], ["--architecture", "gpt2-2l2h256d"]])

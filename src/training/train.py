@@ -9,13 +9,16 @@ A run does, in this order, what the research code did for the runs of the paper:
    ``GRAD_CLIP``, update, advance the schedule (:func:`training_step`);
 4. every ``EVAL_EVERY`` steps and after the last step: teacher-forced exact match on the frozen evaluation
    sets at the offsets 0, 50 and 99 (``evaluation.py``), appended to ``metrics.csv``;
-5. every ``CHECKPOINT_EVERY`` steps, at ``DECAY_START_STEP`` and after the last step: a checkpoint.
+5. every ``CHECKPOINT_EVERY`` steps, at ``DECAY_START_STEP`` and after the last step: a checkpoint;
+6. every ``RESUME_EVERY`` steps and at every checkpoint: the resumable state (:func:`save_resume_state`), from
+   which ``train(..., resume=True)`` continues an interrupted run (:func:`load_resume_state`).
 
 Files of a run, under ``<out>/<mixture name>/<architecture>-s<seed>/``::
 
     run_config.json               what was run: mixture, architecture, seed, every constant, library versions
     metrics.csv                   step, subset, frame_id, offset, n, exact_match, token_accuracy; one block per evaluation
     checkpoints/step<NNNNNN>/     config.json, generation_config.json, model.safetensors, tokenizer.json, tokenizer_config.json
+    resume.pt                     the resumable state of the last saved step; removed when the run finishes
 
 The paper's model is the run (paper's mixture, ``gpt2-4l2h256d``, seed 42), checkpoint ``step075000``.
 """
@@ -39,13 +42,13 @@ from grammar.datasets import EVAL_OFFSETS, MAX_SEQUENCE_LENGTH, N_POSITIONS, SEE
 from training.batches import batch_loader
 from training.config import (
     ADAM_BETAS, BATCH_SIZE, CHECKPOINT_EVERY, DECAY_START_STEP, DROPOUT, EVAL_EVERY, GRAD_CLIP, LEARNING_RATE,
-    PAPER_SEED, TIE_EMBEDDINGS, TOTAL_STEPS, WARMUP_STEPS, WEIGHT_DECAY,
+    PAPER_SEED, RESUME_EVERY, TIE_EMBEDDINGS, TOTAL_STEPS, WARMUP_STEPS, WEIGHT_DECAY,
 )
 from training.evaluation import (
-    RESULT_COLUMNS, encode_evaluation_sets, evaluate, exact_match, mean_over_offsets, result_rows, write_rows,
+    RESULT_COLUMNS, encode_evaluation_sets, evaluate, exact_match, mean_over_offsets, read_rows, result_rows, write_rows,
 )
 from training.model import PAPER_ARCHITECTURE, Architecture, build_model, save_checkpoint
-from training.objective import training_loss, word_masks
+from training.objective import masked_mean, training_loss, word_masks
 from training.optim import build_optimizer, build_scheduler
 
 METRICS_COLUMNS: tuple[str, ...] = ("step", *RESULT_COLUMNS)
@@ -58,6 +61,9 @@ DEFAULT_OUT: Path = Path(__file__).resolve().parents[2] / "artifacts" / "trainin
 WANDB_PROJECT: str = "heads-behind-headedness"
 """Prefix of the Weights & Biases project of a run; the mixture name is appended, so the runs of one training
 mixture share a project. Used only when logging is asked for."""
+
+RESUME_FILE: str = "resume.pt"
+"""Name of the resumable state inside a run folder."""
 
 
 def run_name(architecture: Architecture = PAPER_ARCHITECTURE, seed: int = PAPER_SEED) -> str:
@@ -168,6 +174,92 @@ def progress_line(step: int, log: Mapping[str, float]) -> str:
     return f"step {step:>7d}  t={log['time/seconds']:>7.0f}s  lr={log['train/lr']:.2e}  {losses}  |  {accuracies}"
 
 
+def save_resume_state(
+    path: Path, model: GPT2LMHeadModel, optimizer: torch.optim.Optimizer, scheduler: torch.optim.lr_scheduler.LRScheduler,
+    step: int, elapsed: float,
+) -> Path:
+    """Write what a run needs to continue from after ``step`` updates, replacing the previous state atomically.
+
+    The batches are not saved: the batch of a step is a function of the step number (``batches.py``), and the model
+    has no dropout, so nothing else is random after the initial weights.
+
+    Parameters
+    ----------
+    path : Path
+        The file; written next to it first and renamed, so that an interruption leaves the previous state intact.
+    model : GPT2LMHeadModel
+    optimizer : torch.optim.Optimizer
+    scheduler : torch.optim.lr_scheduler.LRScheduler
+    step : int
+        Optimiser steps taken.
+    elapsed : float
+        Training seconds so far, so that ``time/seconds`` of a resumed run counts from the start of the run.
+
+    Returns
+    -------
+    Path
+        ``path``.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> model = build_model(Architecture(1, 1, 8, 16), seed=0)
+    >>> optimizer = build_optimizer(model)
+    >>> with tempfile.TemporaryDirectory() as tmp:
+    ...     path = save_resume_state(Path(tmp) / RESUME_FILE, model, optimizer, build_scheduler(optimizer), 7, 12.5)
+    ...     state = torch.load(path, weights_only=True)
+    ...     sorted(state), state["step"], state["elapsed"]
+    (['elapsed', 'model', 'optimizer', 'scheduler', 'step'], 7, 12.5)
+    """
+    state = {"step": step, "elapsed": elapsed, "model": model.state_dict(), "optimizer": optimizer.state_dict(),
+             "scheduler": scheduler.state_dict()}
+    partial = path.with_name(path.name + ".tmp")
+    torch.save(state, partial)
+    partial.replace(path)
+    return path
+
+
+def load_resume_state(
+    path: Path, model: GPT2LMHeadModel, optimizer: torch.optim.Optimizer, scheduler: torch.optim.lr_scheduler.LRScheduler,
+) -> tuple[int, float]:
+    """Load a state written by :func:`save_resume_state` into the model, the optimiser and the scheduler.
+
+    Parameters
+    ----------
+    path : Path
+    model : GPT2LMHeadModel
+        On the device the run continues on; the state is moved there.
+    optimizer : torch.optim.Optimizer
+    scheduler : torch.optim.lr_scheduler.LRScheduler
+
+    Returns
+    -------
+    tuple[int, float]
+        The steps taken and the seconds elapsed when the state was saved.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> model = build_model(Architecture(1, 1, 8, 16), seed=0)
+    >>> optimizer = build_optimizer(model)
+    >>> scheduler = build_scheduler(optimizer)
+    >>> with tempfile.TemporaryDirectory() as tmp:
+    ...     path = save_resume_state(Path(tmp) / RESUME_FILE, model, optimizer, scheduler, 7, 12.5)
+    ...     other = build_model(Architecture(1, 1, 8, 16), seed=1)
+    ...     other_optimizer = build_optimizer(other)
+    ...     load_resume_state(path, other, other_optimizer, build_scheduler(other_optimizer))
+    (7, 12.5)
+    >>> bool((other.lm_head.weight == model.lm_head.weight).all())
+    True
+    """
+    device = next(model.parameters()).device
+    state = torch.load(path, map_location=device, weights_only=True)
+    model.load_state_dict(state["model"])
+    optimizer.load_state_dict(state["optimizer"])
+    scheduler.load_state_dict(state["scheduler"])
+    return int(state["step"]), float(state["elapsed"])
+
+
 def training_step(
     model: GPT2LMHeadModel, optimizer: torch.optim.Optimizer, scheduler: torch.optim.lr_scheduler.LRScheduler,
     ids: Int[Tensor, "batch sequence"], offsets: Int[Tensor, "batch"],
@@ -210,8 +302,8 @@ def training_step(
     scheduler.step()
     with torch.no_grad():
         head_initial, head_final = (mask[:, 1:] for mask in word_masks(ids))
-        return {"loss": loss.item(), "loss_head_initial": per_token[head_initial].mean().item(),
-                "loss_head_final": per_token[head_final].mean().item()}
+        return {"loss": loss.item(), "loss_head_initial": masked_mean(per_token, head_initial).item(),
+                "loss_head_final": masked_mean(per_token, head_final).item()}
 
 
 def train(
@@ -223,6 +315,7 @@ def train(
     device: str | None = None,
     workers: int = 4,
     use_wandb: bool = False,
+    resume: bool = False,
 ) -> Path:
     """Train one run and write its checkpoints, ``metrics.csv`` and ``run_config.json``.
 
@@ -246,6 +339,11 @@ def train(
         Loader processes generating batches ahead of the optimiser (speed only).
     use_wandb : bool
         Log every evaluation to Weights & Biases. The package is imported only when this is set.
+    resume : bool
+        Continue the run from the ``resume.pt`` in its folder when there is one (:func:`load_resume_state`): the
+        steps after the saved one are trained, and the evaluations of ``metrics.csv`` after it are replaced. A
+        state at or beyond ``steps`` leaves the folder as it is. Without a state, or without this flag, the run
+        starts from the initial weights and a stale state is removed.
 
     Returns
     -------
@@ -279,6 +377,19 @@ def train(
     optimizer = build_optimizer(model)
     scheduler = build_scheduler(optimizer)
 
+    first, elapsed, resume_path = 1, 0.0, run_dir / RESUME_FILE
+    if resume and resume_path.is_file():
+        done, elapsed = load_resume_state(resume_path, model, optimizer, scheduler)
+        if done >= steps:
+            return run_dir
+        first = done + 1
+        kept = [row for row in read_rows(run_dir / "metrics.csv") if int(row["step"]) <= done] if (run_dir / "metrics.csv").is_file() else []
+        if kept:
+            write_rows(run_dir / "metrics.csv", kept, METRICS_COLUMNS)
+        print(f"resuming {config['run']} after step {done}", flush=True)
+    elif resume_path.exists():
+        resume_path.unlink()
+
     logger = None
     if use_wandb:
         import wandb
@@ -288,10 +399,10 @@ def train(
 
     window: dict[str, float] = defaultdict(float)
     window_steps = 0
-    evaluated = False
-    start = time.time()
+    evaluated = first > 1 and (run_dir / "metrics.csv").is_file()
+    start = time.time() - elapsed
     model.train()
-    for batch in batch_loader(steps, mixture, workers):
+    for batch in batch_loader(steps, mixture, workers, first):
         step = batch.step
         for key, value in training_step(model, optimizer, scheduler, batch.ids.to(device), batch.offsets.to(device)).items():
             window[f"train/{key}"] += value
@@ -313,9 +424,14 @@ def train(
                 logger.log(log, step=step)
             print(progress_line(step, log), flush=True)
 
-        if step % CHECKPOINT_EVERY == 0 or last or step == DECAY_START_STEP:
+        checkpoint = step % CHECKPOINT_EVERY == 0 or last or step == DECAY_START_STEP
+        if checkpoint:
             save_checkpoint(model, run_dir / "checkpoints" / f"step{step:06d}")
+        if (checkpoint or step % RESUME_EVERY == 0) and not last:
+            save_resume_state(resume_path, model, optimizer, scheduler, step, time.time() - start)
 
+    if resume_path.exists():
+        resume_path.unlink()
     if logger is not None:
         logger.finish()
     return run_dir

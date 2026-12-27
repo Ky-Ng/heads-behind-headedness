@@ -82,7 +82,15 @@ def test_batch_depends_on_the_mixture_and_not_on_anything_else() -> None:
 
 def test_stream_yields_steps_in_order() -> None:
     assert [batch.step for batch in StepStream(4, batch_size=2)] == [1, 2, 3, 4]
+    assert [batch.step for batch in StepStream(4, batch_size=2, first=3)] == [3, 4]
     assert PREFETCH_BATCHES == 4
+
+
+@pytest.mark.parametrize("workers", [0, 2])
+def test_loader_can_start_at_a_later_step(workers: int) -> None:
+    got = list(batch_loader(6, workers=workers, first=4))
+    assert [batch.step for batch in got] == [4, 5, 6]
+    assert all(torch.equal(batch.ids, training_batch(batch.step).ids) for batch in got)
 
 
 @pytest.mark.parametrize("workers", [0, 2])

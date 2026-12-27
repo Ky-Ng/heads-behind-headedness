@@ -17,7 +17,10 @@ from training.batches import training_batch
 from training.evaluation import EvaluationData, read_rows
 from training.model import PAPER_ARCHITECTURE, Architecture, build_model
 from training.optim import build_optimizer, build_scheduler, learning_rate
-from training.train import DEFAULT_OUT, METRICS_COLUMNS, progress_line, run_config, run_name, train, training_step
+from training.train import (
+    DEFAULT_OUT, METRICS_COLUMNS, RESUME_FILE, load_resume_state, progress_line, run_config, run_name, save_resume_state, train,
+    training_step,
+)
 
 # Loss of the first five optimiser steps of the paper's run (4 layers, 2 heads, seed 42, batch 256) computed on a CPU
 # by the research code's own functions (`forward_losses`, `weighted_loss`, clip, AdamW, scheduler) in its order.
@@ -33,6 +36,7 @@ def short_run(monkeypatch: pytest.MonkeyPatch, small_evaluation: EvaluationData)
     monkeypatch.setattr(train_module, "EVAL_EVERY", 2)
     monkeypatch.setattr(train_module, "CHECKPOINT_EVERY", 4)
     monkeypatch.setattr(train_module, "DECAY_START_STEP", 3)
+    monkeypatch.setattr(train_module, "RESUME_EVERY", 2)
     monkeypatch.setattr(train_module, "encode_evaluation_sets", lambda mixture: small_evaluation)
 
 
@@ -182,3 +186,58 @@ def test_wandb_logging_when_asked_for(tmp_path: Path, tiny: Architecture, short_
     assert {"time/seconds", "train/lr", "train/loss", "train/loss_head_initial", "train/loss_head_final",
             "eval/dev/exact_match", "eval/subj1_obj0_report/exact_match", "eval/subj1_obj0_report/exact_match@99"} <= set(values)
     assert values["train/lr"] == learning_rate(5)
+
+
+def test_resume_state_round_trips(tmp_path: Path, tiny: Architecture) -> None:
+    model = build_model(tiny, seed=1).train()
+    optimizer, batch = build_optimizer(model), training_batch(1, batch_size=8)
+    scheduler = build_scheduler(optimizer)
+    for step in (1, 2):
+        training_step(model, optimizer, scheduler, batch.ids, batch.offsets)
+    path = save_resume_state(tmp_path / RESUME_FILE, model, optimizer, scheduler, 2, 3.5)
+    assert path == tmp_path / RESUME_FILE and sorted(p.name for p in tmp_path.iterdir()) == [RESUME_FILE]   # no .tmp left behind
+    other = build_model(tiny, seed=2).train()
+    other_optimizer = build_optimizer(other)
+    other_scheduler = build_scheduler(other_optimizer)
+    assert load_resume_state(path, other, other_optimizer, other_scheduler) == (2, 3.5)
+    assert all(torch.equal(a, b) for a, b in zip(model.state_dict().values(), other.state_dict().values()))
+    assert other_scheduler.last_epoch == 2 and other_optimizer.param_groups[0]["lr"] == learning_rate(2)
+    # the two continue identically
+    next_batch = training_batch(3, batch_size=8)
+    assert training_step(model, optimizer, scheduler, next_batch.ids, next_batch.offsets)["loss"] == \
+        training_step(other, other_optimizer, other_scheduler, next_batch.ids, next_batch.offsets)["loss"]
+
+
+def test_resumed_run_equals_the_uninterrupted_run(tmp_path: Path, tiny: Architecture, short_run: None) -> None:
+    """Steps 1..3 (state saved at 2, checkpoint at 3), then resume to 5: same weights and metrics as one run of 5."""
+    whole = train(architecture=tiny, seed=1, out_dir=tmp_path / "whole", steps=5, device="cpu", workers=0)
+    part = train(architecture=tiny, seed=1, out_dir=tmp_path / "part", steps=3, device="cpu", workers=0)
+    assert not (part / RESUME_FILE).exists()                                                  # a finished run leaves no state
+    # the state of step 2 is what an interruption during step 3 would leave; re-create it
+    model, optimizer = build_model(tiny, seed=1).train(), None
+    optimizer = build_optimizer(model)
+    scheduler = build_scheduler(optimizer)
+    for step in (1, 2):
+        batch = training_batch(step)
+        training_step(model, optimizer, scheduler, batch.ids, batch.offsets)
+    save_resume_state(part / RESUME_FILE, model, optimizer, scheduler, 2, 1.0)
+    resumed = train(architecture=tiny, seed=1, out_dir=tmp_path / "part", steps=5, device="cpu", workers=0, resume=True)
+    assert resumed == part and not (part / RESUME_FILE).exists()
+    for step in (3, 4, 5):
+        a, b = weights(whole, step), weights(resumed, step)
+        assert all(torch.allclose(a[key], b[key], atol=1e-6) for key in a), step
+    assert sorted({int(row["step"]) for row in read_rows(resumed / "metrics.csv")}) == [2, 4, 5]
+    assert len(read_rows(resumed / "metrics.csv")) == len(read_rows(whole / "metrics.csv"))         # step 2 kept once, 3 (the old last) dropped
+
+
+def test_resume_flag_without_a_state_starts_over_and_a_state_beyond_steps_does_nothing(tmp_path: Path, tiny: Architecture, short_run: None) -> None:
+    first = train(architecture=tiny, seed=1, out_dir=tmp_path, steps=5, device="cpu", workers=0, resume=True)
+    assert sorted(path.name for path in first.iterdir()) == ["checkpoints", "metrics.csv", "run_config.json"]
+    model = build_model(tiny, seed=1)
+    optimizer = build_optimizer(model)
+    save_resume_state(first / RESUME_FILE, model, optimizer, build_scheduler(optimizer), 5, 1.0)
+    before = (first / "metrics.csv").read_bytes()
+    assert train(architecture=tiny, seed=1, out_dir=tmp_path, steps=4, device="cpu", workers=0, resume=True) == first
+    assert (first / "metrics.csv").read_bytes() == before and (first / RESUME_FILE).is_file()
+    train(architecture=tiny, seed=1, out_dir=tmp_path, steps=2, device="cpu", workers=0)         # no resume: the stale state goes
+    assert not (first / RESUME_FILE).exists()

@@ -162,12 +162,22 @@ def masked_mean(per_token: Float[Tensor, "batch position"], mask: Bool[Tensor, "
     -------
     Float[Tensor, ""]
 
+    Notes
+    -----
+    On a CPU or a CUDA device the masked values are gathered with boolean indexing and summed, as in the
+    research code, so that the loss is bit-identical to it. On Apple's MPS device boolean indexing runs
+    ``nonzero``, which synchronises and takes about half a second per call on this batch size; there the
+    values outside the mask are zeroed and the whole tensor is summed instead. The two differ only in the
+    order of a float32 summation, i.e. in the last bits of the loss.
+
     Examples
     --------
     >>> per_token = torch.tensor([[1.0, 2.0, 4.0], [3.0, 8.0, 8.0]])
     >>> masked_mean(per_token, torch.tensor([[True, False, True], [True, False, False]])).item()
     2.6666667461395264
     """
+    if per_token.device.type == "mps":
+        return torch.where(mask, per_token, torch.zeros((), dtype=per_token.dtype, device=per_token.device)).sum() / mask.sum()
     return per_token[mask].sum() / mask.sum()
 
 

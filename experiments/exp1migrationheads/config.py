@@ -235,3 +235,18 @@ FOLDER: Path = Path(__file__).resolve().parent
 
 RESULTS: Path = FOLDER / "results"
 """Tracked outputs of the four runners: figures as PDF and PNG, tables, and the numbers behind them."""
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Seed robustness of Fig 4: the same residual-stream patching on other seeds and on checkpoints along training
+# ---------------------------------------------------------------------------------------------------------------------
+
+ROBUSTNESS_STEPS: tuple[int, ...] = tuple(range(5_000, 75_001, 5_000))
+"""Optimiser steps of the checkpoints a training run saves (``training.config.CHECKPOINT_EVERY``, up to
+``TOTAL_STEPS``): the points along training at which the seed-robustness analysis patches each seed."""
+
+ROBUSTNESS_HUB_SEEDS: tuple[int, ...] = (42, 43, 44, 45, 46)
+"""Seeds of the paper's sweep whose runs are on the Hugging Face Hub (``residualpatching.model.hub_checkpoint``); the
+default seeds of ``run_seed_robustness.py``. Seed 42 at step 75,000 is the paper's model."""
+
+ROBUSTNESS_OUT: Path = FOLDER.parents[1] / "artifacts" / "seed_robustness"
+"""Default output folder of the seed-robustness analysis, under the repository's untracked ``artifacts/``."""

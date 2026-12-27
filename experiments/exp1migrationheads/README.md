@@ -15,6 +15,7 @@ All commands are run from the repository root.
 | Table 2 and the numbers of Sec 4.2, "Results" | `uv run python experiments/exp1migrationheads/run_table2_head_patching.py` | `table2_head_patching.tex`, `table2_head_patching.md`, `table2_positions.csv` | 3 min |
 | Fig 6 | `uv run python experiments/exp1migrationheads/run_fig6_head_patching.py` | `fig6_head_patching.{pdf,png}`, `fig6_values.csv` | 15 s |
 | Fig 3, Fig 5 | none: schematics, no code | The sentence pair of Fig 3 is `config.FIG4_EXAMPLES["F002"]` | |
+| Not in the paper: Fig 4 on the other seeds and along training | `uv run python experiments/exp1migrationheads/run_seed_robustness.py` | `artifacts/seed_robustness/` (not tracked): `grids/`, `cells/`, `quoted_cells.csv`, `summary.md`, `quoted_by_step.{png,pdf}` | 10 s per checkpoint |
 
 The times are wall-clock times on two CPU threads (`OMP_NUM_THREADS=2`) of a shared node, the start of Python and the loading of the model (about 10 seconds) included. No GPU is used. Every runner takes `--checkpoint DIR` (default: the paper's checkpoint as `src/residualpatching/model.py` finds it) and `--out DIR` (default: `results/`).
 
@@ -76,6 +77,22 @@ The depth budget over the twelve frames (`results/depth_budget.md`). LogitDif wh
 
 The per-position rows equal the summary the research code wrote for this run (same predicted word, source, migration site, release site and stored-copy verdict in all 171 rows).
 
+### Seed robustness (not in the paper)
+
+`run_seed_robustness.py` repeats the patching of Fig 4 on other checkpoints: by default the five seeds of the paper's
+sweep from the Hugging Face Hub (`residualpatching.model.hub_checkpoint`; seed 42 at step 75,000 is the paper's model),
+each at every checkpoint saved along training (steps 5,000 to 75,000 in steps of 5,000, `config.ROBUSTNESS_STEPS`);
+`--runs artifacts/training` adds seeds trained with `src/training/run_seeds.py`. For each checkpoint it keeps the cells
+the captions quote, the prediction position and the source position at the quoted layer, and stores the full LogitDif
+grids of F002 and F006. A weaker seed mistranslates some sentences; where Fig 4 stops (`fig4.patch_frame`), this
+analysis drops the pairs whose original or counterfactual is mistranslated from the statistics
+(`residualpatching.metrics.sentence_correct`, as the head patching of Sec 4.2 does) and records the number kept with
+every cell. The summary (`summary.md`) gives the cells per seed at the last step, their mean and standard deviation
+over seeds at every step, and the kept pairs; `quoted_by_step.png` plots the quoted cell of every seed along training.
+On the paper's checkpoint all 32 pairs are kept and the cells are those of `results/fig4_values.md`
+(`tests/experiments/exp1migrationheads/test_seed_robustness.py`). Output goes under `artifacts/` and is not tracked;
+a checkpoint analysed once is not patched again.
+
 ## Sec 4.2: Migration Heads as ensembles (single heads)
 
 ### Setup
@@ -118,6 +135,8 @@ Fig 6 (`results/fig6_head_patching.png`, values in `results/fig6_values.csv`): a
 | `run_depth_budget.py` | Writes `depth_budget.md`, `depth_budget_positions.csv`. |
 | `run_table2_head_patching.py` | Writes `table2_head_patching.tex`, `table2_head_patching.md`, `table2_positions.csv`. |
 | `run_fig6_head_patching.py` | Writes Fig 6 and `fig6_values.csv`. |
+| `seed_robustness.py` | Fig 4 on other seeds and along training: checkpoints from the Hub or from training runs, patching that drops mistranslated pairs (`patch_frame_tolerant`), the quoted cells (`quoted_cell`), per-checkpoint storage (`analyse_checkpoint`), the summary page and the figure. |
+| `run_seed_robustness.py` | Writes `artifacts/seed_robustness/` (not tracked): the grids and cells per checkpoint, `quoted_cells.csv`, `summary.md`, `quoted_by_step.{png,pdf}`. |
 | `results/` | The outputs of the four runners, tracked (next section). |
 
 The patching, the sampling of pairs, LogitDif and the heat map are in `src/residualpatching/` (`patch.py`, `heads.py`, `counterfactuals.py`, `metrics.py`, `heatmap.py`); the frames and the lexicon are in `src/grammar/`.

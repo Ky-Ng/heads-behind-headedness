@@ -31,8 +31,9 @@ if TYPE_CHECKING:  # imported inside the functions: importing transformer_lens t
     from transformers import GPT2LMHeadModel, PreTrainedTokenizerFast
 
 HUB_REPO: str = "kylelovesllms/translation-syntax-rc_ladder_who_00_22_21_12_02-75000"
-"""Hugging Face Hub repository of the training runs of the paper's experiment, one folder per run (seed).
-:func:`checkpoint_dir` downloads from it only when the checkpoint is not on disk."""
+"""Hugging Face Hub repository of the training runs of the paper's experiment, one folder per run (architecture and
+seed), each with a checkpoint every 5,000 steps. :func:`checkpoint_dir` downloads the paper's checkpoint from it
+only when it is not on disk; :func:`hub_checkpoint` fetches the others."""
 
 HUB_SUBFOLDER: str = "gpt2-4l2h256d-s42/checkpoints/step075000"
 """Folder of the paper's checkpoint inside :data:`HUB_REPO`: the run with 4 layers, 2 heads, hidden size 256 and
@@ -90,6 +91,36 @@ def checkpoint_dir(checkpoint: Path | None = None) -> Path:
     from huggingface_hub import snapshot_download
 
     return Path(snapshot_download(HUB_REPO, allow_patterns=[f"{HUB_SUBFOLDER}/*"])) / HUB_SUBFOLDER
+
+
+def hub_checkpoint(seed: int, step: int = 75_000, architecture: str = "gpt2-4l2h256d") -> Path:
+    """The folder of another checkpoint of the paper's training experiment, downloaded from the Hub when needed.
+
+    The Hub repository holds every run of the paper's mixture (seeds 42 to 46, both architectures) with a checkpoint
+    every 5,000 steps. This is how the seed-robustness analysis reaches the runs the paper did not analyse.
+
+    Parameters
+    ----------
+    seed : int
+    step : int
+        Optimiser step of the checkpoint; a multiple of 5,000 up to 75,000.
+    architecture : str
+        ``gpt2-4l2h256d`` (the paper's) or ``gpt2-4l4h256d``.
+
+    Returns
+    -------
+    Path
+        A folder with ``config.json`` and ``model.safetensors``, inside the Hugging Face cache.
+
+    Examples
+    --------
+    >>> hub_checkpoint(43, 5_000).parts[-3:]  # doctest: +SKIP
+    ('gpt2-4l2h256d-s43', 'checkpoints', 'step005000')
+    """
+    from huggingface_hub import snapshot_download
+
+    subfolder = f"{architecture}-s{seed}/checkpoints/step{step:06d}"
+    return Path(snapshot_download(HUB_REPO, allow_patterns=[f"{subfolder}/*"])) / subfolder
 
 
 def load_hf(checkpoint: Path | None = None, device: str = "cpu", attn_implementation: str | None = None) -> GPT2LMHeadModel:
