@@ -25,6 +25,7 @@ from torch import Tensor
 
 from grammar.vocab import VOCAB, sequence
 from residualpatching.counterfactuals import CounterfactualPair
+from residualpatching.model import position_ids
 from residualpatching.sites import predicted_parts_of_speech, prediction_positions, residual_sites, source_positions
 
 if TYPE_CHECKING:  # imported lazily elsewhere: importing transformer_lens takes several seconds
@@ -109,13 +110,19 @@ class ResidualPatchResult(PatchResult):
     sites: tuple[str, ...]
 
 
-def pair_fields(pairs: Sequence[CounterfactualPair]) -> dict[str, Any]:
+def pair_fields(pairs: Sequence[CounterfactualPair], same_layout: bool = True) -> dict[str, Any]:
     """The fields of a :class:`PatchResult` that describe the pairs of a frame.
 
     Parameters
     ----------
     pairs : Sequence[CounterfactualPair]
-        Pairs of one frame and one skeleton, hence of one sequence layout.
+        Pairs of one frame and one skeleton, hence of one sequence layout; or, with ``same_layout=False``, pairs
+        whose originals share one layout and whose counterfactuals share another of the same length (the minimal
+        pairs of ``counterfactuals.minimal_pairs_for_frame``).
+    same_layout : bool
+        Whether every sentence of every pair must have the layout of the first original. When False the
+        prediction positions, source positions and parts of speech are those of the originals; the source
+        positions of the counterfactuals differ, which is the point of such pairs.
 
     Returns
     -------
@@ -126,7 +133,8 @@ def pair_fields(pairs: Sequence[CounterfactualPair]) -> dict[str, Any]:
     Raises
     ------
     ValueError
-        When the pairs do not share one layout.
+        When the pairs do not share one layout; with ``same_layout=False``, when the originals do not, the
+        counterfactuals do not, or the two sides differ in length.
 
     Examples
     --------
@@ -138,11 +146,26 @@ def pair_fields(pairs: Sequence[CounterfactualPair]) -> dict[str, Any]:
     ((2, 12), (6, 7, 8, 9, 10), (1, 2, 4, 5, 3))
     >>> described["parts_of_speech"]
     ('determiner', 'noun', 'determiner', 'noun', 'verb')
+
+    Minimal pairs: the originals start their head-final side at position 1, the counterfactuals at position 5.
+
+    >>> from residualpatching.counterfactuals import minimal_pairs_for_frame
+    >>> pairs = minimal_pairs_for_frame("F007", "det_to_adj", 2)
+    >>> pair_fields(pairs)
+    Traceback (most recent call last):
+    ...
+    ValueError: pairs of F007 with different sequence layouts
+    >>> described = pair_fields(pairs, same_layout=False)
+    >>> described["prediction_positions"][0], described["source_positions"][0], pairs[0].counterfactual.source[0] + 1
+    (10, 1, 5)
     """
     first = pairs[0].original
+    first_counterfactual = first if same_layout else pairs[0].counterfactual
+    if len(first_counterfactual.head_initial) != len(first.head_initial):
+        raise ValueError(f"pairs of {pairs[0].frame_id} with sentences of different lengths")
     for pair in pairs:
-        if any(sentence.head_final_tokens != first.head_final_tokens or sentence.source != first.source
-               for sentence in (pair.original, pair.counterfactual)):
+        if any(sentence.head_final_tokens != reference.head_final_tokens or sentence.source != reference.source
+               for sentence, reference in ((pair.original, first), (pair.counterfactual, first_counterfactual))):
             raise ValueError(f"pairs of {pairs[0].frame_id} with different sequence layouts")
     tokens_original = tuple(tuple(sequence(p.original.head_initial, p.original.head_final)) for p in pairs)
     counterfactuals = (sequence(p.counterfactual.head_initial, p.counterfactual.head_final) for p in pairs)
@@ -159,7 +182,7 @@ def pair_fields(pairs: Sequence[CounterfactualPair]) -> dict[str, Any]:
 
 @torch.no_grad()
 def run_patched(bridge: TransformerBridge, ids: Int[Tensor, "batch seq"], site: str, positions: Int[Tensor, " batch"],
-                activations: Float[Tensor, "batch d_model"]) -> Float[Tensor, "batch seq vocab"]:
+                activations: Float[Tensor, "batch d_model"], offset: int = 0) -> Float[Tensor, "batch seq vocab"]:
     """Run sequences with one residual-stream activation each replaced.
 
     Parameters
@@ -173,6 +196,8 @@ def run_patched(bridge: TransformerBridge, ids: Int[Tensor, "batch seq"], site: 
         The patched position of each sequence.
     activations : Float[Tensor, "batch d_model"]
         ``activations[b]`` replaces the residual stream of sequence ``b`` at ``(site, positions[b])``.
+    offset : int
+        Position offset of the run (``model.position_ids``); the activations must come from a run at the same offset.
 
     Returns
     -------
@@ -199,11 +224,12 @@ def run_patched(bridge: TransformerBridge, ids: Int[Tensor, "batch seq"], site: 
         stream[rows, positions, :] = activations.to(stream.dtype)
         return stream
 
-    return bridge.run_with_hooks(ids, fwd_hooks=[(site, overwrite)])
+    return bridge.run_with_hooks(ids, fwd_hooks=[(site, overwrite)], **position_ids(ids, offset))
 
 
 @torch.no_grad()
-def patch_grid(bridge: TransformerBridge, pairs: Sequence[CounterfactualPair]) -> ResidualPatchResult:
+def patch_grid(bridge: TransformerBridge, pairs: Sequence[CounterfactualPair], offset: int = 0,
+               same_layout: bool = True) -> ResidualPatchResult:
     """Patch every residual-stream site at every position, for all pairs of a frame (the experiment of Sec 4.1).
 
     Parameters
@@ -211,7 +237,12 @@ def patch_grid(bridge: TransformerBridge, pairs: Sequence[CounterfactualPair]) -
     bridge : TransformerBridge
         From ``model.load_bridge``.
     pairs : Sequence[CounterfactualPair]
-        Pairs of one frame and one skeleton (``counterfactuals.pairs_for_frame``).
+        Pairs of one frame and one skeleton (``counterfactuals.pairs_for_frame``), or minimal pairs
+        (``counterfactuals.minimal_pairs_for_frame``) with ``same_layout=False``.
+    offset : int
+        Position offset of every run (``model.position_ids``). The paper's grids are at 0.
+    same_layout : bool
+        Passed to :func:`pair_fields`.
 
     Returns
     -------
@@ -227,15 +258,16 @@ def patch_grid(bridge: TransformerBridge, pairs: Sequence[CounterfactualPair]) -
     ((32, 5, 16, 7, 271), (8, 9, 10, 11, 12, 13, 14))
     """
     device = next(bridge.parameters()).device
-    stimuli = pair_fields(pairs)
+    stimuli = pair_fields(pairs, same_layout)
     ids_original = torch.tensor(stimuli["ids_original"], device=device)
     ids_counterfactual = torch.tensor(stimuli["ids_counterfactual"], device=device)
     n_pairs, seq_len = ids_original.shape
     predictions = torch.tensor(stimuli["prediction_positions"], device=device)
     sites = residual_sites(bridge.cfg.n_layers)
 
-    original_logits = bridge(ids_original)
-    counterfactual_logits, cache = bridge.run_with_cache(ids_counterfactual, names_filter=lambda name: name in sites)
+    original_logits = bridge(ids_original, **position_ids(ids_original, offset))
+    counterfactual_logits, cache = bridge.run_with_cache(ids_counterfactual, names_filter=lambda name: name in sites,
+                                                         **position_ids(ids_counterfactual, offset))
     logits = np.full((n_pairs, len(sites), seq_len, len(predictions), original_logits.shape[-1]), np.nan, dtype=np.float32)
     pair_index = torch.arange(n_pairs, device=device).repeat_interleave(seq_len)  # one patched run per (pair, position)
     position_index = torch.arange(seq_len, device=device).repeat(n_pairs)
@@ -243,7 +275,7 @@ def patch_grid(bridge: TransformerBridge, pairs: Sequence[CounterfactualPair]) -
         activations = cache[site]
         for start in range(0, n_pairs * seq_len, BATCH_SIZE):
             i, q = pair_index[start:start + BATCH_SIZE], position_index[start:start + BATCH_SIZE]
-            patched = run_patched(bridge, ids_original[i], site, q, activations[i, q])
+            patched = run_patched(bridge, ids_original[i], site, q, activations[i, q], offset)
             logits[i.cpu().numpy(), s, q.cpu().numpy()] = patched[:, predictions, :].float().cpu().numpy()
     for k, p in enumerate(stimuli["prediction_positions"]):  # a patch after the prediction position cannot reach it
         logits[:, :, p + 1:, k, :] = np.nan

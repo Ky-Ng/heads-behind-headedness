@@ -1,0 +1,183 @@
+/* Experiment 4: heat maps with short descriptions. Roles, not raw hex, in the
+   body; the values follow the reference palette (light / dark) and swap in
+   one place. The figures are pre-rendered PNGs on a white plate in both modes. */
+
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-2: #666666;
+  --rule: #e7e7e7;
+  --border: rgba(11, 11, 11, 0.10);
+  --accent: #257de0;
+  --plate: #ffffff;
+  --serif: Charter, "Iowan Old Style", "Source Serif Pro", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, Menlo, "SF Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --rule: #303030;
+    --border: rgba(255, 255, 255, 0.10);
+    --accent: #338ced;
+    --plate: #ffffff;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface: #191919;
+  --ink: #efefef;
+  --ink-2: #9c9c9c;
+  --rule: #303030;
+  --border: rgba(255, 255, 255, 0.10);
+  --accent: #338ced;
+  --plate: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Top table of contents, sticky. */
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--page);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+.toc-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.toc a { color: var(--ink-2); }
+.toc a:hover { color: var(--ink); text-decoration: none; }
+.theme {
+  margin-left: auto;
+  display: flex;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px;
+}
+.theme button {
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.theme button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--border); }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin: 64px 0 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 40px 0 6px;
+}
+.kicker {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+}
+p { margin: 0 0 14px; max-width: 72ch; }
+p.kicker { max-width: none; }
+.headline {
+  font-size: 1.08rem;
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+  margin: 18px 0 0;
+}
+
+/* Figures: full column width, a white plate, a link to the full-size file. */
+figure {
+  margin: 22px 0 28px;
+}
+figure a {
+  display: block;
+  background: var(--plate);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+}
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+figure.square a {
+  max-width: 720px;
+}
+figcaption {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin-top: 8px;
+}
+figcaption b { color: var(--ink); font-weight: 600; }
+
+.note {
+  font-size: 15.5px;
+  color: var(--ink-2);
+}

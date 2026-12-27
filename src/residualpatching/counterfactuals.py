@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 
 from grammar.frames import frame
-from grammar.lexicalise import Lexicalisation, NounSlot, Rates, VerbSlot, lexicalise
+from grammar.lexicalise import Lexicalisation, NounSlot, Rates, VerbSlot, lexicalise, noun_form
 from grammar.lexicon import ADJECTIVES, ADVERBS, DETERMINERS, NOUNS, RELATIVIZERS, VERBS
 from grammar.linearise import SentencePair, realise
 from grammar.structure import Clause
@@ -76,6 +76,9 @@ class CounterfactualPair:
     frame_id: str
     original: SentencePair
     counterfactual: SentencePair
+    scored_word: int = 0
+    """Index of the head-final word the pair is scored at: 0 (the word after ``<sep>``) unless the pair was built
+    around a later DP (:func:`minimal_pair` with a noun path other than the subject)."""
 
 
 def repeats_open_class(lex: Lexicalisation) -> bool:
@@ -315,3 +318,321 @@ def pairs_for_frame(frame_id: str, skeleton: str, n: int) -> list[Counterfactual
     clause = frame(frame_id).clause
     return [lexical_counterfactual(frame_id, clause, random.Random(f"patching:{frame_id}:{i}"), SKELETONS[skeleton])
             for i in range(n)]
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Minimal pairs on the matrix subject's determiner (Experiment 4)
+# ---------------------------------------------------------------------------------------------------------------------
+
+SUBJECT_PATH: str = "S.subj"
+"""Path of the matrix subject in a lexicalisation."""
+
+OBJECT_PATH: str = "S.obj"
+"""Path of the matrix object."""
+
+NOUN_PATHS: tuple[str, ...] = (SUBJECT_PATH, OBJECT_PATH)
+"""The DPs a minimal pair can be built around."""
+"""Noun path of the matrix subject, the noun whose determiner the minimal pairs change."""
+
+DIRECTIONS: tuple[str, ...] = ("det_to_adj", "adj_to_det")
+"""The two directions of a minimal pair. ``det_to_adj``: the original has a determiner on the matrix subject and the
+counterfactual an adjective instead; ``adj_to_det``: the reverse. Both sentences have the same length."""
+
+
+def with_noun(lex: Lexicalisation, path: str, det: str | None, adj: str | None) -> Lexicalisation:
+    """A copy of a lexicalisation with one noun's determiner and adjective replaced.
+
+    Parameters
+    ----------
+    lex : Lexicalisation
+    path : str
+        A key of ``lex.nouns``, e.g. :data:`SUBJECT_PATH` or :data:`OBJECT_PATH`.
+    det, adj : str or None
+        The new determiner and adjective; ``None`` leaves the slot empty.
+
+    Returns
+    -------
+    Lexicalisation
+        Number, relativizer and every other slot are those of ``lex``.
+
+    Examples
+    --------
+    >>> from grammar.structure import parse_skeleton
+    >>> lex = lexicalise(parse_skeleton("N V N"), random.Random(0), SKELETONS["det"])
+    >>> with_noun(lex, OBJECT_PATH, None, "nice").nouns[OBJECT_PATH]
+    NounSlot(lemma='zebra', number='sg', det=None, adj='nice', rel=None)
+    """
+    noun = lex.nouns[path]
+    nouns = {**lex.nouns, path: NounSlot(noun.lemma, noun.number, det, adj, noun.rel)}
+    return Lexicalisation(nouns, lex.verbs)
+
+
+def with_subject(lex: Lexicalisation, det: str | None, adj: str | None) -> Lexicalisation:
+    """A copy of a lexicalisation with the matrix subject's determiner and adjective replaced (:func:`with_noun`).
+
+    Parameters
+    ----------
+    lex : Lexicalisation
+    det, adj : str or None
+        The new determiner and adjective of :data:`SUBJECT_PATH`; ``None`` leaves the slot empty.
+
+    Returns
+    -------
+    Lexicalisation
+        Number, relativizer and every other slot are those of ``lex``.
+
+    Examples
+    --------
+    >>> from grammar.structure import parse_skeleton
+    >>> tree = parse_skeleton("N V N")
+    >>> lex = lexicalise(tree, random.Random(0), SKELETONS["det"])
+    >>> lex.nouns["S.subj"], with_subject(lex, None, "nice").nouns["S.subj"]
+    (NounSlot(lemma='newt', number='sg', det='this', adj=None, rel=None), NounSlot(lemma='newt', number='sg', det=None, adj='nice', rel=None))
+    """
+    return with_noun(lex, SUBJECT_PATH, det, adj)
+
+
+def with_rc_adverb(lex: Lexicalisation, adv: str, path: str = SUBJECT_PATH) -> Lexicalisation:
+    """A copy of a lexicalisation with an adverb on the verb of one DP's relative clause (the subject's by default).
+
+    Parameters
+    ----------
+    lex : Lexicalisation
+        Its verbs must hold exactly one clause path that starts with ``"S.subj.rc"`` and has no further relative
+        clause in it, i.e. the subject's own relative clause (``S.subj.rc_sgap`` or ``S.subj.rc_ogap``).
+    adv : str
+
+    Returns
+    -------
+    Lexicalisation
+
+    Examples
+    --------
+    >>> from grammar.structure import parse_skeleton
+    >>> tree = parse_skeleton("N [_ V N] V N")
+    >>> lex = lexicalise(tree, random.Random(0), SKELETONS["det"])
+    >>> realise(tree, with_rc_adverb(lex, "gently")).head_initial
+    ('this', 'newt', 'who', 'pushes', 'gently', 'the', 'goat', 'mocks', 'every', 'iguana')
+    """
+    clause, = [p for p in lex.verbs if p.startswith(f"{path}.rc") and p.count(".rc") == path.count(".rc") + 1]
+    verb = lex.verbs[clause]
+    return Lexicalisation(lex.nouns, {**lex.verbs, clause: VerbSlot(verb.lemma, adv, verb.controller)})
+
+
+def word_source(sentence: SentencePair, word: int) -> int:
+    """The head-initial position (``<bos>`` is 0) a head-final word is a copy of.
+
+    Parameters
+    ----------
+    sentence : SentencePair
+    word : int
+        Index into ``sentence.head_final``.
+
+    Returns
+    -------
+    int
+        ``1 + sentence.source[word]``.
+
+    Examples
+    --------
+    >>> from grammar.structure import parse_skeleton
+    >>> tree = parse_skeleton("N V N [_ V N]")
+    >>> sentence = realise(tree, lexicalise(tree, random.Random(0), SKELETONS["det"]))
+    >>> sentence.head_initial, sentence.head_final
+    (('this', 'newt', 'mocks', 'this', 'zebra', 'which', 'questions', 'this', 'elephant'), ('this', 'newt', 'this', 'this', 'elephant', 'questions', 'which', 'zebra', 'mocks'))
+    >>> [word_source(sentence, word) for word in (0, 2, 3)]
+    [1, 4, 8]
+    """
+    return 1 + sentence.source[word]
+
+
+def dp_first_word(sentence: SentencePair, lex: Lexicalisation, path: str) -> int:
+    """Index of the first head-final word of one DP: where that DP's translation starts.
+
+    The head-final side keeps the order of the DPs (subject, then object, then the verb), and every word of a DP's
+    translation comes from its own head-initial span, so the DP's translation starts at the first head-final word
+    whose source is at or after the DP's first head-initial word (its determiner, adjective or noun).
+
+    Parameters
+    ----------
+    sentence : SentencePair
+        Realised from ``lex``.
+    lex : Lexicalisation
+        Its nouns must not repeat (:func:`repeats_open_class`), so the DP's noun is found by its form.
+    path : str
+        A key of ``lex.nouns``.
+
+    Returns
+    -------
+    int
+        0 for the matrix subject.
+
+    Examples
+    --------
+    >>> from grammar.structure import parse_skeleton
+    >>> tree = parse_skeleton("N V N [_ V N]")
+    >>> lex = lexicalise(tree, random.Random(0), SKELETONS["det"]); sentence = realise(tree, lex)
+    >>> dp_first_word(sentence, lex, SUBJECT_PATH), dp_first_word(sentence, lex, OBJECT_PATH)
+    (0, 2)
+    >>> adjective = with_noun(lex, OBJECT_PATH, None, "nice")
+    >>> dp_first_word(realise(tree, adjective), adjective, OBJECT_PATH)
+    2
+    """
+    noun = lex.nouns[path]
+    start = sentence.head_initial.index(noun_form(noun.lemma, noun.number)) - (noun.det is not None) - (noun.adj is not None)
+    return min(word for word, source in enumerate(sentence.source) if source >= start)
+
+
+def first_word_source(sentence: SentencePair) -> int:
+    """The head-initial position (``<bos>`` at 0) of the word the head-final side starts with.
+
+    Parameters
+    ----------
+    sentence : SentencePair
+
+    Returns
+    -------
+    int
+        ``1 + sentence.source[0]``: the source position of the first prediction position, ``<sep>``.
+
+    Examples
+    --------
+    With a determiner on the subject the head-final side starts with it; with an adjective instead, the adjective
+    moves behind the relativizer and the head-final side starts with the relative clause's object determiner.
+
+    >>> from grammar.structure import parse_skeleton
+    >>> tree = parse_skeleton("N [_ V N] V N")
+    >>> lex = lexicalise(tree, random.Random(0), SKELETONS["det"])
+    >>> realise(tree, lex).head_initial
+    ('this', 'newt', 'who', 'pushes', 'the', 'goat', 'mocks', 'every', 'iguana')
+    >>> first_word_source(realise(tree, lex)), first_word_source(realise(tree, with_subject(lex, None, "nice")))
+    (1, 5)
+    """
+    return word_source(sentence, 0)
+
+
+def minimal_pair(frame_id: str, clause: Clause, direction: str, rng: random.Random, rc_adverb: bool = False,
+                 noun_path: str = SUBJECT_PATH) -> CounterfactualPair:
+    """Draw one minimal pair: two sentences that differ only in one DP's determiner versus adjective.
+
+    Repeats: draw a sentence under the ``det`` skeleton (every noun singular with a determiner, no adjective, no
+    adverb); start over if an open-class word repeats in it (:func:`repeats_open_class`); with ``rc_adverb``, draw
+    an adverb (``rng.choice``) for the verb of the DP's relative clause; draw an adjective (``rng.choice``)
+    for the DP; start over if the DP's determiner equals the word the adjective sentence's translation of the DP
+    starts with (then the two gold tokens at the scored position would be the same word and LogitDif undefined).
+    The determiner sentence and the adjective sentence are then the original and the counterfactual in the order
+    the direction says. The pair is scored at the first head-final word of the DP (``scored_word``): 0 for the
+    subject; for the object, the word after the subject's translation.
+
+    Parameters
+    ----------
+    frame_id : str
+        Recorded in the pair.
+    clause : Clause
+        The frame's clause tree; its matrix subject must carry a relative clause for the two sentences to start
+        their head-final sides with different words (not checked: the constraint below rejects the pair otherwise).
+    direction : str
+        One of :data:`DIRECTIONS`.
+    rng : random.Random
+    rc_adverb : bool
+        Put an adverb on the verb of the DP's relative clause (the F007 variant of Experiment 4, which moves
+        the target one position to the right).
+    noun_path : str
+        The DP, one of :data:`NOUN_PATHS`; it must carry a relative clause.
+
+    Returns
+    -------
+    CounterfactualPair
+        Original and counterfactual have the same words at every head-initial position but the DP's first.
+
+    Raises
+    ------
+    ValueError
+        For an unknown direction.
+    RuntimeError
+        When :data:`MAX_TRIES` attempts gave no pair.
+
+    Examples
+    --------
+    >>> from grammar.structure import parse_skeleton
+    >>> pair = minimal_pair("F007", parse_skeleton("N [_ V N] V N"), "det_to_adj", random.Random(0))
+    >>> pair.original.strings()
+    ('this newt who pushes the goat mocks every iguana', 'this the goat pushes who newt every iguana mocks')
+    >>> pair.counterfactual.strings()
+    ('eager newt who pushes the goat mocks every iguana', 'the goat pushes who eager newt every iguana mocks')
+    >>> reverse = minimal_pair("F007", parse_skeleton("N [_ V N] V N"), "adj_to_det", random.Random(0))
+    >>> reverse.original == pair.counterfactual and reverse.counterfactual == pair.original
+    True
+    >>> adverb = minimal_pair("F007", parse_skeleton("N [_ V N] V N"), "det_to_adj", random.Random(0), rc_adverb=True)
+    >>> adverb.counterfactual.strings()
+    ('jolly newt who pushes eagerly the goat mocks every iguana', 'the goat eagerly pushes who jolly newt every iguana mocks')
+
+    Around the matrix object of a (0,1) frame the pair is scored at head-final word 2, the first word of the
+    object's translation:
+
+    >>> obj = minimal_pair("F010", parse_skeleton("N V N [_ V N]"), "det_to_adj", random.Random(0), noun_path=OBJECT_PATH)
+    >>> obj.original.strings()
+    ('this pig sees this tiger which admires the dog', 'this pig this the dog admires which tiger sees')
+    >>> obj.counterfactual.strings(), obj.scored_word
+    (('this pig sees big tiger which admires the dog', 'this pig the dog admires which big tiger sees'), 2)
+    """
+    if direction not in DIRECTIONS:
+        raise ValueError(f"unknown direction {direction!r}; one of {DIRECTIONS}")
+    for _ in range(MAX_TRIES):
+        drawn = lexicalise(clause, rng, SKELETONS["det"])
+        if repeats_open_class(drawn):
+            continue
+        if rc_adverb:
+            drawn = with_rc_adverb(drawn, rng.choice(list(ADVERBS)), noun_path)
+        with_det = realise(clause, drawn)
+        with_adj = realise(clause, with_noun(drawn, noun_path, None, rng.choice(list(ADJECTIVES))))
+        word = dp_first_word(with_det, drawn, noun_path)
+        source, target = word_source(with_det, word), word_source(with_adj, word)
+        if with_det.head_initial[source - 1] == with_det.head_initial[target - 1]:
+            continue
+        original, counterfactual = (with_det, with_adj) if direction == "det_to_adj" else (with_adj, with_det)
+        assert len(original.head_initial) == len(counterfactual.head_initial), (original, counterfactual)
+        differing = [p for p, (a, b) in enumerate(zip(original.head_initial, counterfactual.head_initial), start=1) if a != b]
+        assert differing == [source], (differing, source, original, counterfactual)
+        return CounterfactualPair(frame_id, original, counterfactual, word)
+    raise RuntimeError(f"no minimal pair for {frame_id} ({direction}) in {MAX_TRIES} tries")
+
+
+def minimal_pairs_for_frame(frame_id: str, direction: str, n: int, rc_adverb: bool = False,
+                            noun_path: str = SUBJECT_PATH) -> list[CounterfactualPair]:
+    """The first ``n`` minimal pairs of a frame in one direction.
+
+    Parameters
+    ----------
+    frame_id : str
+        A frame of ``grammar.frames`` whose DP at ``noun_path`` carries a relative clause, e.g. ``"F007"`` for the
+        subject, ``"F010"`` for the object.
+    direction : str
+        One of :data:`DIRECTIONS`.
+    n : int
+    rc_adverb, noun_path : bool, str
+        See :func:`minimal_pair`.
+
+    Returns
+    -------
+    list[CounterfactualPair]
+        Pair ``i`` is drawn from ``random.Random(f"minimal:{frame_id}:{i}")`` (``f"minimal:{frame_id}:adv:{i}"``
+        with ``rc_adverb``; ``f"minimal:{frame_id}:{noun_path}:{i}"`` / ``...:{noun_path}:adv:{i}`` for a DP other
+        than the subject), the same stream for both directions, so the two directions hold the same sentence pairs
+        with the roles exchanged. All originals share one layout and all counterfactuals another; every sentence has
+        the same length.
+
+    Examples
+    --------
+    >>> pairs = minimal_pairs_for_frame("F007", "det_to_adj", 32)
+    >>> " ".join(pairs[0].original.head_initial), " ".join(pairs[0].counterfactual.head_initial)
+    ('this wombat who chases every mole bites the rabbit', 'wild wombat who chases every mole bites the rabbit')
+    >>> {first_word_source(pair.original) for pair in pairs}, {first_word_source(pair.counterfactual) for pair in pairs}
+    ({1}, {5})
+    >>> objects = minimal_pairs_for_frame("F010", "det_to_adj", 32, noun_path=OBJECT_PATH)
+    >>> {p.scored_word for p in objects}, {word_source(p.original, 2) for p in objects}, {word_source(p.counterfactual, 2) for p in objects}
+    ({2}, {4}, {8})
+    """
+    clause = frame(frame_id).clause
+    stream = f"minimal:{frame_id}" + ("" if noun_path == SUBJECT_PATH else f":{noun_path}") + (":adv" if rc_adverb else "")
+    return [minimal_pair(frame_id, clause, direction, random.Random(f"{stream}:{i}"), rc_adverb, noun_path) for i in range(n)]

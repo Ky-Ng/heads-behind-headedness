@@ -84,7 +84,7 @@ def cell_text(value: float) -> str:
 
 def draw_heatmap(values: Float[np.ndarray, "site patched"], spread: Float[np.ndarray, "site patched"],
                  original: Sequence[str], counterfactual: Sequence[str], path: Path, row_labels: Sequence[str],
-                 title: str | None = None) -> Path:
+                 title: str | None = None, column_indices: Sequence[int] | None = None) -> Path:
     """Draw one residual-stream patching heat map and save it as PNG and PDF.
 
     Parameters
@@ -109,6 +109,8 @@ def draw_heatmap(values: Float[np.ndarray, "site patched"], spread: Float[np.nda
         One label per row of ``values``, bottom to top (``residualpatching.hf_patch.site_names``).
     title : str, optional
         Printed above the heat map.
+    column_indices : sequence of int, optional
+        The number printed over each column. Default: 1, 2, ... (the head-initial positions when ``<bos>`` is left out).
 
     Returns
     -------
@@ -177,7 +179,7 @@ def draw_heatmap(values: Float[np.ndarray, "site patched"], spread: Float[np.nda
     ax.set_xlim(-0.5, n_columns - 0.5)
     ax.set_xticks([-0.5, *range(n_columns)])  # the tick on the left edge names the two token lines
     ax.set_xticklabels([" \nOriginal\nCounterfactual"]
-                       + [f"{index}\n{o}\n{c}" for index, (o, c) in enumerate(zip(original, counterfactual), start=1)],
+                       + [f"{index}\n{o}\n{c}" for index, (o, c) in zip(column_indices if column_indices is not None else range(1, n_columns + 1), zip(original, counterfactual))],
                        fontsize=7)
     ax.get_xticklabels()[0].set_ha("right")
     ax.set_yticks(range(n_sites))

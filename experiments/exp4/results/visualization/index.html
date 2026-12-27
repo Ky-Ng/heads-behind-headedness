@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Experiment 4: Det / Adj minimal pairs — heat maps</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Theme toggle only: honours a stored choice before first paint.
+  (function () { var t = localStorage.getItem("exp4-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; })();
+</script>
+</head>
+<body>
+
+<nav class="toc" aria-label="Contents">
+  <div class="toc-inner">
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#grids">Residual-stream grids</a></li>
+      <li><a href="#paths">Path patching</a></li>
+      <li><a href="#recursion">Into L2H1 at 8</a></li>
+      <li><a href="#seeds">Other seeds</a></li>
+      <li><a href="#howto">How to read</a></li>
+    </ol>
+    <div class="theme" role="group" aria-label="Colour scheme">
+      <button type="button" data-set-theme="system" aria-pressed="true">System</button>
+      <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<header id="overview">
+  <p class="kicker">Heads behind headedness · Experiment 4 · seed 42, step 75,000 · not in the paper</p>
+  <h1>Det / Adj minimal pairs: where the model decides where its translation starts</h1>
+  <p>The trained toy model (GPT-2 architecture, 4 layers, 2 heads) has to decide which head-initial word its translation starts with: in <code>N [_ V N] V N</code> the head-final side starts with the subject's determiner when there is one and with the relative clause's object determiner when the subject carries an adjective instead, so the first prediction position, <code>&lt;sep&gt;</code>, must point at position 1 or at position 5. Reading <b>(A)</b>: <code>&lt;sep&gt;</code> reads the category of position 1 itself and assembles the pointer, so only position 1 and <code>&lt;sep&gt;</code> carry the fact. Reading <b>(B)</b>: layers 0–1 write the fact into other head-initial positions (the noun, the relativizer, the relative clause's determiner) and <code>&lt;sep&gt;</code> reads it from there, so positions other than 1 and <code>&lt;sep&gt;</code> carry it too.</p>
+  <p class="headline">The five subject constructions are (A); the object construction F010obj is (B) in <code>det_to_adj</code> on seed 42; path patching puts the fact on the key of layer 3 head 0 at the swapped position.</p>
+</header>
+
+<h2 id="grids">Residual-stream grids</h2>
+<p>For every pair, head-initial position and site (the embedding output and the output of each layer), the counterfactual run's residual stream is written into the original run and the logits at the scored query are read. Each cell is the mean normalized LogitDif over the kept pairs at offset 0; 32 pairs per construction, both directions of the minimal pair.</p>
+
+<h3 id="F007">F007 — <code>N [_ V N] V N</code></h3>
+<p>Source position 1, target position 5 (the relative clause's object determiner), <code>&lt;sep&gt;</code> at 10; 32/32 pairs kept. Verdict (A) in both directions: position 1 carries through layer 2 and <code>&lt;sep&gt;</code> at layer 3, and the largest cell outside that set is position 5 at layer 2 in <code>det_to_adj</code>, 0.038.</p>
+<figure>
+  <a href="../F007_det_to_adj_offset0.png"><img src="../F007_det_to_adj_offset0.png" alt="F007 det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F007, det_to_adj, offset 0.</b> Position 1 holds 0.995 through layer 2 and <code>&lt;sep&gt;</code> 1.000 at layer 3; position 5 stays at 0.038.</figcaption>
+</figure>
+<figure>
+  <a href="../F007_adj_to_det_offset0.png"><img src="../F007_adj_to_det_offset0.png" alt="F007 adj_to_det offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F007, adj_to_det, offset 0.</b> Position 1 decays along layers (0.958, 0.770, 0.618); position 5 stays at 0.002 to 0.005.</figcaption>
+</figure>
+
+<h3 id="F007adv">F007adv — <code>N [_ V N] V N</code> with an adverb after the relative clause's verb</h3>
+<p>The adverb is position 5, which moves the target to position 6; <code>&lt;sep&gt;</code> is 11; 32/32 pairs kept. Verdict (A) in both directions: the adverb carries nothing, and the largest cell outside the trivial set is position 6 at layer 0 in <code>det_to_adj</code>, 0.032.</p>
+<figure>
+  <a href="../F007adv_det_to_adj_offset0.png"><img src="../F007adv_det_to_adj_offset0.png" alt="F007adv det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F007adv, det_to_adj, offset 0.</b> Position 1 holds 0.995 through layer 2; position 6 is 0.032 at layer 0 and 0.030 at layer 2; the adverb at 5 is empty.</figcaption>
+</figure>
+<figure>
+  <a href="../F007adv_adj_to_det_offset0.png"><img src="../F007adv_adj_to_det_offset0.png" alt="F007adv adj_to_det offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F007adv, adj_to_det, offset 0.</b> Position 1 decays (0.960, 0.767, 0.613); nothing else above 0.004.</figcaption>
+</figure>
+
+<h3 id="F006">F006 — <code>N [_ V] V N</code></h3>
+<p>Source position 1, target position 4 (the relative clause's verb, not a determiner), <code>&lt;sep&gt;</code> at 8; 32/32 pairs kept. Verdict (A) in both directions, but here <code>&lt;sep&gt;</code> carries the fact from layer 1 on in <code>det_to_adj</code> (0.847, 0.869) and is partial in <code>adj_to_det</code> (0.333, 0.363), while the target and the matrix object's determiner at 6 carry nothing (at most 0.017 in absolute value).</p>
+<figure>
+  <a href="../F006_det_to_adj_offset0.png"><img src="../F006_det_to_adj_offset0.png" alt="F006 det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F006, det_to_adj, offset 0.</b> Look at <code>&lt;sep&gt;</code> at layers 1 and 2 (0.847, 0.869) and position 1 falling to 0.563 at layer 2; position 4 is empty.</figcaption>
+</figure>
+<figure>
+  <a href="../F006_adj_to_det_offset0.png"><img src="../F006_adj_to_det_offset0.png" alt="F006 adj_to_det offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F006, adj_to_det, offset 0.</b> Position 1 drops to 0.127 after layer 1 and <code>&lt;sep&gt;</code> holds only 0.333 and 0.363, so neither alone suffices in this direction.</figcaption>
+</figure>
+
+<h3 id="F008">F008 — <code>N [N V _] V N</code></h3>
+<p>Source position 1, target position 4 (the relative clause's subject determiner), <code>&lt;sep&gt;</code> at 10; 32/32 pairs kept. Verdict (A) in both directions; position 4 at layer 2 in <code>det_to_adj</code> is 0.057, the largest non-trivial cell in any subject grid.</p>
+<figure>
+  <a href="../F008_det_to_adj_offset0.png"><img src="../F008_det_to_adj_offset0.png" alt="F008 det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F008, det_to_adj, offset 0.</b> Position 1 holds 0.995 through layer 2; position 4 reaches 0.057 at layer 2 and 0.050 at layer 0, nothing more.</figcaption>
+</figure>
+<figure>
+  <a href="../F008_adj_to_det_offset0.png"><img src="../F008_adj_to_det_offset0.png" alt="F008 adj_to_det offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F008, adj_to_det, offset 0.</b> Position 1 decays (0.947, 0.877, 0.715); nothing outside the trivial set exceeds 0.003.</figcaption>
+</figure>
+
+<h3 id="F061">F061 — <code>N [_ V N [_ V]] V N [_ V]</code></h3>
+<p>The one construction in the training mixture; source position 1, target position 5 (the nested relative clause's object determiner), <code>&lt;sep&gt;</code> at 14; 32/32 pairs kept. Verdict (A) in both directions; the largest cell outside the trivial set is position 5 at layer 2 in <code>det_to_adj</code>, 0.008, and every other cell is within 0.001 of zero.</p>
+<figure>
+  <a href="../F061_det_to_adj_offset0.png"><img src="../F061_det_to_adj_offset0.png" alt="F061 det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F061, det_to_adj, offset 0.</b> Position 1 holds 0.996 through layer 2; the grid is otherwise blank apart from <code>&lt;sep&gt;</code>.</figcaption>
+</figure>
+<figure>
+  <a href="../F061_adj_to_det_offset0.png"><img src="../F061_adj_to_det_offset0.png" alt="F061 adj_to_det offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F061, adj_to_det, offset 0.</b> Position 1 keeps 0.883 at layer 2, the least decay of the subject constructions.</figcaption>
+</figure>
+
+<h3 id="F010obj">F010obj — <code>N V N [_ V N]</code>, the swap on the matrix object</h3>
+<p>Source position 4 (the object's determiner), target position 8 (the relative clause's object determiner), <code>&lt;sep&gt;</code> at 10 and the query at 12, where the object's translation starts; 31/32 pairs kept. Verdict <b>(B)</b> in <code>det_to_adj</code>: position 8 carries the fact after layer 2 (0.555 ± 0.244, flip 0.65, 26 of 31 pairs at or above 0.3); (A) in <code>adj_to_det</code>, where position 8 is 0.004.</p>
+<figure>
+  <a href="../F010obj_det_to_adj_offset0.png"><img src="../F010obj_det_to_adj_offset0.png" alt="F010obj det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F010obj, det_to_adj, offset 0.</b> The (B) cell: position 8 at layer 2, 0.555; position 4 holds 0.994 through layer 2 and position 12 is 1.000 at layer 3.</figcaption>
+</figure>
+<figure>
+  <a href="../F010obj_adj_to_det_offset0.png"><img src="../F010obj_adj_to_det_offset0.png" alt="F010obj adj_to_det offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F010obj, adj_to_det, offset 0.</b> Position 4 decays to 0.431 at layer 2 (partial); position 8 is 0.004.</figcaption>
+</figure>
+<p>The position-8 cell holds across offsets: 0.555 at offset 0, 0.459 at offset 50, 0.536 at offset 99.</p>
+<figure>
+  <a href="../F010obj_det_to_adj_offset50.png"><img src="../F010obj_det_to_adj_offset50.png" alt="F010obj det_to_adj offset 50 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F010obj, det_to_adj, offset 50.</b> Position 8 at layer 2 is 0.459, which the rule calls partial.</figcaption>
+</figure>
+<figure>
+  <a href="../F010obj_det_to_adj_offset99.png"><img src="../F010obj_det_to_adj_offset99.png" alt="F010obj det_to_adj offset 99 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>F010obj, det_to_adj, offset 99.</b> Position 8 at layer 2 is 0.536, carrying again.</figcaption>
+</figure>
+
+<h2 id="paths">Path patching</h2>
+<p>Receivers are the Q, K and V inputs of one head at one position, senders are the components below it at the same position, every patch is restricted to the scored query, and senders at or above 0.2 become receivers in turn. Wherever the target is a determiner, the key of layer 3 head 0 at the swapped position carries the fact alone (0.82 to 0.94), while the mover's query at <code>&lt;sep&gt;</code> carries at most 0.02. In F010obj the key at the target position 8 carries 0.42 as well, which is the (B) cell of the grid seen from the receiving head.</p>
+<p>An <b>edges</b> map shows the LogitDif of one sender edge into the key at each position (senders on the vertical axis, receiver positions on the horizontal); a <b>kscore</b> map shows that edge's share of the attention-score change, as a fraction of the largest node change.</p>
+<figure class="square">
+  <a href="../F007_edges_det_to_adj_offset0_L3H0_k.png"><img src="../F007_edges_det_to_adj_offset0_L3H0_k.png" alt="F007 edges into the key of L3H0, det_to_adj, offset 0" loading="lazy"></a>
+  <figcaption><b>F007, edges into K of L3H0, det_to_adj, offset 0.</b> No single edge reaches 0.05: the key at position 1 is built by several senders together.</figcaption>
+</figure>
+<figure>
+  <a href="../F007_kscore_det_to_adj_offset0_L3H0.png"><img src="../F007_kscore_det_to_adj_offset0_L3H0.png" alt="F007 score shares into the key of L3H0, det_to_adj, offset 0" loading="lazy"></a>
+  <figcaption><b>F007, kscore of L3H0, det_to_adj, offset 0.</b> At position 1 the score change (+20.82 to +8.14) is spread over MLP2 36%, MLP0 24%, MLP1 17% and L1H1 8%; nothing comes from other positions.</figcaption>
+</figure>
+<figure class="square">
+  <a href="../F010obj_edges_det_to_adj_offset0_L3H0_k.png"><img src="../F010obj_edges_det_to_adj_offset0_L3H0_k.png" alt="F010obj edges into the key of L3H0, det_to_adj, offset 0" loading="lazy"></a>
+  <figcaption><b>F010obj, edges into K of L3H0, det_to_adj, offset 0.</b> One edge carries: MLP0 at position 4, 0.80; MLP2 at 4 is 0.15.</figcaption>
+</figure>
+<figure>
+  <a href="../F010obj_kscore_det_to_adj_offset0_L3H0.png"><img src="../F010obj_kscore_det_to_adj_offset0_L3H0.png" alt="F010obj score shares into the key of L3H0, det_to_adj, offset 0" loading="lazy"></a>
+  <figcaption><b>F010obj, kscore of L3H0, det_to_adj, offset 0.</b> MLP0 at 4 gives 44% of the change at position 4; at position 8 the change is shared by MLP2 38%, L2H1 25%, MLP0 24% and MLP1 14%.</figcaption>
+</figure>
+
+<h2 id="recursion">Path patching continued into layer 2 head 1 at position 8</h2>
+<p>Added after the rule had run, for F010obj in <code>det_to_adj</code>: the receivers are the inputs of layer 2 head 1 read for its own query at position 8, scored still at position 12. The head attends from position 8 to the object's determiner at position 4: its score on key 4 is +20.89 in the determiner sentence and +9.46 under the adjective sentence's key, and MLP0 at 4 accounts for 60% of that change (MLP1 at 4 22%, layer 1 head 1 at 4 16%), with no edge reaching 0.2, so the recursion stops there. The head's whole input, patched, moves the prediction by only 0.066 (0.160 for the key at 4 alone), against 0.42 for the mover's key at 8 and 0.555 for the whole residual stream there, so most of the position-8 route runs elsewhere, through MLP2 at 8, which was not a receiver.</p>
+<figure>
+  <a href="../F010obj_L2H1at8_kscore_det_to_adj_offset0_L2H1.png"><img src="../F010obj_L2H1at8_kscore_det_to_adj_offset0_L2H1.png" alt="F010obj score shares into the key of L2H1 at query 8, det_to_adj, offset 0" loading="lazy"></a>
+  <figcaption><b>F010obj, kscore of L2H1 at query 8, det_to_adj, offset 0.</b> Key 4 is where the score moves (+20.9 to +9.5); MLP0 at 4 gives 60%, MLP1 22%, L1H1 16%.</figcaption>
+</figure>
+<figure>
+  <a href="../F010obj_L2H1at8_edges_det_to_adj_offset0_L2H1_k.png"><img src="../F010obj_L2H1at8_edges_det_to_adj_offset0_L2H1_k.png" alt="F010obj edges into the key of L2H1 at query 8, det_to_adj, offset 0" loading="lazy"></a>
+  <figcaption><b>F010obj, edges into K of L2H1 at query 8, det_to_adj, offset 0.</b> The largest edge is MLP0 at 4, 0.055 in LogitDif; no edge reaches 0.2.</figcaption>
+</figure>
+
+<h2 id="seeds">Other seeds</h2>
+<p>The F007 and F010obj grids are repeated at offset 0 on seeds 43 to 46 of the paper's sweep, same pairs and thresholds. Seeds 43 and 45 translate no F010obj pair and seed 45 translates only 9 of 32 F007 pairs, so those grids are not run (fewer than 16 kept). F007 is (A) wherever it runs, with the target at most 0.15; the F010obj position-8 cell, 0.56 on seed 42, is 0.21 on seed 44 and 0.01 on seed 46, so the (B) reading of the object construction is seed 42's, not every seed's.</p>
+<figure>
+  <a href="../seed43_F007_det_to_adj_offset0.png"><img src="../seed43_F007_det_to_adj_offset0.png" alt="Seed 43, F007 det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>Seed 43, F007, det_to_adj, offset 0.</b> (A): position 1 holds 0.91 at layer 2; the target at position 5 reaches 0.15 at layer 2, the largest of any seed.</figcaption>
+</figure>
+<figure>
+  <a href="../seed44_F007_det_to_adj_offset0.png"><img src="../seed44_F007_det_to_adj_offset0.png" alt="Seed 44, F007 det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>Seed 44, F007, det_to_adj, offset 0.</b> (A): position 1 holds 0.87 at layer 2; the <code>&lt;sep&gt;</code> residue at layer 2 is 0.23, larger than seed 42's.</figcaption>
+</figure>
+<figure>
+  <a href="../seed46_F007_det_to_adj_offset0.png"><img src="../seed46_F007_det_to_adj_offset0.png" alt="Seed 46, F007 det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>Seed 46, F007, det_to_adj, offset 0.</b> (A): position 1 keeps only 0.46 by layer 2 (0.75 at layer 1), with 0.19 at <code>&lt;sep&gt;</code>.</figcaption>
+</figure>
+<figure>
+  <a href="../seed44_F010obj_det_to_adj_offset0.png"><img src="../seed44_F010obj_det_to_adj_offset0.png" alt="Seed 44, F010obj det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>Seed 44, F010obj, det_to_adj, offset 0.</b> 22/32 pairs kept; position 8 at layer 2 is 0.21 (partial), position 4 holds 0.84.</figcaption>
+</figure>
+<figure>
+  <a href="../seed46_F010obj_det_to_adj_offset0.png"><img src="../seed46_F010obj_det_to_adj_offset0.png" alt="Seed 46, F010obj det_to_adj offset 0 residual-stream grid" loading="lazy"></a>
+  <figcaption><b>Seed 46, F010obj, det_to_adj, offset 0.</b> 32/32 pairs kept; position 8 at layer 2 is 0.01, position 4 holds 0.57.</figcaption>
+</figure>
+
+<h2 id="howto">How to read the maps</h2>
+<p class="note">Every cell is a normalized LogitDif at the scored query: 0 means the patched run starts its translation at the original's start word, 1 at the counterfactual's. A cell is the mean over the kept pairs ± the population standard deviation. A cell at or above 0.5 carries the fact; one between 0.2 and 0.5 is partial. Position 1 (position 4 in F010obj) and the prediction side (<code>&lt;sep&gt;</code>; positions 10 to 12 in F010obj) are the trivial set: a grid is (B) only when a position outside it carries. The words under the columns are pair 0's two sentences.</p>
+
+</main>
+
+<script>
+  // Theme toggle: System / Light / Dark, remembered in localStorage.
+  (function () {
+    var buttons = document.querySelectorAll("[data-set-theme]");
+    function apply(choice) {
+      if (choice === "light" || choice === "dark") {
+        document.documentElement.dataset.theme = choice;
+        localStorage.setItem("exp4-theme", choice);
+      } else {
+        delete document.documentElement.dataset.theme;
+        localStorage.removeItem("exp4-theme");
+      }
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.setTheme === choice)); });
+    }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.setTheme); }); });
+    apply(localStorage.getItem("exp4-theme") || "system");
+  })();
+</script>
+</body>
+</html>
